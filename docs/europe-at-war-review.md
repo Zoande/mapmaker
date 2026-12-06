@@ -1,5 +1,7 @@
 # Europe at War replacement candidate
 
+This page records the initial M3 evaluation. The [M3 refinement](europe-at-war-refinement.md) contains the current review package and the restored original roster.
+
 This M3 review covers an independently generated, bounded Europe and North Atlantic campaign. It keeps the reference campaign's extent of 5,935 × 3,950 game units and its quotas of 634 provinces, 53 countries, 140 urban provinces, and 22 eligible powers with five cities each. The 1939-inspired setup is an alternate-history game scenario. Québec, Nova Scotia, the Faroe Islands, and other separate factions are scenario decisions. Territorial influence points are independently authored geographic anchors and represent approximate areas of control.
 
 ## Build and inspect

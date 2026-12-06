@@ -1,0 +1,1480 @@
+{
+  "version": 1,
+  "packageId": "mapmaker-europe-at-war-refinement-r6715830c-4bf7762fcafe",
+  "referenceProvenance": {
+    "commit": "ee907b6a21a6e6f8eee30da6dec770aec3f2353f",
+    "files": {
+      "geometry/province_polygons_decoded.json": "b8dc57c91c92eaef75febe64a0c8c5e9629285424ef010eea6606258072f025c",
+      "geometry/terrain_marker_positions.json": "85f7c946437f12323bb4e0d2d2d7b368ee2c0c791d8992ada7184b24a6348230",
+      "metadata/countries.json": "633db0f4c5d1dd1b9887f1e287dbb9ea7bd72bb7aa516dddb4f64f26f3f7d06a",
+      "metadata/initial_ownership.json": "5d060ee5c0915d725c96600da9df195b17f8fde5958582dffbd61deb69a2e183",
+      "metadata/map_metadata.json": "b27928487c5bdb3dc6c3fcf09e86919f6f52ad3639e7493388570d6badc03cf8",
+      "metadata/provinces.json": "54b97c8d8d1d51ca359ff26c9e541b9b568b0f0c22936577decb5f9c931d5047",
+      "movement/connection_segments.json": "b8d985c12b69dc329292103ae387e8a536c4985557c03bad131da5c4db086cb6",
+      "movement/network_nodes.json": "49c006222ba4367693f851f1c970ce8eb41f6ad4b38bdf3732e7c4efdb1a6aba",
+      "topology/logical_border_segments.json": "a151af9d7cbfbad92d9e9e86ccc52d1b36637c03377a96703d0e42cb91877e9c",
+      "topology/province_adjacency.json": "cac72f3ed85837e756eb8260da4140fa7e880be32efd689120bdf4680cc093e8"
+    },
+    "sha256": "68cbb132f85772f4e59efb7a5f4f6d4ca51780536c276845db783e8944ae2a91",
+    "verification": "git-tree"
+  },
+  "referenceProvinceMetrics": {
+    "area": {
+      "count": 634,
+      "max": 303992.5,
+      "mean": 19513.652208201893,
+      "min": 635,
+      "p10": 2907.75,
+      "p50": 11554.25,
+      "p90": 41034.050000000054
+    },
+    "coastalAnchorClearanceSteps": {
+      "count": 324,
+      "max": 237,
+      "mean": 13.194444444444445,
+      "min": 2,
+      "p10": 4,
+      "p50": 8,
+      "p90": 24
+    },
+    "coastalProvinces": 324,
+    "compactness": {
+      "count": 634,
+      "max": 0.953517928839552,
+      "mean": 0.5651303669718118,
+      "min": 0.09033475263521114,
+      "p10": 0.3342202292117029,
+      "p50": 0.5640584318766652,
+      "p90": 0.7824481993848313
+    },
+    "degree": {
+      "count": 634,
+      "max": 10,
+      "mean": 4.400630914826499,
+      "min": 0,
+      "p10": 2,
+      "p50": 4,
+      "p90": 7
+    },
+    "incidentCenterDistances": {
+      "count": 2790,
+      "max": 819.3491319333901,
+      "mean": 157.46241542985948,
+      "min": 32.64965543462902,
+      "p10": 72.56031973468694,
+      "p50": 138.27870407260838,
+      "p90": 263.9337037969952
+    },
+    "mainRingVertices": {
+      "count": 634,
+      "max": 555,
+      "mean": 40.488958990536275,
+      "min": 6,
+      "p10": 17.300000000000004,
+      "p50": 37,
+      "p90": 63.700000000000045
+    },
+    "population": {
+      "count": 634,
+      "max": 585214,
+      "mean": 91502.70504731861,
+      "min": 0,
+      "p10": 19562.5,
+      "p50": 70307.5,
+      "p90": 185640.4
+    },
+    "provinces": 634,
+    "provincesWithoutPopulation": 0
+  },
+  "selectedSeed19482": {
+    "worldSha256": "4bf7762fcafeafe643c0c6541b215df8b9d2daaa9457eb6916f8857b48751158",
+    "provinceCount": 634,
+    "countryCount": 53,
+    "coastalProvinces": 321,
+    "zeroLandDegree": 23,
+    "adjacencyPairs": 1396,
+    "portCount": 113,
+    "routeCounts": {
+      "port": 113,
+      "road": 1396,
+      "sea": 126
+    },
+    "area": {
+      "count": 634,
+      "max": 227861.72012770415,
+      "mean": 17921.514860572162,
+      "min": 68.19429438164835,
+      "p10": 3092.8539278346793,
+      "p50": 10768.999249732376,
+      "p90": 34605.51381982817
+    },
+    "compactness": {
+      "count": 634,
+      "max": 0.9284466435965617,
+      "mean": 0.5227991332261914,
+      "min": 0.047493427317144385,
+      "p10": 0.2406703216987165,
+      "p50": 0.5626491129709453,
+      "p90": 0.7435367116708098
+    },
+    "mainRingVertices": {
+      "count": 634,
+      "max": 1958,
+      "mean": 165.51892744479494,
+      "min": 9,
+      "p10": 63,
+      "p50": 132.5,
+      "p90": 270.8000000000002
+    },
+    "adjacentCenterDistance": {
+      "count": 1396,
+      "max": 812.6223601792454,
+      "mean": 158.28098004870458,
+      "min": 8.69384765625,
+      "p10": 72.45040843029324,
+      "p50": 141.42489528381225,
+      "p90": 264.0760233670348
+    },
+    "roadLength": {
+      "count": 1396,
+      "max": 888.8127029267683,
+      "mean": 164.6037255889667,
+      "min": 8.69384765625,
+      "p10": 75.86945172968822,
+      "p50": 145.26637735538614,
+      "p90": 273.197849728734
+    },
+    "seaLength": {
+      "count": 126,
+      "max": 1386.9838664059891,
+      "mean": 403.4970166184913,
+      "min": 2.898019075568527,
+      "p10": 108.97125939711813,
+      "p50": 289.7776773152369,
+      "p90": 903.1558894506015
+    },
+    "unplacedUrbanSites": [
+      {
+        "name": "Vilnius",
+        "owner": "poland"
+      },
+      {
+        "name": "Arkhangelsk",
+        "owner": "russian-empire"
+      }
+    ]
+  },
+  "alternateSeed40217": {
+    "worldSha256": "09e8d4dd60b7a76ed9c9c292819e655ba74749c74e9f50845ffb9dcc86ba3998",
+    "provinceCount": 634,
+    "countryCount": 53,
+    "coastalProvinces": 324,
+    "zeroLandDegree": 23,
+    "adjacencyPairs": 1397,
+    "portCount": 111,
+    "routeCounts": {
+      "port": 111,
+      "road": 1397,
+      "sea": 124
+    },
+    "area": {
+      "count": 634,
+      "max": 239411.41085087613,
+      "mean": 17921.507533428983,
+      "min": 68.19429438164835,
+      "p10": 3062.6964624507104,
+      "p50": 10949.546499533923,
+      "p90": 34824.33627631849
+    },
+    "compactness": {
+      "count": 634,
+      "max": 0.9284466435965617,
+      "mean": 0.5213630198218244,
+      "min": 0.047493427317144385,
+      "p10": 0.2444936513429336,
+      "p50": 0.559603188374165,
+      "p90": 0.7349446516766615
+    },
+    "mainRingVertices": {
+      "count": 634,
+      "max": 1958,
+      "mean": 165.67981072555204,
+      "min": 8,
+      "p10": 63,
+      "p50": 134,
+      "p90": 272
+    },
+    "adjacentCenterDistance": {
+      "count": 1397,
+      "max": 756.6029246547166,
+      "mean": 157.76380993817568,
+      "min": 8.694057226705809,
+      "p10": 70.00881943395208,
+      "p50": 139.58705995351988,
+      "p90": 260.1453676232551
+    },
+    "roadLength": {
+      "count": 1397,
+      "max": 797.614538447177,
+      "mean": 164.09232068566087,
+      "min": 8.694057226705809,
+      "p10": 73.52651216030422,
+      "p50": 145.3971338831611,
+      "p90": 268.95213272304164
+    },
+    "seaLength": {
+      "count": 124,
+      "max": 1688.2988962474212,
+      "mean": 429.2776580322065,
+      "min": 2.898019075568527,
+      "p10": 107.37100160304185,
+      "p50": 335.74069713845836,
+      "p90": 1004.1295037570707
+    },
+    "unplacedUrbanSites": [
+      {
+        "name": "Vilnius",
+        "owner": "poland"
+      },
+      {
+        "name": "Arkhangelsk",
+        "owner": "russian-empire"
+      }
+    ]
+  },
+  "previousM3Seed19482": {
+    "provinceCount": 634,
+    "countryCount": 53,
+    "combinedComponents": 1,
+    "portCount": 109,
+    "adjacencyPairs": 1362,
+    "routeCounts": {
+      "port": 109,
+      "road": 1362,
+      "sea": 133
+    },
+    "area": {
+      "count": 634,
+      "max": 472252.6628342487,
+      "mean": 15418.039722605756,
+      "min": 136.19374792220995,
+      "p10": 1576.8502862696591,
+      "p50": 7837.519695443976,
+      "p90": 27133.17017680101
+    },
+    "compactness": {
+      "count": 634,
+      "max": 0.8972700830254517,
+      "mean": 0.5120890320243311,
+      "min": 0.022277606295000932,
+      "p10": 0.2359319984458539,
+      "p50": 0.5574634607455321,
+      "p90": 0.722209550069745
+    },
+    "boundaryVertices": {
+      "count": 634,
+      "max": 4857,
+      "mean": 176.95268138801262,
+      "min": 16,
+      "p10": 55,
+      "p50": 125.5,
+      "p90": 290.70000000000005
+    },
+    "roadLength": {
+      "count": 1362,
+      "max": 1046.184886280264,
+      "mean": 148.12833879234068,
+      "min": 8.69384765625,
+      "p10": 61.567108694896106,
+      "p50": 124.9532691487469,
+      "p90": 246.52108482985
+    },
+    "seaLength": {
+      "count": 133,
+      "max": 2217.484471688228,
+      "mean": 328.1405143460237,
+      "min": 8.69391751306864,
+      "p10": 78.2219671507071,
+      "p50": 257.825857473419,
+      "p90": 584.371889410801
+    },
+    "sourceHash": "3bf7fbeb9e0d9c9fc37ceb6a52811b648108cc6182d3e33896c135e4544c3171",
+    "method": "balanced",
+    "finalAbsoluteProvinceCellError": 335342.0199543919,
+    "zeroLandDegree": 34,
+    "coastalProvinces": 352,
+    "mainRingVertices": {
+      "count": 634,
+      "max": 3516,
+      "mean": 154.7160883280757,
+      "min": 16,
+      "p10": 52.300000000000004,
+      "p50": 123,
+      "p90": 253.70000000000005
+    },
+    "adjacentCenterDistance": {
+      "count": 1362,
+      "max": 1046.184886280264,
+      "mean": 142.46073910061116,
+      "min": 8.69384765625,
+      "p10": 59.489838446248704,
+      "p50": 121.09274527222648,
+      "p90": 237.10808428504322
+    }
+  },
+  "originalRosterMatch": true,
+  "roster": [
+    {
+      "country": "Albania",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Algeria",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Austria",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Belarus",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Belgium",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Bermuda",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Bulgaria",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Canada",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Caucasus",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Communist Russia",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Cossack Republic",
+      "provinces": 11,
+      "cities": 2
+    },
+    {
+      "country": "Crimea",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Cuba",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Czechoslovakia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Denmark",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Egypt",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Estonia",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "France",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Germany",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Greater Finland",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Greater Romania",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Greece",
+      "provinces": 12,
+      "cities": 2
+    },
+    {
+      "country": "Iceland",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Iraq",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Ireland",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Italy",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Karelia",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Latvia",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Libya",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Lithuania",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Luxembourg",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Malta",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Melilla",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Michigan",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Morocco",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Netherlands",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Northern States of America",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Norway",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Poland",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Portugal",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Russian Empire",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Saudi-Arabia",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Southern United States",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Spain",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Sweden",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Switzerland",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Syria",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Tunisia",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Turkey",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Ukraine",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "United Kingdom",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Western Sahara",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Yugoslavia",
+      "provinces": 22,
+      "cities": 5
+    }
+  ],
+  "territories": {
+    "cellSize": 5,
+    "landIntersectionOverUnion": 0.630136892186668,
+    "matchingOwnershipShareOfLand": 0.4524570172274609,
+    "countryAreas": [
+      {
+        "country": "Germany",
+        "areaRatio": 0.47797859273556764,
+        "overlap": 0.3621735263200453
+      },
+      {
+        "country": "France",
+        "areaRatio": 0.650099251794167,
+        "overlap": 0.38749438274378895
+      },
+      {
+        "country": "United Kingdom",
+        "areaRatio": 0.9748444326757579,
+        "overlap": 0.19404418828049952
+      },
+      {
+        "country": "Italy",
+        "areaRatio": 0.7099346405228758,
+        "overlap": 0.11422487223168654
+      },
+      {
+        "country": "Spain",
+        "areaRatio": 0.7043752463539614,
+        "overlap": 0.1487778958554729
+      },
+      {
+        "country": "Communist Russia",
+        "areaRatio": 0.7256332888920076,
+        "overlap": 0.47028578261389453
+      },
+      {
+        "country": "Sweden",
+        "areaRatio": 0.6211850794217384,
+        "overlap": 0.49105384110308603
+      },
+      {
+        "country": "Yugoslavia",
+        "areaRatio": 0.7895762299074525,
+        "overlap": 0.23192131440706382
+      },
+      {
+        "country": "Greater Romania",
+        "areaRatio": 0.6720247295208656,
+        "overlap": 0.4031128404669261
+      },
+      {
+        "country": "Bulgaria",
+        "areaRatio": 0.5205208038494198,
+        "overlap": 0.07828181453231634
+      },
+      {
+        "country": "Greece",
+        "areaRatio": 0.5633680555555556,
+        "overlap": 0.14276649746192893
+      },
+      {
+        "country": "Turkey",
+        "areaRatio": 0.6581956797966964,
+        "overlap": 0.3208502024291498
+      },
+      {
+        "country": "Portugal",
+        "areaRatio": 0.8098495212038304,
+        "overlap": 0
+      },
+      {
+        "country": "Northern States of America",
+        "areaRatio": 0.6816784049201469,
+        "overlap": 0.5900891042676254
+      },
+      {
+        "country": "Canada",
+        "areaRatio": 1.103308694121788,
+        "overlap": 0.5073555547911435
+      },
+      {
+        "country": "Ireland",
+        "areaRatio": 0.6719609040928528,
+        "overlap": 0
+      },
+      {
+        "country": "Denmark",
+        "areaRatio": 0.8390183816562441,
+        "overlap": 0.08351476581253837
+      },
+      {
+        "country": "Norway",
+        "areaRatio": 0.5618828621669146,
+        "overlap": 0.41994589276930644
+      },
+      {
+        "country": "Greater Finland",
+        "areaRatio": 0.7088320702599334,
+        "overlap": 0.31546807698598767
+      },
+      {
+        "country": "Estonia",
+        "areaRatio": 0.8833718244803695,
+        "overlap": 0.15346534653465346
+      },
+      {
+        "country": "Latvia",
+        "areaRatio": 0.943429581614614,
+        "overlap": 0.24782444192205827
+      },
+      {
+        "country": "Lithuania",
+        "areaRatio": 1.543193717277487,
+        "overlap": 0.10649202733485194
+      },
+      {
+        "country": "Poland",
+        "areaRatio": 0.6461061681495551,
+        "overlap": 0.3333873188112398
+      },
+      {
+        "country": "Crimea",
+        "areaRatio": 1.0097560975609756,
+        "overlap": 0.01728395061728395
+      },
+      {
+        "country": "Czechoslovakia",
+        "areaRatio": 0.6722689075630253,
+        "overlap": 0.11334438458350601
+      },
+      {
+        "country": "Austria",
+        "areaRatio": 0.9219753086419753,
+        "overlap": 0.06659358728418745
+      },
+      {
+        "country": "Switzerland",
+        "areaRatio": 1.7428851815505397,
+        "overlap": 0.04996243425995492
+      },
+      {
+        "country": "Albania",
+        "areaRatio": 2.088235294117647,
+        "overlap": 0.013676588897827836
+      },
+      {
+        "country": "Saudi-Arabia",
+        "areaRatio": 1.0705459095886125,
+        "overlap": 0.5136649514008005
+      },
+      {
+        "country": "Iraq",
+        "areaRatio": 2.008363201911589,
+        "overlap": 0.16885226877103401
+      },
+      {
+        "country": "Luxembourg",
+        "areaRatio": 5,
+        "overlap": 0
+      },
+      {
+        "country": "Belgium",
+        "areaRatio": 1.0226986128625473,
+        "overlap": 0.11234396671289876
+      },
+      {
+        "country": "Netherlands",
+        "areaRatio": 0.8790896159317212,
+        "overlap": 0.22314814814814815
+      },
+      {
+        "country": "Cuba",
+        "areaRatio": 0.7677165354330708,
+        "overlap": 0.022779043280182234
+      },
+      {
+        "country": "Iceland",
+        "areaRatio": 0.7981429148163101,
+        "overlap": 0.007692307692307693
+      },
+      {
+        "country": "Southern United States",
+        "areaRatio": 0.9497890095301313,
+        "overlap": 0.5816538461538462
+      },
+      {
+        "country": "Michigan",
+        "areaRatio": 2.8760504201680672,
+        "overlap": 0.18744971842316976
+      },
+      {
+        "country": "Western Sahara",
+        "areaRatio": 1.4748911465892598,
+        "overlap": 0
+      },
+      {
+        "country": "Morocco",
+        "areaRatio": 0.6535804843927603,
+        "overlap": 0.031863814927979045
+      },
+      {
+        "country": "Algeria",
+        "areaRatio": 0.6903491565319734,
+        "overlap": 0.306735814150972
+      },
+      {
+        "country": "Tunisia",
+        "areaRatio": 0.6603902773022937,
+        "overlap": 0.009575353871773521
+      },
+      {
+        "country": "Libya",
+        "areaRatio": 1.1045187132306922,
+        "overlap": 0.6857391129975603
+      },
+      {
+        "country": "Egypt",
+        "areaRatio": 1.6387317376437676,
+        "overlap": 0.569964860366192
+      },
+      {
+        "country": "Syria",
+        "areaRatio": 0.9657152801949183,
+        "overlap": 0.2705286839145107
+      },
+      {
+        "country": "Ukraine",
+        "areaRatio": 0.9363027710619305,
+        "overlap": 0.33250143981570357
+      },
+      {
+        "country": "Caucasus",
+        "areaRatio": 1.274905818334031,
+        "overlap": 0.30431391372172556
+      },
+      {
+        "country": "Cossack Republic",
+        "areaRatio": 1.6697459584295613,
+        "overlap": 0.5765144989951192
+      },
+      {
+        "country": "Russian Empire",
+        "areaRatio": 1.078167964568334,
+        "overlap": 0.733480407605841
+      },
+      {
+        "country": "Karelia",
+        "areaRatio": 1.0392636272112756,
+        "overlap": 0.3391575368341519
+      },
+      {
+        "country": "Malta",
+        "areaRatio": 0.16,
+        "overlap": 0
+      },
+      {
+        "country": "Bermuda",
+        "areaRatio": 0.05405405405405406,
+        "overlap": 0
+      },
+      {
+        "country": "Belarus",
+        "areaRatio": 1.1461240310077518,
+        "overlap": 0.13
+      },
+      {
+        "country": "Melilla",
+        "areaRatio": 0.7019543973941368,
+        "overlap": 0
+      }
+    ]
+  },
+  "projectionComparisons": [
+    {
+      "model": "Single regional azimuthal chart",
+      "landIntersectionOverUnion": 0.5242657911279963,
+      "matchingOwnershipShareOfLand": 0.2976313308005576
+    },
+    {
+      "model": "Azimuthal chart with a varying Atlantic scale",
+      "landIntersectionOverUnion": 0.5582640632763506,
+      "matchingOwnershipShareOfLand": 0.3392022640901339
+    },
+    {
+      "model": "Regional chart with affine Western Atlantic panel before remnant filtering",
+      "landIntersectionOverUnion": 0.5830166114303668,
+      "matchingOwnershipShareOfLand": 0.3689463886946328
+    },
+    {
+      "model": "Atlas with coastal landmark fit",
+      "landIntersectionOverUnion": 0.6083268923584274,
+      "matchingOwnershipShareOfLand": 0.42202813417838925
+    },
+    {
+      "model": "Selected atlas with extended relief and territorial calibration",
+      "landIntersectionOverUnion": 0.630136892186668,
+      "matchingOwnershipShareOfLand": 0.4524570172274609
+    }
+  ],
+  "territorialWeightTrial": {
+    "method": "Sampled province polygons at five map units and compared matching ownership as a share of the union of land footprints.",
+    "baseChart": "Atlas with coastal landmark fit",
+    "models": [
+      {
+        "exponent": 0,
+        "matchingOwnershipShareOfLand": 0.421855
+      },
+      {
+        "exponent": 0.5,
+        "bounds": [
+          0.7,
+          1.38
+        ],
+        "matchingOwnershipShareOfLand": 0.430731
+      },
+      {
+        "exponent": 0.85,
+        "bounds": [
+          0.58,
+          1.7
+        ],
+        "matchingOwnershipShareOfLand": 0.433847
+      }
+    ]
+  },
+  "cropRemnantComparison": {
+    "before": 54,
+    "after": 46
+  },
+  "islands": {
+    "sourceComponents": 1449,
+    "retainedComponents": 43,
+    "dispositionCounts": {
+      "archipelago-representative": 4,
+      "omitted": 1406,
+      "optional": 1,
+      "ordinary-land": 9,
+      "required": 29
+    },
+    "protectedWaterways": {
+      "playable": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 3,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 6,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "great-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "little-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "bosphorus",
+          "pathSteps": 11,
+          "widthCells": 1
+        },
+        {
+          "id": "dardanelles",
+          "pathSteps": 23,
+          "widthCells": 1
+        },
+        {
+          "id": "corfu-strait",
+          "pathSteps": 15,
+          "widthCells": 1
+        }
+      ],
+      "source": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 3,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 6,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "great-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "little-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "bosphorus",
+          "pathSteps": 11,
+          "widthCells": 1
+        },
+        {
+          "id": "dardanelles",
+          "pathSteps": 23,
+          "widthCells": 1
+        },
+        {
+          "id": "corfu-strait",
+          "pathSteps": 15,
+          "widthCells": 1
+        }
+      ]
+    },
+    "channelCorrections": [
+      {
+        "clearedCells": 1,
+        "id": "messina-strait",
+        "leg": 1,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "little-belt",
+        "leg": 1,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 2,
+        "id": "bosphorus",
+        "leg": 4,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 5,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 6,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 2,
+        "id": "bosphorus",
+        "leg": 7,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 9,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 7,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 2,
+        "id": "dardanelles",
+        "leg": 9,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 12,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 17,
+        "sourceSampling": 17
+      },
+      {
+        "clearedCells": 2,
+        "id": "corfu-strait",
+        "leg": 2,
+        "sourceSampling": 17
+      }
+    ]
+  },
+  "runtime": {
+    "candidate": {
+      "hash": "61b072d1c603fe182590c56c84a72b24e419bfc4d1ca095906671d2d19e19795",
+      "anchorFailures": 0,
+      "badSpawns": 0,
+      "industryFailures": 0,
+      "deficient": [],
+      "income": {
+        "funds": {
+          "count": 22,
+          "p10": 357.28135559093755,
+          "p50": 360.11413678120005,
+          "p90": 368.0700916430729
+        },
+        "manpower": {
+          "count": 22,
+          "p10": 78.65181588312502,
+          "p50": 79.46118193748572,
+          "p90": 81.5423620097752
+        },
+        "food": {
+          "count": 22,
+          "p10": 42.344225869105244,
+          "p50": 76.69493456441182,
+          "p90": 125.16207401494052
+        },
+        "stone": {
+          "count": 22,
+          "p10": 26.683801744473662,
+          "p50": 62.039721640618254,
+          "p90": 96.2536518325158
+        },
+        "metal": {
+          "count": 22,
+          "p10": 27.45823989052813,
+          "p50": 53.489935876169135,
+          "p90": 102.56529152463321
+        },
+        "oil": {
+          "count": 22,
+          "p10": 29.071998323455293,
+          "p50": 48.46238718937084,
+          "p90": 103.08263159395784
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 1396,
+        "p10": 75.86924245552333,
+        "p50": 145.26647496540983,
+        "p90": 273.1977264376897
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 2.6886121355971864,
+        "p50": 3.9500620801519606,
+        "p90": 6.301074239198678
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 4.484283257912407,
+        "p50": 7.717431073065649,
+        "p90": 10.834092992408795
+      }
+    },
+    "reference": {
+      "hash": "5501bdbaecfee83011ea7a061452c04c93879945438ad28a2e8707e5a11f3be4",
+      "anchorFailures": 0,
+      "badSpawns": 2,
+      "industryFailures": 0,
+      "deficient": [],
+      "income": {
+        "funds": {
+          "count": 22,
+          "p10": 376.305483048981,
+          "p50": 380.7612432196325,
+          "p90": 386.8170372309071
+        },
+        "manpower": {
+          "count": 22,
+          "p10": 84.0872808711374,
+          "p50": 85.36035520560927,
+          "p90": 86.85044351827067
+        },
+        "food": {
+          "count": 22,
+          "p10": 27.83847472545824,
+          "p50": 66.1437258996746,
+          "p90": 386.94300323775525
+        },
+        "stone": {
+          "count": 22,
+          "p10": 18.971818536501583,
+          "p50": 49.30174568518875,
+          "p90": 83.50601019114302
+        },
+        "metal": {
+          "count": 22,
+          "p10": 28.331148680356982,
+          "p50": 60.05455505900675,
+          "p90": 173.30338108287714
+        },
+        "oil": {
+          "count": 22,
+          "p10": 10.5672852783827,
+          "p50": 42.990624596269505,
+          "p90": 122.6941736665657
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 1395,
+        "p10": 73.01095789195215,
+        "p50": 139.3125989954291,
+        "p90": 264.2549399435625
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 3.667863621903718,
+        "p50": 4.973784787600479,
+        "p90": 7.52770015173941
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 6.046381829563197,
+        "p50": 8.253259889693949,
+        "p90": 13.14014967752265
+      }
+    }
+  },
+  "waterwayTransit": [
+    {
+      "id": "dover-strait",
+      "naturalDistance": 7.046378263385318,
+      "routeLength": 4.20629989879011,
+      "corridorGap": 3.3038913184357956,
+      "verified": true
+    },
+    {
+      "id": "messina-strait",
+      "naturalDistance": 15.782862905917364,
+      "routeLength": 16.25904906457685,
+      "corridorGap": 1.1199731542888032,
+      "verified": true
+    },
+    {
+      "id": "gibraltar-strait",
+      "naturalDistance": 12.067477274195921,
+      "routeLength": 9.19343061630179,
+      "corridorGap": 4.662405640840032,
+      "verified": true
+    },
+    {
+      "id": "great-belt",
+      "naturalDistance": 20.99914371120785,
+      "routeLength": 16.04926285335131,
+      "corridorGap": 9.79795326854613,
+      "verified": true
+    },
+    {
+      "id": "little-belt",
+      "naturalDistance": 14.618937400355268,
+      "routeLength": 0.054330452593603695,
+      "corridorGap": 38.8682343862647,
+      "verified": false
+    },
+    {
+      "id": "bosphorus",
+      "naturalDistance": 25.915185405729193,
+      "routeLength": 25.464395956644502,
+      "corridorGap": 1.5937983118280257,
+      "verified": true
+    },
+    {
+      "id": "dardanelles",
+      "naturalDistance": 50.27613476536905,
+      "routeLength": 50.046000892058146,
+      "corridorGap": 2.277985440810119,
+      "verified": true
+    },
+    {
+      "id": "corfu-strait",
+      "naturalDistance": 32.019473376657395,
+      "routeLength": 29.954579764991955,
+      "corridorGap": 3.8063944429049315,
+      "verified": true
+    }
+  ],
+  "britishLanding": {
+    "status": "arrived",
+    "target": "United Kingdom District 20",
+    "estimatedHours": 17.48715772962692,
+    "elapsedHours": 10,
+    "states": [
+      "moving",
+      "embarking",
+      "atSea",
+      "disembarking",
+      "idle"
+    ]
+  },
+  "expansionPasses": 22,
+  "expansion": [
+    {
+      "country": "Algeria",
+      "target": "Oujda",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Canada",
+      "target": "Boston",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Caucasus",
+      "target": "Mariupol",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Communist Russia",
+      "target": "Nizhny Novgorod",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Egypt",
+      "target": "Beirut",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "France",
+      "target": "Luxembourg",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Germany",
+      "target": "Prague",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Greater Finland",
+      "target": "Tallinn",
+      "routeNodes": 9,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Greater Romania",
+      "target": "Sofia",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Italy",
+      "target": "Lyon",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Libya",
+      "target": "Touggourt",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Morocco",
+      "target": "Málaga",
+      "routeNodes": 13,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Northern States of America",
+      "target": "Detroit",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Poland",
+      "target": "Kaunas",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Russian Empire",
+      "target": "Volgograd",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Southern United States",
+      "target": "Washington",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Spain",
+      "target": "Lisbon",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Sweden",
+      "target": "Oslo",
+      "routeNodes": 1,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Turkey",
+      "target": "Tbilisi",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Ukraine",
+      "target": "Minsk",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "United Kingdom",
+      "target": "Brussels",
+      "routeNodes": 10,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Yugoslavia",
+      "target": "Vienna",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    }
+  ],
+  "client": {
+    "hash": "61b072d1c603fe182590c56c84a72b24e419bfc4d1ca095906671d2d19e19795",
+    "country": "United Kingdom",
+    "selectableCountries": 22,
+    "lobbyRasterVerified": true,
+    "provinceHit": true,
+    "movement": {
+      "target": "Birmingham",
+      "routeNodes": 1
+    },
+    "initialRenderer": "canvas2d",
+    "renderer": "canvas2d",
+    "provinces": 634,
+    "revisions": 2,
+    "assets": {
+      "barriers.f32": 200,
+      "borders.f32": 200,
+      "campaign-country-ids.u16": 200,
+      "coast.rg8": 200,
+      "connections.f32": 200,
+      "height.f32": 200,
+      "lamps.f32": 200,
+      "navigation.rgba8": 200,
+      "province-adjacency.u32": 200,
+      "province-details.json": 200,
+      "province-ids.u16": 200,
+      "province-label-data.f32": 200,
+      "province-owners.u32": 200,
+      "road-centerlines.f32": 200,
+      "road-network.json": 200,
+      "signs.f32": 200,
+      "surface.rgba8": 200,
+      "terrain-albedo.rgba8": 200,
+      "terrain-normal.rg8": 200,
+      "trees.f32": 200,
+      "world-chunks.json": 200,
+      "world.json": 200
+    },
+    "errors": [],
+    "warnings": [],
+    "rendererNotes": [],
+    "excludedExternalAudio": [
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Honor_Bound.ogg",
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Land_between_the_two_Seas.ogg"
+    ]
+  },
+  "additionalGeography": {
+    "input": "Central Mediterranean",
+    "seed": 40217,
+    "provinceCount": 40,
+    "countryCount": 4,
+    "combinedComponents": 1
+  }
+}
