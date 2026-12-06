@@ -42,7 +42,7 @@ diff -u docs/evaluation/m2-campaigns.json out/m2-campaigns.json
   cd ../ironfronts
   MAPMAKER_MATERIAL="$(realpath ../mapmaker/out/eld-material)" node scripts/build/build-world.mjs
   MAPMAKER_TEST_PACKAGE=.mapmaker/worlds/mapmaker-eld-strait-campaign-79fea11c35bb \
-    ./node_modules/.bin/vitest run tests/game/mapmaker-campaign.test.ts tests/game/mapmaker-raster.test.ts \
+    ./node_modules/.bin/vitest run tests/game/mapmaker-campaign.test.ts tests/game/mapmaker-raster.test.mjs \
       tests/game/opening-resource-world.test.ts tests/game/country-catalog.test.ts \
       tests/game/native-naval.test.ts tests/game/movement-reliability.test.ts
 )
