@@ -27,6 +27,7 @@ export const islandPolicySchema = z.strictObject({
   channelSubsamples: z.int().min(3).max(25).optional(),
   maxChannelLandCellsPerLeg: z.int().min(1).max(100).optional(),
   omitNarrowLandFragments: z.literal(true).optional(),
+  minimumCropFragmentArea: z.number().positive().optional(),
   allowDecorativeIslands: z.literal(false).default(false),
 }).superRefine((policy, ctx) => {
   const regions = new Set<string>();
@@ -343,6 +344,11 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       continue;
     }
     const sourceArea = componentArea.get(candidate.ordinal)!;
+    if (!isRequired && candidate.boundary && policy.minimumCropFragmentArea !== undefined
+        && sourceArea < policy.minimumCropFragmentArea) {
+      candidate.reason = 'Crop-edge remnant below the configured playable area';
+      continue;
+    }
     const ordinary = candidate.boundary || sourceArea >= policy.ordinaryIslandArea;
     const enclosed = !candidate.boundary && candidate.waterBodies.size && !candidate.shore.size;
     if (enclosed) {

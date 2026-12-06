@@ -56,6 +56,15 @@ test('unplayable nearby fragments allow a required island to fit its minimum foo
   assert.equal(land[grid.at([74.5, 36.5])], 0);
 });
 
+test('a configured crop cut removes small edge remnants and preserves required islands', () => {
+  const g = structuredClone(original);
+  g.land = [box('main', 0, 0, 30, 30), box('sliver', 0, 42, 4, 46), box('outpost', 96, 42, 100, 46)];
+  g.constraints = [{ featureId: 'outpost', policy: 'require', strength: 'hard', reason: 'Inhabited outpost' }];
+  const result = generalize(g, { ...policy, minimumCropFragmentArea: 25 });
+  assert.equal(result.report.components.find(component => component.features.includes('sliver'))?.disposition, 'omitted');
+  assert.equal(result.report.components.find(component => component.features.includes('outpost'))?.disposition, 'required');
+});
+
 test('water-path cluster caps prevent archipelago saturation and do not link through a mainland barrier', () => {
   const g = structuredClone(original);
   g.land = [box('barrier', 48, 0, 52, 60)];
