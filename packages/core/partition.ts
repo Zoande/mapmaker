@@ -344,13 +344,21 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
   const uniform = new Float64Array(grid.size).fill(1);
   const area = new Map(work.retained.map(component => [component.ordinal, component.cells.length]));
   const totalQuota = new Map<number, number>();
-  for (const t of territories) totalQuota.set(t.component, (totalQuota.get(t.component) ?? 0) + t.quota);
-  const countryTargets = [0, ...territories.map(t => area.get(t.component)! * t.quota / totalQuota.get(t.component)!)];
+  const totalAreaWeight = new Map<number, number>();
+  const areaWeight = (t: Territory) => t.quota * (t.country.territorialAreaWeight ?? 1);
+  for (const t of territories) {
+    totalQuota.set(t.component, (totalQuota.get(t.component) ?? 0) + t.quota);
+    totalAreaWeight.set(t.component, (totalAreaWeight.get(t.component) ?? 0) + areaWeight(t));
+  }
+  const areaShare = (t: Territory) => areaWeight(t) / totalAreaWeight.get(t.component)!;
+  const countryTargets = [0, ...territories.map(t => area.get(t.component)! * areaWeight(t) / totalAreaWeight.get(t.component)!)];
   const influenced = scenario.countries.some(country => country.influencePoints?.length || country.urbanSites?.length);
   const influence = influenced ? territorialInfluence(g, scenario, work, territories) : undefined;
   const countries = growRegions(grid, land, territories.map(t => {
-    const share = t.quota / totalQuota.get(t.component)!;
-    return { cell: t.seed, label: t.label, group: t.component, speed: influenced ? share ** 0.18 : Math.sqrt(share) };
+    const provinceShare = t.quota / totalQuota.get(t.component)!;
+    const share = areaShare(t);
+    const speed = influenced ? provinceShare ** 0.18 * Math.sqrt(share / provinceShare) : Math.sqrt(share);
+    return { cell: t.seed, label: t.label, group: t.component, speed };
   }), scenario.provinceFootprint, fields.resistance, true, influence);
   const countryRepair = rebalance(grid, countries.labels, countries.locked, land, countryTargets, 5);
   for (let cell = 0; cell < grid.size; cell++) {

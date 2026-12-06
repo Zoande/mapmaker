@@ -155,6 +155,20 @@ test('declared enclaves reserve their own quotas on a shared landmass', () => {
     countries: [{ ...campaign.countries[0], provinces: 2, urban: 1 }] }), /must be feasible/);
 });
 
+test('territorial area weights change contested land shares while preserving quotas', () => {
+  const campaign = structuredClone(scenario);
+  campaign.countries[0].territorialAreaWeight = 1.8;
+  const work = generalize(geography, policy);
+  const baseline = partition(geography, scenario, work, 24);
+  const weighted = partition(geography, campaign, work, 24);
+  const ownedLand = (result: typeof weighted) => result.territories
+    .filter(territory => territory.country.id === 'westmere')
+    .reduce((total, territory) => total + territory.cells.length, 0);
+  assert.ok(ownedLand(weighted) > ownedLand(baseline));
+  assert.equal(weighted.provinces.filter(province => province.country === 'westmere').length, 16);
+  assert.equal(weighted.provinces.filter(province => province.country === 'westmere' && province.urban).length, 5);
+});
+
 test('named urban sites resolve against the final territorial footprint', () => {
   const campaign = structuredClone(scenario);
   const desired = generated.world.provinces.find(province => province.owner === 'westmere' && !province.urban)!;

@@ -31,6 +31,7 @@ export const scenarioSchema = z.strictObject({
     color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
     provinces: quota,
     urban: z.int().nonnegative(),
+    territorialAreaWeight: z.number().min(0.1).max(10).optional(),
     capital: location,
     capitalName: label.optional(),
     footholds: z.array(foothold).default([]),
