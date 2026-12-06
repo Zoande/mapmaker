@@ -1,0 +1,1316 @@
+{
+  "version": 1,
+  "packageId": "mapmaker-europe-at-war-review-r6715830c-3bf7fbeb9e0d",
+  "exportHashes": {
+    "geometry/province_polygons_decoded.json": "4f13000e9637c00a27eb4cbaafc310bea74f8c98e8367d6386f529ca3b47edf8",
+    "geometry/terrain_marker_positions.json": "52becd44b4eea846e2655f22fc0507d4fde71be1aa495875c498aa111cf8b73e",
+    "metadata/countries.json": "f2628ff9f0ac0a7d1b6c526e11ac2f1567edb237823694e142beaea409eb8135",
+    "metadata/initial_ownership.json": "260a8161817497481ef63e0781eab534c1ce7573affd940a4d778a45718c0227",
+    "metadata/map_metadata.json": "c37b5c8e39dc29b115289d59cda5e8b1d439632bbce6419ce64ef81d159b5068",
+    "metadata/provinces.json": "9a49a52ec72a2b71464aae0c389be562522aa316d19957ec3c404133c6913721",
+    "metadata/resource-potential.json": "baee5922b199d88208b52b5f3f93a9721f649f5018927c315a2a00ad01ca6a91",
+    "movement/authored-routes.json": "991eb92145ec61e8e7ed4a51804d5a92d9dbcac5bc378645286f196620ca52ba",
+    "movement/connection_segments.json": "b665bab2c186d0ffea4166530e9672901c06dba168bc02fe65021a9db8481331",
+    "movement/network_nodes.json": "3d52c8d7a52a29bd70f07c6d360bf874e5e70bb63d5174d90cd2638eb2a62482",
+    "topology/logical_border_segments.json": "b7127b5065da981800abc30bb1c88f73ebec788aa825ada96a18efc994e04099",
+    "topology/province_adjacency.json": "2c021b9947162cf73717a998cf6ad7c69696c3c36e00b2d9302094cc42c39726"
+  },
+  "reviewSeed": 19482,
+  "selected": {
+    "provinceCount": 634,
+    "countryCount": 53,
+    "combinedComponents": 1,
+    "portCount": 109,
+    "adjacencyPairs": 1362,
+    "routeCounts": {
+      "port": 109,
+      "road": 1362,
+      "sea": 133
+    },
+    "area": {
+      "count": 634,
+      "max": 472252.6628342487,
+      "mean": 15418.039722605756,
+      "min": 136.19374792220995,
+      "p10": 1576.8502862696591,
+      "p50": 7837.519695443976,
+      "p90": 27133.17017680101
+    },
+    "compactness": {
+      "count": 634,
+      "max": 0.8972700830254517,
+      "mean": 0.5120890320243311,
+      "min": 0.022277606295000932,
+      "p10": 0.2359319984458539,
+      "p50": 0.5574634607455321,
+      "p90": 0.722209550069745
+    },
+    "boundaryVertices": {
+      "count": 634,
+      "max": 4857,
+      "mean": 176.95268138801262,
+      "min": 16,
+      "p10": 55,
+      "p50": 125.5,
+      "p90": 290.70000000000005
+    },
+    "roadLength": {
+      "count": 1362,
+      "max": 1046.184886280264,
+      "mean": 148.12833879234068,
+      "min": 8.69384765625,
+      "p10": 61.567108694896106,
+      "p50": 124.9532691487469,
+      "p90": 246.52108482985
+    },
+    "seaLength": {
+      "count": 133,
+      "max": 2217.484471688228,
+      "mean": 328.1405143460237,
+      "min": 8.69391751306864,
+      "p10": 78.2219671507071,
+      "p50": 257.825857473419,
+      "p90": 584.371889410801
+    },
+    "sourceHash": "3bf7fbeb9e0d9c9fc37ceb6a52811b648108cc6182d3e33896c135e4544c3171",
+    "method": "balanced",
+    "finalAbsoluteProvinceCellError": 335342.0199543919,
+    "zeroLandDegree": 34,
+    "coastalProvinces": 352,
+    "mainRingVertices": {
+      "count": 634,
+      "max": 3516,
+      "mean": 154.7160883280757,
+      "min": 16,
+      "p10": 52.300000000000004,
+      "p50": 123,
+      "p90": 253.70000000000005
+    },
+    "adjacentCenterDistance": {
+      "count": 1362,
+      "max": 1046.184886280264,
+      "mean": 142.46073910061116,
+      "min": 8.69384765625,
+      "p10": 59.489838446248704,
+      "p50": 121.09274527222648,
+      "p90": 237.10808428504322
+    }
+  },
+  "alternateSeed40217": {
+    "provinceCount": 634,
+    "countryCount": 53,
+    "combinedComponents": 1,
+    "portCount": 109,
+    "adjacencyPairs": 1369,
+    "routeCounts": {
+      "port": 109,
+      "road": 1369,
+      "sea": 133
+    },
+    "area": {
+      "count": 634,
+      "max": 472252.6628342487,
+      "mean": 15418.036436189916,
+      "min": 136.19374792220995,
+      "p10": 1663.228606044799,
+      "p50": 8147.974724515146,
+      "p90": 28435.542654215205
+    },
+    "compactness": {
+      "count": 634,
+      "max": 0.8972700830254517,
+      "mean": 0.5128447372471949,
+      "min": 0.022277606295000932,
+      "p10": 0.24045066660843414,
+      "p50": 0.5488294065851453,
+      "p90": 0.7367163936903679
+    },
+    "boundaryVertices": {
+      "count": 634,
+      "max": 4857,
+      "mean": 178.2160883280757,
+      "min": 16,
+      "p10": 56.300000000000004,
+      "p50": 126,
+      "p90": 287.10000000000014
+    },
+    "roadLength": {
+      "count": 1369,
+      "max": 978.5643948935308,
+      "mean": 149.14469288071723,
+      "min": 8.694057226705809,
+      "p10": 60.11690367530865,
+      "p50": 128.65115751479846,
+      "p90": 250.97300715547777
+    },
+    "seaLength": {
+      "count": 133,
+      "max": 2217.484471688228,
+      "mean": 367.98451980624975,
+      "min": 8.69391751306864,
+      "p10": 78.2219671507071,
+      "p50": 256.4122915093875,
+      "p90": 777.945646377223
+    },
+    "sourceHash": "6d008711b2daaeee1346e089c602b0fa1276bb55e351fce8d8c55e4b7867d23f",
+    "method": "balanced",
+    "finalAbsoluteProvinceCellError": 337285.70043507527,
+    "zeroLandDegree": 34,
+    "coastalProvinces": 347,
+    "mainRingVertices": {
+      "count": 634,
+      "max": 3516,
+      "mean": 156.2018927444795,
+      "min": 16,
+      "p10": 56,
+      "p50": 120.5,
+      "p90": 256
+    },
+    "adjacentCenterDistance": {
+      "count": 1369,
+      "max": 896.0080654418655,
+      "mean": 142.65566072969682,
+      "min": 8.694057226705809,
+      "p10": 57.95948734797368,
+      "p50": 122.02689324518668,
+      "p90": 238.77125978354513
+    }
+  },
+  "partitionComparisonWith19OptionalIslands": [
+    {
+      "provinceCount": 634,
+      "countryCount": 53,
+      "combinedComponents": 1,
+      "portCount": 119,
+      "adjacencyPairs": 1339,
+      "routeCounts": {
+        "port": 119,
+        "road": 1339,
+        "sea": 143
+      },
+      "area": {
+        "count": 634,
+        "max": 472252.6628342487,
+        "mean": 15426.840647685116,
+        "min": 136.19374792220995,
+        "p10": 1416.5140784739276,
+        "p50": 7805.5573991930305,
+        "p90": 28130.83509402372
+      },
+      "compactness": {
+        "count": 634,
+        "max": 0.8972700830254517,
+        "mean": 0.5104656202378822,
+        "min": 0.022277606295000932,
+        "p10": 0.23406181214018318,
+        "p50": 0.5559158181359528,
+        "p90": 0.7227699678901022
+      },
+      "boundaryVertices": {
+        "count": 634,
+        "max": 4857,
+        "mean": 177.49211356466876,
+        "min": 16,
+        "p10": 53.300000000000004,
+        "p50": 126,
+        "p90": 292.10000000000014
+      },
+      "roadLength": {
+        "count": 1339,
+        "max": 1252.1862468876923,
+        "mean": 149.67292531870186,
+        "min": 8.69384765625,
+        "p10": 62.65775361747081,
+        "p50": 126.95815791281159,
+        "p90": 246.88808865005873
+      },
+      "seaLength": {
+        "count": 143,
+        "max": 2217.484471688228,
+        "mean": 307.2866161727417,
+        "min": 8.69391751306864,
+        "p10": 74.78938835010639,
+        "p50": 250.63871311962185,
+        "p90": 533.579244991047
+      },
+      "sourceHash": "eda58791a44d56641d6763b0411651a837ebe9094691d92f1ae767ea158b3ce0",
+      "method": "balanced",
+      "finalAbsoluteProvinceCellError": 343255.0648266266,
+      "zeroLandDegree": 44,
+      "coastalProvinces": 355,
+      "mainRingVertices": {
+        "count": 634,
+        "max": 3516,
+        "mean": 155.1198738170347,
+        "min": 16,
+        "p10": 52,
+        "p50": 124,
+        "p90": 253
+      },
+      "adjacentCenterDistance": {
+        "count": 1339,
+        "max": 1221.386774593297,
+        "mean": 143.87868063844851,
+        "min": 8.69384765625,
+        "p10": 61.352036871482404,
+        "p50": 122.02689324518668,
+        "p90": 238.3461721858107
+      }
+    },
+    {
+      "provinceCount": 634,
+      "countryCount": 53,
+      "combinedComponents": 1,
+      "portCount": 119,
+      "adjacencyPairs": 1336,
+      "routeCounts": {
+        "port": 119,
+        "road": 1336,
+        "sea": 143
+      },
+      "area": {
+        "count": 634,
+        "max": 472252.6628342487,
+        "mean": 15426.894039225837,
+        "min": 136.19374792220995,
+        "p10": 1317.2900364186912,
+        "p50": 7457.3019032203565,
+        "p90": 29167.43875849748
+      },
+      "compactness": {
+        "count": 634,
+        "max": 0.8972700830254517,
+        "mean": 0.5130873553203271,
+        "min": 0.022277606295000932,
+        "p10": 0.23409648588472937,
+        "p50": 0.5546680975673118,
+        "p90": 0.7373786064432161
+      },
+      "boundaryVertices": {
+        "count": 634,
+        "max": 4857,
+        "mean": 191.9858044164038,
+        "min": 16,
+        "p10": 59,
+        "p50": 140,
+        "p90": 313.5000000000002
+      },
+      "roadLength": {
+        "count": 1336,
+        "max": 1252.1862468876923,
+        "mean": 149.55160801386464,
+        "min": 8.69384765625,
+        "p10": 62.65775361747081,
+        "p50": 126.88402961223825,
+        "p90": 247.60947668047532
+      },
+      "seaLength": {
+        "count": 143,
+        "max": 2217.484471688228,
+        "mean": 307.2866161727417,
+        "min": 8.69391751306864,
+        "p10": 74.78938835010639,
+        "p50": 250.63871311962185,
+        "p90": 533.579244991047
+      },
+      "sourceHash": "fc210cc223c7bcbf0225a2c03ecfc02fa910952b1becd62cd6036171e041358b",
+      "method": "landscape",
+      "finalAbsoluteProvinceCellError": 425251.0648266267
+    },
+    {
+      "provinceCount": 634,
+      "countryCount": 53,
+      "combinedComponents": 1,
+      "portCount": 119,
+      "adjacencyPairs": 1335,
+      "routeCounts": {
+        "port": 119,
+        "road": 1335,
+        "sea": 143
+      },
+      "area": {
+        "count": 634,
+        "max": 472252.6628342487,
+        "mean": 15426.823213530966,
+        "min": 136.19374792220995,
+        "p10": 1287.671910638801,
+        "p50": 7462.88382457162,
+        "p90": 29664.349081977525
+      },
+      "compactness": {
+        "count": 634,
+        "max": 0.8972700830254517,
+        "mean": 0.5122720713925719,
+        "min": 0.022277606295000932,
+        "p10": 0.2352262296082651,
+        "p50": 0.5536923718408037,
+        "p90": 0.7320287707657298
+      },
+      "boundaryVertices": {
+        "count": 634,
+        "max": 4857,
+        "mean": 187.9652996845426,
+        "min": 17,
+        "p10": 56.300000000000004,
+        "p50": 136.5,
+        "p90": 319.10000000000014
+      },
+      "roadLength": {
+        "count": 1335,
+        "max": 1252.2155472796762,
+        "mean": 149.48104309238238,
+        "min": 8.69384765625,
+        "p10": 62.73487254928603,
+        "p50": 127.1986136551289,
+        "p90": 247.7264174689167
+      },
+      "seaLength": {
+        "count": 143,
+        "max": 2217.484471688228,
+        "mean": 307.2866161727417,
+        "min": 8.69391751306864,
+        "p10": 74.78938835010639,
+        "p50": 250.63871311962185,
+        "p90": 533.579244991047
+      },
+      "sourceHash": "2222c86db441ebc0e91f607308ecef176beeee928c1c2695e7731623272d4297",
+      "method": "uniform",
+      "finalAbsoluteProvinceCellError": 429762.04422653717
+    }
+  ],
+  "islands": {
+    "sourceComponents": 1336,
+    "retainedComponents": 51,
+    "dispositionCounts": {
+      "archipelago-representative": 7,
+      "omitted": 1285,
+      "optional": 2,
+      "ordinary-land": 15,
+      "required": 27
+    },
+    "protectedWaterways": {
+      "playable": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "great-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "little-belt",
+          "pathSteps": 8,
+          "widthCells": 1
+        }
+      ],
+      "source": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 4,
+          "widthCells": 1
+        },
+        {
+          "id": "great-belt",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "little-belt",
+          "pathSteps": 8,
+          "widthCells": 1
+        }
+      ]
+    },
+    "channelCorrections": [
+      {
+        "clearedCells": 1,
+        "id": "messina-strait",
+        "leg": 1,
+        "sourceSampling": 7
+      },
+      {
+        "clearedCells": 4,
+        "id": "little-belt",
+        "leg": 1,
+        "sourceSampling": 7
+      }
+    ],
+    "requiredFeatures": [
+      "Corfu",
+      "Corsica",
+      "Crete",
+      "Cyprus",
+      "Funen",
+      "Gotland",
+      "Gran Canaria",
+      "Great Britain",
+      "Greenland",
+      "Iceland",
+      "Ireland",
+      "Lesbos",
+      "Madeira",
+      "Mallorca",
+      "Malta",
+      "Newfoundland",
+      "Rhodes",
+      "Saaremaa",
+      "Sardinia",
+      "Sicily",
+      "Streymoy",
+      "São Miguel",
+      "Tenerife",
+      "Terceira",
+      "Vestvågøya",
+      "Zealand",
+      "Åland"
+    ]
+  },
+  "referenceProvenance": {
+    "commit": "ee907b6a21a6e6f8eee30da6dec770aec3f2353f",
+    "files": {
+      "geometry/province_polygons_decoded.json": "b8dc57c91c92eaef75febe64a0c8c5e9629285424ef010eea6606258072f025c",
+      "geometry/terrain_marker_positions.json": "85f7c946437f12323bb4e0d2d2d7b368ee2c0c791d8992ada7184b24a6348230",
+      "metadata/countries.json": "633db0f4c5d1dd1b9887f1e287dbb9ea7bd72bb7aa516dddb4f64f26f3f7d06a",
+      "metadata/initial_ownership.json": "5d060ee5c0915d725c96600da9df195b17f8fde5958582dffbd61deb69a2e183",
+      "metadata/map_metadata.json": "b27928487c5bdb3dc6c3fcf09e86919f6f52ad3639e7493388570d6badc03cf8",
+      "metadata/provinces.json": "54b97c8d8d1d51ca359ff26c9e541b9b568b0f0c22936577decb5f9c931d5047",
+      "movement/connection_segments.json": "b8d985c12b69dc329292103ae387e8a536c4985557c03bad131da5c4db086cb6",
+      "movement/network_nodes.json": "49c006222ba4367693f851f1c970ce8eb41f6ad4b38bdf3732e7c4efdb1a6aba",
+      "topology/logical_border_segments.json": "a151af9d7cbfbad92d9e9e86ccc52d1b36637c03377a96703d0e42cb91877e9c",
+      "topology/province_adjacency.json": "cac72f3ed85837e756eb8260da4140fa7e880be32efd689120bdf4680cc093e8"
+    },
+    "sha256": "68cbb132f85772f4e59efb7a5f4f6d4ca51780536c276845db783e8944ae2a91",
+    "verification": "git-tree"
+  },
+  "resourceCalibrationSensitivityTrial": [
+    {
+      "label": "reference",
+      "vals": {
+        "food": [
+          27,
+          66,
+          387
+        ],
+        "stone": [
+          19,
+          49,
+          84
+        ],
+        "metal": [
+          28,
+          60,
+          178
+        ],
+        "oil": [
+          10,
+          43,
+          124
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "sites",
+      "vals": {
+        "food": [
+          41,
+          63,
+          119
+        ],
+        "stone": [
+          40,
+          53,
+          113
+        ],
+        "metal": [
+          30,
+          46,
+          104
+        ],
+        "oil": [
+          28,
+          53,
+          76
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.04/1/1/1.3/1/2",
+      "vals": {
+        "food": [
+          41,
+          76,
+          174
+        ],
+        "stone": [
+          28,
+          51,
+          99
+        ],
+        "metal": [
+          21,
+          47,
+          119
+        ],
+        "oil": [
+          28,
+          44,
+          72
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.032/1/0.65/1.55/1/2.4",
+      "vals": {
+        "food": [
+          39,
+          91,
+          219
+        ],
+        "stone": [
+          23,
+          41,
+          74
+        ],
+        "metal": [
+          20,
+          42,
+          135
+        ],
+        "oil": [
+          23,
+          39,
+          71
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.025/1/0.65/1.55/1/2.4",
+      "vals": {
+        "food": [
+          38,
+          86,
+          216
+        ],
+        "stone": [
+          22,
+          41,
+          73
+        ],
+        "metal": [
+          20,
+          42,
+          133
+        ],
+        "oil": [
+          23,
+          38,
+          70
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.04/0.9/0.62/1.55/1/2.4",
+      "vals": {
+        "food": [
+          40,
+          89,
+          213
+        ],
+        "stone": [
+          23,
+          40,
+          74
+        ],
+        "metal": [
+          24,
+          48,
+          136
+        ],
+        "oil": [
+          28,
+          39,
+          72
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.035/1/0.72/1.65/1.8/3",
+      "vals": {
+        "food": [
+          39,
+          114,
+          241
+        ],
+        "stone": [
+          23,
+          40,
+          75
+        ],
+        "metal": [
+          21,
+          42,
+          128
+        ],
+        "oil": [
+          21,
+          48,
+          71
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.04/1/0.65/1.65/2.2/2.4",
+      "vals": {
+        "food": [
+          41,
+          92,
+          178
+        ],
+        "stone": [
+          23,
+          40,
+          75
+        ],
+        "metal": [
+          21,
+          50,
+          139
+        ],
+        "oil": [
+          22,
+          53,
+          100
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.032/1.1/0.54/1.75/2.2/3",
+      "vals": {
+        "food": [
+          39,
+          125,
+          257
+        ],
+        "stone": [
+          22,
+          40,
+          73
+        ],
+        "metal": [
+          21,
+          42,
+          130
+        ],
+        "oil": [
+          21,
+          51,
+          71
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.032/1.4/0.53/1.75/2.4/3",
+      "vals": {
+        "food": [
+          39,
+          144,
+          331
+        ],
+        "stone": [
+          14,
+          34,
+          73
+        ],
+        "metal": [
+          21,
+          42,
+          122
+        ],
+        "oil": [
+          22,
+          47,
+          71
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.028/1/0.7/1.7/2.4/3.8",
+      "vals": {
+        "food": [
+          39,
+          152,
+          339
+        ],
+        "stone": [
+          14,
+          39,
+          68
+        ],
+        "metal": [
+          20,
+          42,
+          121
+        ],
+        "oil": [
+          20,
+          38,
+          70
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.02/1.25/1/1.65/2.2/3",
+      "vals": {
+        "food": [
+          38,
+          126,
+          288
+        ],
+        "stone": [
+          24,
+          41,
+          77
+        ],
+        "metal": [
+          20,
+          43,
+          102
+        ],
+        "oil": [
+          21,
+          39,
+          69
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.035/0.95/0.7/1.75/1/3",
+      "vals": {
+        "food": [
+          39,
+          107,
+          256
+        ],
+        "stone": [
+          20,
+          40,
+          75
+        ],
+        "metal": [
+          21,
+          43,
+          140
+        ],
+        "oil": [
+          20,
+          37,
+          70
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    },
+    {
+      "label": "0.027/1/0.75/1.55/2.7/4",
+      "vals": {
+        "food": [
+          39,
+          153,
+          371
+        ],
+        "stone": [
+          14,
+          36,
+          69
+        ],
+        "metal": [
+          19,
+          42,
+          108
+        ],
+        "oil": [
+          20,
+          38,
+          79
+        ]
+      },
+      "industryFailures": 0,
+      "def": 0
+    }
+  ],
+  "runtime": {
+    "candidate": {
+      "hash": "7a2f4bb20026f776aa3d25d58627790c9d2cbe32804ea95bf35c4e9d98e1a97a",
+      "provinces": 634,
+      "countries": 53,
+      "majorPowers": 22,
+      "urban": 140,
+      "anchorFailures": 0,
+      "badSpawns": 0,
+      "industryFailures": 0,
+      "deficient": [],
+      "majorPopulation": {
+        "count": 22,
+        "p10": 2249998.1,
+        "p50": 2250001,
+        "p90": 2250002
+      },
+      "income": {
+        "funds": {
+          "count": 22,
+          "p10": 356.12462693355394,
+          "p50": 367.1096168058905,
+          "p90": 372.7672958417513
+        },
+        "manpower": {
+          "count": 22,
+          "p10": 78.32132198101542,
+          "p50": 81.17417623025443,
+          "p90": 82.7906559547861
+        },
+        "food": {
+          "count": 22,
+          "p10": 38.98985826713673,
+          "p50": 67.14350410728923,
+          "p90": 119.3013458882619
+        },
+        "stone": {
+          "count": 22,
+          "p10": 36.80910954729712,
+          "p50": 57.68953058681488,
+          "p90": 116.37368377570046
+        },
+        "metal": {
+          "count": 22,
+          "p10": 30.176130202904595,
+          "p50": 59.224681622084105,
+          "p90": 117.71238539153104
+        },
+        "oil": {
+          "count": 22,
+          "p10": 28.528292256119876,
+          "p50": 54.61197283517707,
+          "p90": 74.43627761982702
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 1362,
+        "p10": 61.56704254466758,
+        "p50": 124.95327245258751,
+        "p90": 246.520517418251
+      },
+      "nearestForeignCityDistance": {
+        "count": 22,
+        "p10": 163.55753955893383,
+        "p50": 243.83986619936877,
+        "p90": 487.0525477990435
+      },
+      "fifthForeignCityDistance": {
+        "count": 22,
+        "p10": 328.078873531934,
+        "p50": 582.1546132702899,
+        "p90": 725.5777484542203
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 2.024294828692702,
+        "p50": 3.6592035286300715,
+        "p90": 6.2985323689031
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 3.8114908918479378,
+        "p50": 8.267724259099854,
+        "p90": 11.131790643119782
+      }
+    },
+    "reference": {
+      "hash": "5501bdbaecfee83011ea7a061452c04c93879945438ad28a2e8707e5a11f3be4",
+      "provinces": 634,
+      "countries": 53,
+      "majorPowers": 22,
+      "urban": 140,
+      "anchorFailures": 0,
+      "badSpawns": 2,
+      "industryFailures": 0,
+      "deficient": [],
+      "majorPopulation": {
+        "count": 22,
+        "p10": 2206296.3,
+        "p50": 2267815.5,
+        "p90": 2354390.5
+      },
+      "income": {
+        "funds": {
+          "count": 22,
+          "p10": 376.305483048981,
+          "p50": 380.7612432196325,
+          "p90": 386.8170372309071
+        },
+        "manpower": {
+          "count": 22,
+          "p10": 84.0872808711374,
+          "p50": 85.36035520560927,
+          "p90": 86.85044351827067
+        },
+        "food": {
+          "count": 22,
+          "p10": 27.83847472545824,
+          "p50": 66.1437258996746,
+          "p90": 386.94300323775525
+        },
+        "stone": {
+          "count": 22,
+          "p10": 18.971818536501583,
+          "p50": 49.30174568518875,
+          "p90": 83.50601019114302
+        },
+        "metal": {
+          "count": 22,
+          "p10": 28.331148680356982,
+          "p50": 60.05455505900675,
+          "p90": 173.30338108287714
+        },
+        "oil": {
+          "count": 22,
+          "p10": 10.5672852783827,
+          "p50": 42.990624596269505,
+          "p90": 122.6941736665657
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 1395,
+        "p10": 73.01095789195215,
+        "p50": 139.3125989954291,
+        "p90": 264.2549399435625
+      },
+      "nearestForeignCityDistance": {
+        "count": 22,
+        "p10": 266.4866104370568,
+        "p50": 341.14421194088163,
+        "p90": 534.2533938440606
+      },
+      "fifthForeignCityDistance": {
+        "count": 22,
+        "p10": 400.84984792863344,
+        "p50": 588.8426630720003,
+        "p90": 836.013065522214
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 3.667863621903718,
+        "p50": 4.973784787600479,
+        "p90": 7.52770015173941
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 6.046381829563197,
+        "p50": 8.253259889693949,
+        "p90": 13.14014967752265
+      }
+    }
+  },
+  "britishLanding": {
+    "status": "arrived",
+    "target": "United Kingdom District 22",
+    "estimatedHours": 26.41747252231925,
+    "elapsedHours": 18.75,
+    "states": [
+      "moving",
+      "embarking",
+      "atSea",
+      "disembarking",
+      "idle"
+    ]
+  },
+  "expansion": [
+    {
+      "country": "Algeria",
+      "target": "Cartagena",
+      "routeNodes": 7,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Canada",
+      "target": "Québec",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Czechoslovakia",
+      "target": "Stuttgart",
+      "routeNodes": 2,
+      "confirmedWars": 2
+    },
+    {
+      "country": "Egypt",
+      "target": "Jerusalem",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Finland",
+      "target": "Sweden Seat 2",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "France",
+      "target": "Perpignan",
+      "routeNodes": 1,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Germany",
+      "target": "Amsterdam",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Greece",
+      "target": "Tirana",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Hungary",
+      "target": "Vienna",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Italy",
+      "target": "Udine",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Morocco",
+      "target": "El Goléa",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Norway",
+      "target": "Göteborg",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Poland",
+      "target": "Ostrava",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Portugal",
+      "target": "Madrid",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Romania",
+      "target": "Sofia",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Soviet Union",
+      "target": "St.  Petersburg",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Spain",
+      "target": "Coimbra",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Sweden",
+      "target": "Norway Seat 2",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Turkey",
+      "target": "Seres",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "United Kingdom",
+      "target": "Brussels",
+      "routeNodes": 10,
+      "confirmedWars": 1
+    },
+    {
+      "country": "United States",
+      "target": "Flint",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Yugoslavia",
+      "target": "Maribor",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    }
+  ],
+  "renderer": {
+    "hash": "7a2f4bb20026f776aa3d25d58627790c9d2cbe32804ea95bf35c4e9d98e1a97a",
+    "country": "United Kingdom",
+    "selectableCountries": 22,
+    "lobbyRasterVerified": true,
+    "provinceHit": true,
+    "renderer": "canvas2d",
+    "provinces": 634,
+    "revisions": 1,
+    "assets": {
+      "barriers.f32": 200,
+      "borders.f32": 200,
+      "buildings.f32": 200,
+      "campaign-country-ids.u16": 200,
+      "coast.rg8": 200,
+      "connections.f32": 200,
+      "height.f32": 200,
+      "hidden-connection-indices.u32": 200,
+      "hidden-connection-vertices.f32": 200,
+      "lamps.f32": 200,
+      "navigation.rgba8": 200,
+      "province-adjacency.u32": 200,
+      "province-details.json": 200,
+      "province-ids.u16": 200,
+      "province-label-data.f32": 200,
+      "province-owners.u32": 200,
+      "road-centerlines.f32": 200,
+      "road-indices.u32": 200,
+      "road-network.json": 200,
+      "road-vertices.f32": 200,
+      "signs.f32": 200,
+      "surface.rgba8": 200,
+      "terrain-albedo.rgba8": 200,
+      "terrain-normal.rg8": 200,
+      "trees.f32": 200,
+      "waterway-indices.u32": 200,
+      "waterway-vertices.f32": 200,
+      "world-chunks.json": 200,
+      "world.json": 200
+    },
+    "errors": [],
+    "warnings": [],
+    "rendererNotes": [],
+    "excludedExternalAudio": [
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Honor_Bound.ogg",
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Land_between_the_two_Seas.ogg"
+    ],
+    "sourceRiverPixels": 103183
+  },
+  "isolatedCropRegression": {
+    "provinceCount": 40,
+    "countryCount": 4,
+    "combinedComponents": 1,
+    "portCount": 10,
+    "adjacencyPairs": 54,
+    "routeCounts": {
+      "port": 10,
+      "road": 54,
+      "sea": 10
+    },
+    "area": {
+      "count": 40,
+      "max": 70527.05583675529,
+      "mean": 22517.41059740747,
+      "min": 371.3315300461282,
+      "p10": 1450.1325723386153,
+      "p50": 23403.283192140807,
+      "p90": 41952.79337314713
+    },
+    "compactness": {
+      "count": 40,
+      "max": 0.8398731261899642,
+      "mean": 0.625742157334812,
+      "min": 0.38073360014392593,
+      "p10": 0.5070498993217516,
+      "p50": 0.6216987073075936,
+      "p90": 0.7466977626363155
+    },
+    "boundaryVertices": {
+      "count": 40,
+      "max": 228,
+      "mean": 118.175,
+      "min": 18,
+      "p10": 32.7,
+      "p50": 121,
+      "p90": 190.70000000000002
+    },
+    "roadLength": {
+      "count": 54,
+      "max": 362.3407283464438,
+      "mean": 238.50817869873,
+      "min": 45.89234206078484,
+      "p10": 180.66220088670556,
+      "p50": 240.52727393397578,
+      "p90": 311.72689211312587
+    },
+    "seaLength": {
+      "count": 10,
+      "max": 1464.5341610497226,
+      "mean": 593.658217503952,
+      "min": 23.079299609595786,
+      "p10": 88.72698329479638,
+      "p50": 458.72407670179905,
+      "p90": 1145.2911777371235
+    },
+    "sourceHash": "6dd2ce6e8f7751610eb90ad3308ad65c0a1b043a64f64478b3819c9fde18246d",
+    "method": "balanced",
+    "finalAbsoluteProvinceCellError": 13054.376811594202
+  }
+}

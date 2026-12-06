@@ -32,6 +32,8 @@ Each command writes aggregate `metrics.json` and `summary.md` to a new directory
 
 Run `prepare-earth` to produce a normalized Earth crop from pinned Natural Earth data, and `generalize` to check the island and channel policy and create a source/playable overlay. The [geography review](docs/geography-review.md) includes commands, comparisons and previews.
 
+The [Europe at War review](docs/europe-at-war-review.md) covers the 634-province generated scenario, evaluation and isolated Ironfronts build.
+
 ## Generate a playable theatre
 
 ```sh
