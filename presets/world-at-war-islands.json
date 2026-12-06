@@ -1,0 +1,30 @@
+{
+  "minIslandArea": 190,
+  "ordinaryIslandArea": 14000,
+  "minPlayableFootprint": 3,
+  "optionalSmallIslandBudget": 34,
+  "maxRepresentativesPerCluster": 2,
+  "archipelagoLinkDistance": 145,
+  "maxEnlargementRatio": 100,
+  "minNavigableChannelWidth": 1,
+  "preserveSubcellRequiredIslands": true,
+  "requiredFeatureProvinceCounts": {
+    "midway": 2,
+    "malta": 2,
+    "tahiti": 2,
+    "saipan": 2,
+    "rota": 2,
+    "chuuk-udot": 2,
+    "lombok": 2,
+    "crete": 2,
+    "jamaica": 2,
+    "andros": 2,
+    "santa-cruz": 2,
+    "santa-isabel": 2,
+    "grande-terre": 2
+  },
+  "channelSubsamples": 21,
+  "maxChannelLandCellsPerLeg": 55,
+  "omitNarrowLandFragments": true,
+  "minimumCropFragmentArea": 9000
+}

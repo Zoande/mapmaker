@@ -1,0 +1,1646 @@
+{
+  "coordinates": "longitude-latitude",
+  "background": 0.1,
+  "sites": [
+    {
+      "name": "Paris Basin",
+      "resource": "food",
+      "point": [
+        2.4,
+        48.2
+      ],
+      "radius": 127,
+      "strength": 0.195
+    },
+    {
+      "name": "Lower Rhine",
+      "resource": "food",
+      "point": [
+        6.6,
+        51.2
+      ],
+      "radius": 87,
+      "strength": 0.182
+    },
+    {
+      "name": "Polish Plain",
+      "resource": "food",
+      "point": [
+        18.7,
+        51.4
+      ],
+      "radius": 94,
+      "strength": 0.169
+    },
+    {
+      "name": "Po Valley",
+      "resource": "food",
+      "point": [
+        10.7,
+        45.0
+      ],
+      "radius": 87,
+      "strength": 0.273
+    },
+    {
+      "name": "Danube Plain",
+      "resource": "food",
+      "point": [
+        25.0,
+        44.1
+      ],
+      "radius": 100,
+      "strength": 0.221
+    },
+    {
+      "name": "Black Sea steppe",
+      "resource": "food",
+      "point": [
+        32.0,
+        47.5
+      ],
+      "radius": 147,
+      "strength": 0.286
+    },
+    {
+      "name": "Lower Nile",
+      "resource": "food",
+      "point": [
+        31.2,
+        30.5
+      ],
+      "radius": 70,
+      "strength": 0.338
+    },
+    {
+      "name": "Guadalquivir",
+      "resource": "food",
+      "point": [
+        -5.3,
+        37.5
+      ],
+      "radius": 100,
+      "strength": 0.182
+    },
+    {
+      "name": "Lower Dnieper",
+      "resource": "food",
+      "point": [
+        35.0,
+        46.6
+      ],
+      "radius": 87,
+      "strength": 0.195
+    },
+    {
+      "name": "Pannonian Basin",
+      "resource": "food",
+      "point": [
+        19.4,
+        46.7
+      ],
+      "radius": 100,
+      "strength": 0.208
+    },
+    {
+      "name": "Scottish Highlands",
+      "resource": "stone",
+      "point": [
+        -4.3,
+        57.0
+      ],
+      "radius": 100,
+      "strength": 0.208
+    },
+    {
+      "name": "Alpine arc",
+      "resource": "stone",
+      "point": [
+        9.8,
+        46.4
+      ],
+      "radius": 141,
+      "strength": 0.286
+    },
+    {
+      "name": "Carpathians",
+      "resource": "stone",
+      "point": [
+        24.7,
+        46.0
+      ],
+      "radius": 114,
+      "strength": 0.234
+    },
+    {
+      "name": "Caucasus ridge",
+      "resource": "stone",
+      "point": [
+        43.8,
+        43.0
+      ],
+      "radius": 121,
+      "strength": 0.234
+    },
+    {
+      "name": "Atlas Mountains",
+      "resource": "stone",
+      "point": [
+        -5.2,
+        32.6
+      ],
+      "radius": 127,
+      "strength": 0.26
+    },
+    {
+      "name": "Caledonian belt",
+      "resource": "stone",
+      "point": [
+        9.4,
+        62.2
+      ],
+      "radius": 107,
+      "strength": 0.221
+    },
+    {
+      "name": "Iberian ranges",
+      "resource": "stone",
+      "point": [
+        -2.0,
+        40.5
+      ],
+      "radius": 87,
+      "strength": 0.156
+    },
+    {
+      "name": "Taurus Mountains",
+      "resource": "stone",
+      "point": [
+        34.0,
+        37.6
+      ],
+      "radius": 134,
+      "strength": 0.26
+    },
+    {
+      "name": "Kiruna ore district",
+      "resource": "metal",
+      "point": [
+        20.2,
+        67.86
+      ],
+      "radius": 80,
+      "strength": 0.351
+    },
+    {
+      "name": "Lorraine ore belt",
+      "resource": "metal",
+      "point": [
+        5.9,
+        49.3
+      ],
+      "radius": 70,
+      "strength": 0.286
+    },
+    {
+      "name": "Rhine Ruhr",
+      "resource": "metal",
+      "point": [
+        7.4,
+        51.5
+      ],
+      "radius": 70,
+      "strength": 0.26
+    },
+    {
+      "name": "Donets basin",
+      "resource": "metal",
+      "point": [
+        37.8,
+        48.0
+      ],
+      "radius": 100,
+      "strength": 0.364
+    },
+    {
+      "name": "Kryvyi Rih iron belt",
+      "resource": "metal",
+      "point": [
+        33.4,
+        48.0
+      ],
+      "radius": 74,
+      "strength": 0.234
+    },
+    {
+      "name": "Sierra Morena",
+      "resource": "metal",
+      "point": [
+        -4.7,
+        38.3
+      ],
+      "radius": 94,
+      "strength": 0.286
+    },
+    {
+      "name": "Upper Silesia",
+      "resource": "metal",
+      "point": [
+        18.7,
+        50.2
+      ],
+      "radius": 77,
+      "strength": 0.273
+    },
+    {
+      "name": "Central Sweden ore",
+      "resource": "metal",
+      "point": [
+        15.0,
+        60.0
+      ],
+      "radius": 84,
+      "strength": 0.26
+    },
+    {
+      "name": "Anatolian ore",
+      "resource": "metal",
+      "point": [
+        37.1,
+        39.4
+      ],
+      "radius": 94,
+      "strength": 0.26
+    },
+    {
+      "name": "English Midlands",
+      "resource": "metal",
+      "point": [
+        -1.6,
+        52.8
+      ],
+      "radius": 70,
+      "strength": 0.26
+    },
+    {
+      "name": "Ploiești petroleum",
+      "resource": "oil",
+      "point": [
+        26.0,
+        44.9
+      ],
+      "radius": 77,
+      "strength": 0.468
+    },
+    {
+      "name": "Absheron petroleum",
+      "resource": "oil",
+      "point": [
+        49.7,
+        40.4
+      ],
+      "radius": 94,
+      "strength": 0.507
+    },
+    {
+      "name": "Grozny field",
+      "resource": "oil",
+      "point": [
+        45.7,
+        43.3
+      ],
+      "radius": 77,
+      "strength": 0.416
+    },
+    {
+      "name": "Kirkuk field",
+      "resource": "oil",
+      "point": [
+        44.3,
+        35.6
+      ],
+      "radius": 100,
+      "strength": 0.429
+    },
+    {
+      "name": "Galician oil district",
+      "resource": "oil",
+      "point": [
+        23.3,
+        49.3
+      ],
+      "radius": 77,
+      "strength": 0.299
+    },
+    {
+      "name": "Hassi Messaoud basin",
+      "resource": "oil",
+      "point": [
+        5.9,
+        31.7
+      ],
+      "radius": 100,
+      "strength": 0.299
+    },
+    {
+      "name": "Suez petroleum",
+      "resource": "oil",
+      "point": [
+        33.0,
+        28.5
+      ],
+      "radius": 80,
+      "strength": 0.286
+    },
+    {
+      "name": "Canadian Prairies",
+      "resource": "food",
+      "point": [
+        -104,
+        51
+      ],
+      "radius": 290,
+      "strength": 0.8
+    },
+    {
+      "name": "US Corn Belt",
+      "resource": "food",
+      "point": [
+        -91,
+        41
+      ],
+      "radius": 300,
+      "strength": 0.94
+    },
+    {
+      "name": "Great Plains wheat",
+      "resource": "food",
+      "point": [
+        -99,
+        39
+      ],
+      "radius": 285,
+      "strength": 0.8
+    },
+    {
+      "name": "California Central Valley",
+      "resource": "food",
+      "point": [
+        -120.2,
+        36.8
+      ],
+      "radius": 145,
+      "strength": 0.73
+    },
+    {
+      "name": "Mississippi Delta",
+      "resource": "food",
+      "point": [
+        -91.1,
+        33
+      ],
+      "radius": 160,
+      "strength": 0.8
+    },
+    {
+      "name": "Mexican Bajío",
+      "resource": "food",
+      "point": [
+        -101.1,
+        21
+      ],
+      "radius": 145,
+      "strength": 0.72
+    },
+    {
+      "name": "Cuban sugar belt",
+      "resource": "food",
+      "point": [
+        -78.7,
+        21.5
+      ],
+      "radius": 160,
+      "strength": 0.65
+    },
+    {
+      "name": "Colombian coffee belt",
+      "resource": "food",
+      "point": [
+        -75.5,
+        5
+      ],
+      "radius": 170,
+      "strength": 0.63
+    },
+    {
+      "name": "Brazil Cerrado",
+      "resource": "food",
+      "point": [
+        -49,
+        -16
+      ],
+      "radius": 310,
+      "strength": 0.69
+    },
+    {
+      "name": "São Paulo crop belt",
+      "resource": "food",
+      "point": [
+        -48,
+        -22
+      ],
+      "radius": 240,
+      "strength": 0.79
+    },
+    {
+      "name": "Pampas",
+      "resource": "food",
+      "point": [
+        -61,
+        -34
+      ],
+      "radius": 350,
+      "strength": 0.92
+    },
+    {
+      "name": "Southern Chile valleys",
+      "resource": "food",
+      "point": [
+        -72.6,
+        -38
+      ],
+      "radius": 130,
+      "strength": 0.65
+    },
+    {
+      "name": "Senegal River Valley",
+      "resource": "food",
+      "point": [
+        -15,
+        16.3
+      ],
+      "radius": 135,
+      "strength": 0.62
+    },
+    {
+      "name": "Niger River Inland Delta",
+      "resource": "food",
+      "point": [
+        -4.9,
+        14.4
+      ],
+      "radius": 115,
+      "strength": 0.59
+    },
+    {
+      "name": "Gulf of Guinea croplands",
+      "resource": "food",
+      "point": [
+        -0.4,
+        7.1
+      ],
+      "radius": 275,
+      "strength": 0.64
+    },
+    {
+      "name": "Ethiopian Highlands",
+      "resource": "food",
+      "point": [
+        38.5,
+        9.5
+      ],
+      "radius": 245,
+      "strength": 0.75
+    },
+    {
+      "name": "Kenyan Highlands",
+      "resource": "food",
+      "point": [
+        36.2,
+        0.3
+      ],
+      "radius": 160,
+      "strength": 0.67
+    },
+    {
+      "name": "Zambezi Valley farming",
+      "resource": "food",
+      "point": [
+        29.5,
+        -16.2
+      ],
+      "radius": 175,
+      "strength": 0.68
+    },
+    {
+      "name": "Highveld maize belt",
+      "resource": "food",
+      "point": [
+        28,
+        -27.5
+      ],
+      "radius": 250,
+      "strength": 0.72
+    },
+    {
+      "name": "Indus plain",
+      "resource": "food",
+      "point": [
+        71.5,
+        30.5
+      ],
+      "radius": 250,
+      "strength": 0.83
+    },
+    {
+      "name": "Punjab",
+      "resource": "food",
+      "point": [
+        75.4,
+        30.8
+      ],
+      "radius": 230,
+      "strength": 0.86
+    },
+    {
+      "name": "Gangetic Plain",
+      "resource": "food",
+      "point": [
+        83,
+        26.8
+      ],
+      "radius": 370,
+      "strength": 0.96
+    },
+    {
+      "name": "Bengal Delta",
+      "resource": "food",
+      "point": [
+        90.4,
+        23.5
+      ],
+      "radius": 210,
+      "strength": 0.88
+    },
+    {
+      "name": "Deccan croplands",
+      "resource": "food",
+      "point": [
+        77,
+        16.4
+      ],
+      "radius": 285,
+      "strength": 0.72
+    },
+    {
+      "name": "Irrawaddy Delta",
+      "resource": "food",
+      "point": [
+        95.5,
+        16.8
+      ],
+      "radius": 160,
+      "strength": 0.8
+    },
+    {
+      "name": "Chao Phraya basin",
+      "resource": "food",
+      "point": [
+        100.25,
+        15.2
+      ],
+      "radius": 150,
+      "strength": 0.84
+    },
+    {
+      "name": "Mekong Delta",
+      "resource": "food",
+      "point": [
+        105.8,
+        10.2
+      ],
+      "radius": 150,
+      "strength": 0.87
+    },
+    {
+      "name": "Red River Delta",
+      "resource": "food",
+      "point": [
+        106.25,
+        20.8
+      ],
+      "radius": 145,
+      "strength": 0.77
+    },
+    {
+      "name": "Java rice belt",
+      "resource": "food",
+      "point": [
+        110.9,
+        -7.2
+      ],
+      "radius": 215,
+      "strength": 0.89
+    },
+    {
+      "name": "Central Luzon",
+      "resource": "food",
+      "point": [
+        120.72,
+        15.3
+      ],
+      "radius": 145,
+      "strength": 0.74
+    },
+    {
+      "name": "Sichuan Basin",
+      "resource": "food",
+      "point": [
+        104.9,
+        30.2
+      ],
+      "radius": 290,
+      "strength": 0.87
+    },
+    {
+      "name": "North China Plain",
+      "resource": "food",
+      "point": [
+        116.2,
+        35.9
+      ],
+      "radius": 340,
+      "strength": 0.94
+    },
+    {
+      "name": "Lower Yangtze",
+      "resource": "food",
+      "point": [
+        118.5,
+        31.8
+      ],
+      "radius": 280,
+      "strength": 0.9
+    },
+    {
+      "name": "Manchurian plain",
+      "resource": "food",
+      "point": [
+        124.3,
+        44.1
+      ],
+      "radius": 285,
+      "strength": 0.75
+    },
+    {
+      "name": "Korean west coast plains",
+      "resource": "food",
+      "point": [
+        126.7,
+        36.1
+      ],
+      "radius": 160,
+      "strength": 0.66
+    },
+    {
+      "name": "Kantō Plain",
+      "resource": "food",
+      "point": [
+        139.8,
+        36.2
+      ],
+      "radius": 140,
+      "strength": 0.67
+    },
+    {
+      "name": "Kazakh northern grain belt",
+      "resource": "food",
+      "point": [
+        65,
+        53
+      ],
+      "radius": 330,
+      "strength": 0.66
+    },
+    {
+      "name": "West Siberian grain belt",
+      "resource": "food",
+      "point": [
+        80,
+        54
+      ],
+      "radius": 300,
+      "strength": 0.64
+    },
+    {
+      "name": "Murray-Darling Basin",
+      "resource": "food",
+      "point": [
+        145,
+        -34
+      ],
+      "radius": 330,
+      "strength": 0.77
+    },
+    {
+      "name": "Western Australia Wheatbelt",
+      "resource": "food",
+      "point": [
+        117,
+        -32
+      ],
+      "radius": 185,
+      "strength": 0.68
+    },
+    {
+      "name": "Canterbury Plains",
+      "resource": "food",
+      "point": [
+        172.15,
+        -43.65
+      ],
+      "radius": 120,
+      "strength": 0.72
+    },
+    {
+      "name": "Canadian Shield",
+      "resource": "stone",
+      "point": [
+        -96,
+        54
+      ],
+      "radius": 460,
+      "strength": 0.79
+    },
+    {
+      "name": "Rocky Mountains quarries",
+      "resource": "stone",
+      "point": [
+        -110,
+        47
+      ],
+      "radius": 320,
+      "strength": 0.79
+    },
+    {
+      "name": "Appalachian quarry belt",
+      "resource": "stone",
+      "point": [
+        -81,
+        37
+      ],
+      "radius": 240,
+      "strength": 0.76
+    },
+    {
+      "name": "Sierra Madre",
+      "resource": "stone",
+      "point": [
+        -105,
+        24
+      ],
+      "radius": 280,
+      "strength": 0.73
+    },
+    {
+      "name": "Andes central highlands",
+      "resource": "stone",
+      "point": [
+        -72,
+        -14
+      ],
+      "radius": 330,
+      "strength": 0.77
+    },
+    {
+      "name": "Patagonian Andes",
+      "resource": "stone",
+      "point": [
+        -71,
+        -43
+      ],
+      "radius": 220,
+      "strength": 0.71
+    },
+    {
+      "name": "Brazilian highlands",
+      "resource": "stone",
+      "point": [
+        -44,
+        -19
+      ],
+      "radius": 275,
+      "strength": 0.74
+    },
+    {
+      "name": "Atlas quarries",
+      "resource": "stone",
+      "point": [
+        -5,
+        32
+      ],
+      "radius": 220,
+      "strength": 0.77
+    },
+    {
+      "name": "Ethiopian volcanic highlands",
+      "resource": "stone",
+      "point": [
+        38,
+        11
+      ],
+      "radius": 220,
+      "strength": 0.76
+    },
+    {
+      "name": "East African Rift quarries",
+      "resource": "stone",
+      "point": [
+        35,
+        -2
+      ],
+      "radius": 370,
+      "strength": 0.74
+    },
+    {
+      "name": "Southern African escarpment",
+      "resource": "stone",
+      "point": [
+        28,
+        -27
+      ],
+      "radius": 260,
+      "strength": 0.76
+    },
+    {
+      "name": "Zagros",
+      "resource": "stone",
+      "point": [
+        48,
+        33
+      ],
+      "radius": 265,
+      "strength": 0.76
+    },
+    {
+      "name": "Pamir",
+      "resource": "stone",
+      "point": [
+        72,
+        38.5
+      ],
+      "radius": 225,
+      "strength": 0.74
+    },
+    {
+      "name": "Himalayan foothills",
+      "resource": "stone",
+      "point": [
+        85,
+        28
+      ],
+      "radius": 370,
+      "strength": 0.86
+    },
+    {
+      "name": "Deccan trap rock",
+      "resource": "stone",
+      "point": [
+        75,
+        20
+      ],
+      "radius": 280,
+      "strength": 0.76
+    },
+    {
+      "name": "Yunnan plateau",
+      "resource": "stone",
+      "point": [
+        102,
+        25.5
+      ],
+      "radius": 225,
+      "strength": 0.77
+    },
+    {
+      "name": "Karakoram",
+      "resource": "stone",
+      "point": [
+        76,
+        35.5
+      ],
+      "radius": 225,
+      "strength": 0.76
+    },
+    {
+      "name": "Central Honshu quarries",
+      "resource": "stone",
+      "point": [
+        138,
+        36
+      ],
+      "radius": 195,
+      "strength": 0.72
+    },
+    {
+      "name": "Central Australian ranges",
+      "resource": "stone",
+      "point": [
+        133,
+        -24
+      ],
+      "radius": 225,
+      "strength": 0.7
+    },
+    {
+      "name": "Southern Alps",
+      "resource": "stone",
+      "point": [
+        170.5,
+        -43.5
+      ],
+      "radius": 150,
+      "strength": 0.77
+    },
+    {
+      "name": "Lake Superior iron range",
+      "resource": "metal",
+      "point": [
+        -92,
+        47.5
+      ],
+      "radius": 235,
+      "strength": 0.95
+    },
+    {
+      "name": "Bathurst mining camp",
+      "resource": "metal",
+      "point": [
+        -66,
+        47.5
+      ],
+      "radius": 145,
+      "strength": 0.64
+    },
+    {
+      "name": "Sudbury nickel belt",
+      "resource": "metal",
+      "point": [
+        -81,
+        46.6
+      ],
+      "radius": 150,
+      "strength": 0.84
+    },
+    {
+      "name": "Arizona copper belt",
+      "resource": "metal",
+      "point": [
+        -111,
+        33
+      ],
+      "radius": 250,
+      "strength": 0.83
+    },
+    {
+      "name": "Alaska mineral belt",
+      "resource": "metal",
+      "point": [
+        -150,
+        64
+      ],
+      "radius": 285,
+      "strength": 0.62
+    },
+    {
+      "name": "Mexican silver belt",
+      "resource": "metal",
+      "point": [
+        -103,
+        24
+      ],
+      "radius": 230,
+      "strength": 0.7
+    },
+    {
+      "name": "Jamaican bauxite",
+      "resource": "metal",
+      "point": [
+        -77.2,
+        18.1
+      ],
+      "radius": 105,
+      "strength": 0.65
+    },
+    {
+      "name": "Carajás",
+      "resource": "metal",
+      "point": [
+        -50.2,
+        -6.1
+      ],
+      "radius": 190,
+      "strength": 0.93
+    },
+    {
+      "name": "Minas Gerais iron quadrangle",
+      "resource": "metal",
+      "point": [
+        -43.9,
+        -20
+      ],
+      "radius": 170,
+      "strength": 0.92
+    },
+    {
+      "name": "Andean Copper Belt",
+      "resource": "metal",
+      "point": [
+        -69,
+        -23
+      ],
+      "radius": 255,
+      "strength": 0.97
+    },
+    {
+      "name": "Peruvian polymetallic belt",
+      "resource": "metal",
+      "point": [
+        -75,
+        -11
+      ],
+      "radius": 230,
+      "strength": 0.85
+    },
+    {
+      "name": "Bolivian tin belt",
+      "resource": "metal",
+      "point": [
+        -66.5,
+        -19.5
+      ],
+      "radius": 200,
+      "strength": 0.79
+    },
+    {
+      "name": "Guiana bauxite belt",
+      "resource": "metal",
+      "point": [
+        -58.25,
+        6.1
+      ],
+      "radius": 165,
+      "strength": 0.68
+    },
+    {
+      "name": "Guinea bauxite belt",
+      "resource": "metal",
+      "point": [
+        -13.6,
+        10.5
+      ],
+      "radius": 155,
+      "strength": 0.78
+    },
+    {
+      "name": "Katanga Copperbelt",
+      "resource": "metal",
+      "point": [
+        27.5,
+        -11.2
+      ],
+      "radius": 250,
+      "strength": 0.96
+    },
+    {
+      "name": "Witwatersrand goldfield",
+      "resource": "metal",
+      "point": [
+        27.6,
+        -26.2
+      ],
+      "radius": 175,
+      "strength": 0.91
+    },
+    {
+      "name": "Bushveld Complex",
+      "resource": "metal",
+      "point": [
+        28.1,
+        -24.4
+      ],
+      "radius": 170,
+      "strength": 0.87
+    },
+    {
+      "name": "Zimbabwe Great Dyke",
+      "resource": "metal",
+      "point": [
+        30.4,
+        -19
+      ],
+      "radius": 160,
+      "strength": 0.82
+    },
+    {
+      "name": "Tsumeb belt",
+      "resource": "metal",
+      "point": [
+        17,
+        -19.2
+      ],
+      "radius": 140,
+      "strength": 0.7
+    },
+    {
+      "name": "Silurian Urals",
+      "resource": "metal",
+      "point": [
+        59,
+        57
+      ],
+      "radius": 285,
+      "strength": 0.92
+    },
+    {
+      "name": "Norilsk district",
+      "resource": "metal",
+      "point": [
+        88.2,
+        69.3
+      ],
+      "radius": 145,
+      "strength": 0.85
+    },
+    {
+      "name": "Kazakh copper fields",
+      "resource": "metal",
+      "point": [
+        67.5,
+        48.2
+      ],
+      "radius": 245,
+      "strength": 0.87
+    },
+    {
+      "name": "Odisha iron and manganese",
+      "resource": "metal",
+      "point": [
+        85.6,
+        22.2
+      ],
+      "radius": 230,
+      "strength": 0.9
+    },
+    {
+      "name": "Central Indian iron belt",
+      "resource": "metal",
+      "point": [
+        81,
+        20.4
+      ],
+      "radius": 245,
+      "strength": 0.86
+    },
+    {
+      "name": "Bangka tin belt",
+      "resource": "metal",
+      "point": [
+        106.1,
+        -2.2
+      ],
+      "radius": 125,
+      "strength": 0.78
+    },
+    {
+      "name": "Malayan tin belt",
+      "resource": "metal",
+      "point": [
+        101.2,
+        4.6
+      ],
+      "radius": 170,
+      "strength": 0.81
+    },
+    {
+      "name": "Sulawesi nickel belt",
+      "resource": "metal",
+      "point": [
+        121.5,
+        -2.7
+      ],
+      "radius": 190,
+      "strength": 0.8
+    },
+    {
+      "name": "New Caledonian nickel",
+      "resource": "metal",
+      "point": [
+        165.7,
+        -21.5
+      ],
+      "radius": 115,
+      "strength": 0.81
+    },
+    {
+      "name": "Pilbara iron ore",
+      "resource": "metal",
+      "point": [
+        118.5,
+        -22.3
+      ],
+      "radius": 255,
+      "strength": 0.96
+    },
+    {
+      "name": "Mount Isa mineral belt",
+      "resource": "metal",
+      "point": [
+        139.5,
+        -20.7
+      ],
+      "radius": 225,
+      "strength": 0.85
+    },
+    {
+      "name": "Broken Hill",
+      "resource": "metal",
+      "point": [
+        141.5,
+        -32
+      ],
+      "radius": 185,
+      "strength": 0.82
+    },
+    {
+      "name": "Anshan iron ore",
+      "resource": "metal",
+      "point": [
+        123,
+        41
+      ],
+      "radius": 175,
+      "strength": 0.9
+    },
+    {
+      "name": "Daye iron and copper district",
+      "resource": "metal",
+      "point": [
+        115,
+        30
+      ],
+      "radius": 190,
+      "strength": 0.79
+    },
+    {
+      "name": "Yunnan tin belt",
+      "resource": "metal",
+      "point": [
+        103.2,
+        23.4
+      ],
+      "radius": 210,
+      "strength": 0.81
+    },
+    {
+      "name": "Alberta foothills",
+      "resource": "oil",
+      "point": [
+        -114,
+        52
+      ],
+      "radius": 240,
+      "strength": 0.88
+    },
+    {
+      "name": "North Slope",
+      "resource": "oil",
+      "point": [
+        -149.5,
+        70.2
+      ],
+      "radius": 165,
+      "strength": 0.86
+    },
+    {
+      "name": "California San Joaquin petroleum",
+      "resource": "oil",
+      "point": [
+        -119.3,
+        35.5
+      ],
+      "radius": 165,
+      "strength": 0.8
+    },
+    {
+      "name": "Permian Basin",
+      "resource": "oil",
+      "point": [
+        -103,
+        32
+      ],
+      "radius": 240,
+      "strength": 0.97
+    },
+    {
+      "name": "Midcontinent petroleum",
+      "resource": "oil",
+      "point": [
+        -97,
+        36
+      ],
+      "radius": 230,
+      "strength": 0.88
+    },
+    {
+      "name": "Gulf Coast petroleum",
+      "resource": "oil",
+      "point": [
+        -94,
+        29.3
+      ],
+      "radius": 270,
+      "strength": 0.94
+    },
+    {
+      "name": "Lake Maracaibo",
+      "resource": "oil",
+      "point": [
+        -71.5,
+        9.7
+      ],
+      "radius": 145,
+      "strength": 0.95
+    },
+    {
+      "name": "Orinoco belt",
+      "resource": "oil",
+      "point": [
+        -63,
+        8.5
+      ],
+      "radius": 230,
+      "strength": 0.86
+    },
+    {
+      "name": "Trinidad basin",
+      "resource": "oil",
+      "point": [
+        -61.5,
+        10.2
+      ],
+      "radius": 85,
+      "strength": 0.72
+    },
+    {
+      "name": "Recôncavo basin",
+      "resource": "oil",
+      "point": [
+        -38.6,
+        -12.5
+      ],
+      "radius": 130,
+      "strength": 0.63
+    },
+    {
+      "name": "Neuquén basin",
+      "resource": "oil",
+      "point": [
+        -68.4,
+        -38.5
+      ],
+      "radius": 205,
+      "strength": 0.74
+    },
+    {
+      "name": "Gulf of Guinea petroleum",
+      "resource": "oil",
+      "point": [
+        5.5,
+        5.1
+      ],
+      "radius": 215,
+      "strength": 0.91
+    },
+    {
+      "name": "Cabinda petroleum",
+      "resource": "oil",
+      "point": [
+        12.15,
+        -5.7
+      ],
+      "radius": 140,
+      "strength": 0.75
+    },
+    {
+      "name": "Libyan Sirte basin",
+      "resource": "oil",
+      "point": [
+        19,
+        28.5
+      ],
+      "radius": 230,
+      "strength": 0.95
+    },
+    {
+      "name": "Algerian Saharan petroleum",
+      "resource": "oil",
+      "point": [
+        5.7,
+        31.7
+      ],
+      "radius": 250,
+      "strength": 0.88
+    },
+    {
+      "name": "Gulf of Suez petroleum",
+      "resource": "oil",
+      "point": [
+        32.9,
+        28.5
+      ],
+      "radius": 130,
+      "strength": 0.74
+    },
+    {
+      "name": "Sudan Muglad basin",
+      "resource": "oil",
+      "point": [
+        29.4,
+        9.3
+      ],
+      "radius": 200,
+      "strength": 0.75
+    },
+    {
+      "name": "Mesopotamian petroleum",
+      "resource": "oil",
+      "point": [
+        47.1,
+        30.7
+      ],
+      "radius": 250,
+      "strength": 0.97
+    },
+    {
+      "name": "Zagros foothills petroleum",
+      "resource": "oil",
+      "point": [
+        49.1,
+        31.2
+      ],
+      "radius": 230,
+      "strength": 0.95
+    },
+    {
+      "name": "Arabian Gulf petroleum",
+      "resource": "oil",
+      "point": [
+        49.6,
+        25.5
+      ],
+      "radius": 270,
+      "strength": 0.98
+    },
+    {
+      "name": "Oman petroleum",
+      "resource": "oil",
+      "point": [
+        56.3,
+        21.2
+      ],
+      "radius": 170,
+      "strength": 0.76
+    },
+    {
+      "name": "Caspian offshore belt",
+      "resource": "oil",
+      "point": [
+        50,
+        40.3
+      ],
+      "radius": 230,
+      "strength": 0.88
+    },
+    {
+      "name": "Volga–Urals petroleum",
+      "resource": "oil",
+      "point": [
+        53,
+        54.1
+      ],
+      "radius": 265,
+      "strength": 0.9
+    },
+    {
+      "name": "West Siberian basin",
+      "resource": "oil",
+      "point": [
+        74.1,
+        61.1
+      ],
+      "radius": 335,
+      "strength": 0.94
+    },
+    {
+      "name": "Emba petroleum",
+      "resource": "oil",
+      "point": [
+        54.4,
+        47.1
+      ],
+      "radius": 175,
+      "strength": 0.78
+    },
+    {
+      "name": "Assam petroleum",
+      "resource": "oil",
+      "point": [
+        95.15,
+        27.3
+      ],
+      "radius": 160,
+      "strength": 0.75
+    },
+    {
+      "name": "Irrawaddy petroleum",
+      "resource": "oil",
+      "point": [
+        94.85,
+        20.5
+      ],
+      "radius": 140,
+      "strength": 0.76
+    },
+    {
+      "name": "North Sumatra petroleum",
+      "resource": "oil",
+      "point": [
+        97.9,
+        4.15
+      ],
+      "radius": 170,
+      "strength": 0.83
+    },
+    {
+      "name": "Central Sumatra petroleum",
+      "resource": "oil",
+      "point": [
+        101.4,
+        1.3
+      ],
+      "radius": 170,
+      "strength": 0.83
+    },
+    {
+      "name": "Borneo petroleum",
+      "resource": "oil",
+      "point": [
+        117,
+        0.2
+      ],
+      "radius": 215,
+      "strength": 0.84
+    },
+    {
+      "name": "Daqing petroleum",
+      "resource": "oil",
+      "point": [
+        125,
+        46.4
+      ],
+      "radius": 190,
+      "strength": 0.88
+    },
+    {
+      "name": "Sichuan petroleum",
+      "resource": "oil",
+      "point": [
+        105.2,
+        30.3
+      ],
+      "radius": 200,
+      "strength": 0.73
+    },
+    {
+      "name": "Gippsland petroleum",
+      "resource": "oil",
+      "point": [
+        147.2,
+        -38.5
+      ],
+      "radius": 140,
+      "strength": 0.79
+    },
+    {
+      "name": "Browse basin petroleum",
+      "resource": "oil",
+      "point": [
+        123,
+        -15.5
+      ],
+      "radius": 175,
+      "strength": 0.71
+    }
+  ]
+}
