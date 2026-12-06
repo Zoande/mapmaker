@@ -3,8 +3,8 @@ import type { Crossing } from './boundaries.js';
 import type { generalize } from './islands.js';
 import type { partition as partitionMap } from './partition.js';
 import type { Grid } from './grid.js';
-import { distanceSteps } from './grid.js';
-import { shortestPaths, tracePath } from './search.js';
+import { components, distanceSteps } from './grid.js';
+import { shortestPaths, tracePath, tracePortFrontiers } from './search.js';
 
 export interface Route {
   id: string;
@@ -77,6 +77,7 @@ export function routeMap(
   adjacency: readonly Crossing[],
   seaLinks: number,
   strategicPorts: readonly StrategicPort[] = [],
+  seaRouting: 'pairwise' | 'frontier' = 'pairwise',
 ) {
   const { grid, land, retained, finalWater } = geography;
   const { labels, fields, provinces } = partition;
@@ -129,8 +130,14 @@ export function routeMap(
   type Site = Approach & { component: typeof retained[number]; cost: number; designation?: string };
   const chosen: Site[] = [];
   const coast: Site[] = [];
+  // An isthmus can face disconnected navigable basins. Each needs its own
+  // access through continental roads so its offshore provinces can be reached.
+  const basins = seaRouting === 'frontier'
+    ? waterFootprint === 1 ? finalWater.labels : components(grid, (a, b) => nav[a] === nav[b]).labels
+    : undefined;
+  const occupied = new Set<number>();
   for (const component of retained) {
-    const byCountry = new Map<string, typeof chosen[number]>();
+    const bestApproaches = new Map<string, Site[]>();
     for (const cell of component.cells) {
       const p = provinceAt(cell);
       grid.neighbors(cell, water => {
@@ -142,18 +149,33 @@ export function routeMap(
           + (p.urban ? 0 : 2.2 * Math.min(grid.dx, grid.dy));
         const site = { cell, water, sea, component, cost };
         if (strategicPorts.length) coast.push(site);
-        if (cost < (byCountry.get(p.country)?.cost ?? Infinity)) byCountry.set(p.country, site);
+        const key = basins ? p.country + ':' + basins[sea] : p.country;
+        const candidates = bestApproaches.get(key) ?? [];
+        if (!basins && cost < (candidates[0]?.cost ?? Infinity)) bestApproaches.set(key, [site]);
+        if (basins) {
+          candidates.push(site);
+          bestApproaches.set(key, candidates);
+        }
       });
     }
-    if (!byCountry.size && component.shore.size) throw new Error('No navigable port for ' + component.id);
-    chosen.push(...[...byCountry.values()].sort((a, b) => a.cost - b.cost || a.cell - b.cell));
+    if (!bestApproaches.size && component.shore.size) throw new Error('No navigable port for ' + component.id);
+    const sites = [...bestApproaches.values()].map(candidates => {
+      const site = candidates.sort((a, b) => a.cost - b.cost || a.cell - b.cell)
+        .find(candidate => !basins || !occupied.has(candidate.sea));
+      if (site) occupied.add(site.sea);
+      return site;
+    }).filter(site => site !== undefined);
+    chosen.push(...sites.sort((a, b) => a.cost - b.cost || a.cell - b.cell));
   }
   for (const request of strategicPorts) {
-    const matches = coast.filter(site => provinceAt(site.cell).country === request.country)
+    const nearest = coast.filter(site => provinceAt(site.cell).country === request.country)
       .map(site => ({ site, distance: grid.distance(request.point, grid.point(site.cell)) }))
-      .filter(site => site.distance <= request.searchRadius)
       .sort((a, b) => a.distance - b.distance || a.site.cost - b.site.cost || a.site.cell - b.site.cell);
-    if (!matches.length) throw new Error('Strategic port has no safe coastal approach: ' + request.id);
+    if (!nearest.length || nearest[0].distance > request.searchRadius) {
+      const closest = nearest.length ? ' (nearest approach ' + Math.round(nearest[0].distance) + ' map units away)' : '';
+      throw new Error('Strategic port has no safe coastal approach: ' + request.id + closest);
+    }
+    const matches = nearest.filter(site => site.distance <= request.searchRadius);
     const match = matches.find(({ site }) => {
       const current = chosen.find(port => port.sea === site.sea);
       return !current || !current.designation && provinceAt(current.cell).country === request.country;
@@ -178,13 +200,12 @@ export function routeMap(
     routes.push({ id: 'approach-' + id, type: 'port', from: p.id, to: id, points, length: length(grid, points), shoreIndex });
   }
 
-  const seaEdges: { from: number; to: number; score: number; path: number[] }[] = [];
-  for (let from = 0; from < ports.length - 1; from++) {
+  const oceanCost = (a: number, b: number) => nav[b]
+    ? stepLength(grid, a, b) * (1 + 3 / Math.max(1, depth[b])) : Infinity;
+  const seaEdges = seaRouting === 'frontier' ? tracePortFrontiers(grid, chosen.map(port => port.sea), oceanCost) : [];
+  for (let from = 0; seaRouting === 'pairwise' && from < ports.length - 1; from++) {
     const targets = new Set(chosen.slice(from + 1).map(approach => approach.sea));
-    const { scores, previous } = shortestPaths(grid, [chosen[from].sea], (a, b) => {
-      if (!nav[b]) return Infinity;
-      return stepLength(grid, a, b) * (1 + 3 / Math.max(1, depth[b]));
-    }, cell => { targets.delete(cell); return targets.size === 0; }, true);
+    const { scores, previous } = shortestPaths(grid, [chosen[from].sea], oceanCost, cell => { targets.delete(cell); return targets.size === 0; }, true);
     for (let to = from + 1; to < ports.length; to++) {
       const cell = chosen[to].sea;
       if (Number.isFinite(scores[cell])) seaEdges.push({ from, to, score: scores[cell], path: tracePath(previous, cell) });

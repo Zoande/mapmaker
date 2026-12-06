@@ -125,7 +125,8 @@ export function validateWorld(world: World) {
   }
   validate(landRoutes.size === knownAdjacency.size && portRoutes.size === ports.size, 'A border or port lacks its movement route');
   const combined = connectedGroups(nodes.keys(), id => links[id]);
-  validate(combined.groups.length === 1, 'Combined road and sea graph has ' + combined.groups.length + ' components');
+  validate(combined.groups.length === 1, 'Combined road and sea graph has ' + combined.groups.length + ' components'
+    + combined.groups.map(group => ' · ' + group.length + ' nodes near ' + nodes[group[0]].id).join(''));
 
   const geometry = world.provinces.map(province => {
     let area = 0, perimeter = 0, vertices = 0;

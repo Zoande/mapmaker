@@ -38,6 +38,7 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
   const left = (1200 - scale * width) / 2;
   const top = 103;
   const countries = new Map(world.countries.map(country => [country.id, country]));
+  const provincesById = new Map(world.provinces.map(province => [province.id, province]));
   const capitals = new Set(world.countries.map(country => country.capital));
   const provinces = world.provinces.map(p => {
     const fill = mode === 'terrain' ? terrainTone[p.terrain] : paintCountry(countries.get(p.owner)!.color, p.landscape.relief, p.urban);
@@ -45,8 +46,8 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
       + esc(p.name + ' · ' + countries.get(p.owner)!.name + ' · ' + p.terrain) + '</title></path>';
   }).join('');
   const borders = world.arcs.filter(a => !a.seam).map(arc => {
-    const international = arc.left && arc.right && world.provinces.find(p => p.id === arc.left)!.owner
-      !== world.provinces.find(p => p.id === arc.right)!.owner;
+    const international = arc.left && arc.right && provincesById.get(arc.left)!.owner
+      !== provincesById.get(arc.right)!.owner;
     const edge = !arc.left || !arc.right;
     return '<path d="' + pathLine(arc.points) + '" stroke="' + (edge ? '#4a666a' : international ? '#3d4540' : '#596559')
       + '" stroke-opacity="' + (edge || international ? '0.95' : '0.60') + '" stroke-width="'
@@ -71,27 +72,46 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
     return '<circle cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="' + (isCapital ? 4.7 : province.urban ? 3.1 : 1.6)
       + '" fill="#1e302d" stroke="#fcf7e9" stroke-width="' + (isCapital ? 1.35 : 0.75) + '"/>';
   }).join('');
-  const capitalLabels = world.provinces.filter(p => capitals.has(p.id)).map(p => {
+  const labelBounds: { left: number; right: number; top: number; bottom: number }[] = [];
+  const capitalLabels = world.countries.toSorted((a, b) => b.urbanQuota - a.urbanQuota).map(country => {
+    const p = provincesById.get(country.capital)!;
     const [x, y] = position(p.anchor);
-    const placement = x > left + scale * width - 125 ? -1 : 1;
-    const labelY = y + (y > top + scale * height - 23 ? -11 : 16);
-    return '<text x="' + fmt(x + 9 * placement) + '" y="' + fmt(labelY) + '" text-anchor="'
-      + (placement < 0 ? 'end' : 'start') + '" font-size="15" font-weight="bold" paint-order="stroke" stroke="#f8f2e5" stroke-width="3">'
+    const font = world.countries.length > 12 ? 12 : 15;
+    const estimatedWidth = p.name.length * font * 0.61;
+    const placements = [[1, 15], [1, -8], [-1, 15], [-1, -8]];
+    const placement = placements.find(([side, offset]) => {
+      const base = x + 7 * side, labelY = y + offset;
+      const bounds = { left: side > 0 ? base : base - estimatedWidth, right: side > 0 ? base + estimatedWidth : base,
+        top: labelY - font, bottom: labelY + 3 };
+      if (bounds.left < left || bounds.right > left + scale * width || bounds.top < top
+        || bounds.bottom > top + scale * height || labelBounds.some(other => bounds.left <= other.right + 4
+          && bounds.right >= other.left - 4 && bounds.bottom >= other.top && bounds.top <= other.bottom)) return false;
+      labelBounds.push(bounds);
+      return true;
+    });
+    if (!placement) return '';
+    const [side, offset] = placement;
+    return '<text x="' + fmt(x + 7 * side) + '" y="' + fmt(y + offset) + '" text-anchor="'
+      + (side < 0 ? 'end' : 'start') + '" font-size="' + font + '" font-weight="bold" paint-order="stroke" stroke="#f8f2e5" stroke-width="3">'
       + esc(p.name) + '</text>';
   }).join('');
   const legendY = top + scale * height + 27;
+  const legendColumns = world.countries.length > 6 ? 7 : 6;
+  const legendRows = mode === 'political' ? Math.ceil(world.countries.length / legendColumns) : 1;
+  const keyY = legendY + 20 * legendRows;
   const legend = mode === 'political' ? world.countries.map((country, i) => ({
-    name: country.name, color: country.color, x: 36 + i * Math.min(180, 1128 / world.countries.length),
-  })) : Object.entries(terrainTone).map(([name, color], i) => ({ name, color, x: 36 + i * 150 }));
+    name: country.name, color: country.color, x: 36 + i % legendColumns * (1128 / legendColumns),
+    y: legendY + Math.floor(i / legendColumns) * 20,
+  })) : Object.entries(terrainTone).map(([name, color], i) => ({ name, color, x: 36 + i * 150, y: legendY }));
   return previewFrame(world.name + (mode === 'political' ? '' : ' · Terrain'),
-    world.provinces.length + ' provinces · ' + world.ports.length + ' ports · Seed ' + world.manifest.seed, legendY + 53,
+    world.provinces.length + ' provinces · ' + world.ports.length + ' ports · Seed ' + world.manifest.seed, keyY + 33,
     '<g transform="translate(' + left + ' ' + top + ') scale(' + scale + ')">'
     + '<rect width="' + width + '" height="' + height + '" fill="#cfe2e6" stroke="#698789" stroke-width="' + fmt(1 / scale) + '"/>'
     + provinces + '<g fill="none" stroke-linejoin="round" stroke-linecap="round">' + rivers + roads + borders + '</g></g>'
     + anchorMarkers + portMarkers + capitalLabels
-    + legend.map(item => '<rect x="' + item.x + '" y="' + (legendY - 12) + '" width="16" height="13" fill="' + item.color
-      + '"/><text x="' + (item.x + 23) + '" y="' + legendY + '" font-size="13">' + esc(item.name) + '</text>').join('')
-    + '<g font-size="13" fill="#455b59" transform="translate(36 ' + (legendY + 20) + ')">'
+    + legend.map(item => '<rect x="' + item.x + '" y="' + (item.y - 12) + '" width="16" height="13" fill="' + item.color
+      + '"/><text x="' + (item.x + 23) + '" y="' + item.y + '" font-size="13">' + esc(item.name) + '</text>').join('')
+    + '<g font-size="13" fill="#455b59" transform="translate(36 ' + keyY + ')">'
     + '<rect x="0" y="-8" width="18" height="9" fill="#a5a687"/><path d="M1 -4h16" stroke="#fff5db" stroke-width="1.5"/>'
     + '<text x="25" y="1">Roads</text>'
     + '<path d="M102 -4h19" stroke="#1c6b8c" stroke-dasharray="4 3"/><text x="128" y="1">Sea lanes</text>'

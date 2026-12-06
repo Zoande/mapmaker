@@ -16,10 +16,14 @@ export const scenarioSchema = z.strictObject({
   provinceFootprint: odd.default(3),
   allowAutoIslandClaims: z.boolean().default(false),
   maxCountrySnapDistance: z.number().nonnegative().default(30),
+  boundaryTexture: z.number().min(0).max(1).optional(),
+  majorPopulation: z.int().positive().optional(),
+  seaRouting: z.enum(['pairwise', 'frontier']).optional(),
+  smallFootholdArea: z.number().positive().optional(),
   strategicPorts: z.array(z.strictObject({
     id: idSchema, country: idSchema, point: pointSchema, searchRadius: z.number().positive(),
   })).max(32).optional(),
-  additionalSeaLinks: z.int().nonnegative().max(50).default(3),
+  additionalSeaLinks: z.int().nonnegative().max(160).default(3),
   countries: z.array(z.strictObject({
     id: idSchema, name: label, role: idSchema,
     color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
@@ -28,6 +32,7 @@ export const scenarioSchema = z.strictObject({
     capital: location,
     capitalName: label.optional(),
     footholds: z.array(location).default([]),
+    influencePoints: z.array(pointSchema).max(64).optional(),
   })).min(1),
 }).superRefine(({ countries, strategicPorts }, ctx) => {
   const ids = new Set<string>();

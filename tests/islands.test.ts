@@ -86,6 +86,21 @@ test('protected channels and source provenance are checked before and after isla
   assert.throws(() => generalize(blocked, options), /Protected waterway eld-strait has an endpoint/);
 });
 
+test('a protected subcell channel recovers sampled source water within the declared cut limit', () => {
+  const narrow = structuredClone(original);
+  narrow.land = [box('north-bank', 45, 0, 55, 20.04), box('south-bank', 45, 20.35, 55, 60)];
+  narrow.constraints = [];
+  narrow.waterways = [{ id: 'narrow-strait', name: 'Narrow Strait', kind: 'strait', protected: true, points: [[42, 20.2], [58, 20.2]] }];
+  assert.throws(() => generalize(narrow, policy), /Protected waterway/);
+  const options = { ...policy, channelSubsamples: 7, maxChannelLandCellsPerLeg: 12 };
+  const corrected = generalize(narrow, options);
+  assert.deepEqual(corrected.report.channelCorrections,
+    [{ id: 'narrow-strait', leg: 1, sourceSampling: 7, clearedCells: 10 }]);
+  assert.throws(() => generalize(narrow, { ...options, maxChannelLandCellsPerLeg: 5 }), /beyond the allowed/);
+  narrow.land[0] = box('north-bank', 45, 0, 55, 20.35);
+  assert.throws(() => generalize(narrow, options), /No source-water passage/);
+});
+
 test('equal-area projection handles antimeridian crops and preserves surface-area ratios', () => {
   const config = earthConfigSchema.parse({
     id: 'dateline', name: 'Date line', bounds: { west: 170, east: 190, south: -20, north: 20 },

@@ -69,6 +69,51 @@ export function shortestPaths(
   return { scores, previous };
 }
 
+export function tracePortFrontiers(
+  grid: Grid, starts: readonly number[], cost: (a: number, b: number) => number,
+) {
+  const scores = new Float64Array(grid.size).fill(Infinity);
+  const previous = new Int32Array(grid.size).fill(-1);
+  const owner = new Int32Array(grid.size).fill(-1);
+  const queue = new Frontier();
+  for (const [label, cell] of starts.entries()) {
+    if (owner[cell] >= 0) throw new Error('Two ports reuse one sea anchor');
+    scores[cell] = 0;
+    owner[cell] = label;
+    queue.push({ cell, score: 0, label, parent: -1 });
+  }
+  for (let step = queue.pop(); step; step = queue.pop()) {
+    const { cell, score, label } = step;
+    if (score !== scores[cell] || label !== owner[cell]) continue;
+    const relax = (next: number) => {
+      const distance = score + cost(cell, next);
+      if (distance >= scores[next]) return;
+      scores[next] = distance;
+      previous[next] = cell;
+      owner[next] = label;
+      queue.push({ cell: next, score: distance, label, parent: cell });
+    };
+    grid.neighbors(cell, relax);
+    grid.diagonals(cell, (next, x, y) => {
+      if (Number.isFinite(cost(cell, x)) && Number.isFinite(cost(cell, y))) relax(next);
+    });
+  }
+  const crossings = new Map<number, { a: number; b: number; score: number }>();
+  for (let cell = 0; cell < grid.size; cell++) {
+    if (owner[cell] < 0) continue;
+    const check = (next: number) => {
+      if (owner[next] <= owner[cell]) return;
+      const key = owner[cell] * starts.length + owner[next];
+      const score = scores[cell] + scores[next] + (cost(cell, next) + cost(next, cell)) / 2;
+      if (score < (crossings.get(key)?.score ?? Infinity)) crossings.set(key, { a: cell, b: next, score });
+    };
+    grid.neighbors(cell, check);
+  }
+  return [...crossings.values()].map(({ a, b, score }) => ({
+    from: owner[a], to: owner[b], score, path: [...tracePath(previous, a), ...tracePath(previous, b).reverse()],
+  }));
+}
+
 export function tracePath(previous: Int32Array, end: number): number[] {
   const cells = [];
   for (let current = end; current !== -1; current = previous[current]) cells.push(current);
@@ -78,6 +123,7 @@ export function tracePath(previous: Int32Array, end: number): number[] {
 interface Seed { cell: number; label: number; group: number; speed: number }
 export function growRegions(
   grid: Grid, groups: Int32Array, seeds: readonly Seed[], footprint: number, resistance: ArrayLike<number>, diagonals = true,
+  influence?: (label: number, cell: number) => number,
 ) {
   const labels = new Int32Array(grid.size);
   const locked = new Uint8Array(grid.size);
@@ -101,7 +147,8 @@ export function growRegions(
     labels[cell] = label;
     const push = (next: number, stepLength: number) => {
       if (labels[next] || groups[next] !== seed.group) return;
-      const effort = stepLength * (resistance[cell] + resistance[next]) / 2 / seed.speed;
+      const effort = stepLength * (resistance[cell] + resistance[next]) / 2 / seed.speed
+        * (influence ? influence(label, next) : 1);
       queue.push({ cell: next, parent: cell, label, score: score + effort });
     };
     grid.neighbors(cell, next => push(next, Math.floor(next / grid.spec.columns) === Math.floor(cell / grid.spec.columns) ? grid.dx : grid.dy));

@@ -4,6 +4,7 @@ import type { Scenario } from '../model/scenario.js';
 import type { generalize } from './islands.js';
 import { growRegions, rebalance } from './search.js';
 import type { Grid } from './grid.js';
+import { elevationSampler } from './elevation.js';
 import { distanceSteps, modulo } from './grid.js';
 
 type Geography = ReturnType<typeof generalize>;
@@ -42,7 +43,7 @@ function smoothNoise(seed: number, nx: number, ny: number, period?: number) {
   return top * (1 - v) + bottom * v;
 }
 
-function landscape(g: NormalizedGeography, work: Geography, seed: number) {
+function landscape(g: NormalizedGeography, work: Geography, seed: number, texture: number) {
   const { grid, land } = work;
   const relief = new Float64Array(grid.size);
   const fertility = new Float64Array(grid.size);
@@ -70,12 +71,19 @@ function landscape(g: NormalizedGeography, work: Geography, seed: number) {
   const seaDistance = distanceSteps(grid, shore, cell => Boolean(land[cell]));
   const riverDistance = distanceSteps(grid, river, cell => Boolean(land[cell]));
   const reliefSeed = stream(seed, 'relief');
+  const mesoSeed = stream(reliefSeed, 'terrain-meso'), localSeed = stream(reliefSeed, 'terrain-personality');
+  const elevationAt = elevationSampler(g, grid);
   for (let cell = 0; cell < grid.size; cell++) {
     if (!land[cell]) continue;
     const point = grid.point(cell);
     const x = point[0] / grid.spec.width, y = point[1] / grid.spec.height;
     const noise = smoothNoise(reliefSeed, x * 8, y * 8, grid.spec.wrapX ? 8 : undefined);
     let totalWeight = 1, elevation = 0.27 + noise * 0.24, productivity = 0.43 + noise * 0.16;
+    if (elevationAt) {
+      const metres = elevationAt(cell);
+      elevation = 0.11 + 0.76 * (1 - Math.exp(-metres / 790)) + noise * 0.08;
+      productivity = 0.34 + 0.32 * Math.exp(-metres / 650) + noise * 0.10;
+    }
     for (const sample of g.landscape ?? []) {
       const distance = grid.distance(sample.point, point) / sample.radius;
       if (distance > 2.5) continue;
@@ -88,7 +96,9 @@ function landscape(g: NormalizedGeography, work: Geography, seed: number) {
     const coastReach = seaDistance[cell] >= 0 ? Math.exp(-seaDistance[cell] / 12) : 0;
     relief[cell] = elevation / totalWeight;
     fertility[cell] = Math.min(1, productivity / totalWeight + riverReach * 0.16 + coastReach * 0.07);
-    resistance[cell] = 1 + relief[cell] * 0.75 + noise * 0.16 + riverReach * 0.22;
+    const meander = texture ? 0.65 * smoothNoise(mesoSeed, x * 44, y * 44, grid.spec.wrapX ? 44 : undefined)
+      + 0.35 * smoothNoise(localSeed, x * 97, y * 97, grid.spec.wrapX ? 97 : undefined) : 0;
+    resistance[cell] = 1 + relief[cell] * 0.75 + noise * 0.16 + riverReach * 0.22 + texture * (meander - 0.5) * 1.15;
   }
   return { relief, fertility, resistance, seaDistance };
 }
@@ -103,7 +113,7 @@ export function resolvePoint(g: NormalizedGeography, scenario: Scenario, point: 
   const km = 6371.0072 / crs.kmPerMapUnit;
   const span = g.manifest.extent.width / (km * radians * cos);
   const dx = lon - crs.west + 360 * Math.round((crs.west + span / 2 - lon) / 360);
-  return [dx * km * radians * cos, (Math.sin(crs.north * radians) - Math.sin(lat * radians)) * km / cos];
+  return [dx * km * radians * cos, (Math.sin(crs.north * radians) - Math.sin(lat * radians)) * km / cos * (crs.heightScale ?? 1)];
 }
 
 interface Territory {
@@ -129,7 +139,7 @@ function findAnchor(grid: Grid, wanted: Point, limit: number, fits: (cell: numbe
   return best;
 }
 
-function allocateQuotas(territories: Territory[], geography: Geography) {
+function allocateQuotas(territories: Territory[], geography: Geography, smallFootholdArea?: number) {
   const cellCount = new Map(geography.retained.map(component => [component.ordinal, component.cells.length]));
   const perComponent = new Map<number, number>();
   for (const territory of territories) perComponent.set(territory.component, (perComponent.get(territory.component) ?? 0) + 1);
@@ -141,7 +151,8 @@ function allocateQuotas(territories: Territory[], geography: Geography) {
   for (const pieces of grouped.values()) {
     const { country } = pieces[0];
     const automatic = new Set(geography.retained.filter(component =>
-      component.policy === 'optional' || component.policy === 'archipelago-representative').map(component => component.ordinal));
+      component.policy === 'optional' || component.policy === 'archipelago-representative'
+      || smallFootholdArea !== undefined && component.cells.length * geography.report.areaPerCell <= smallFootholdArea).map(component => component.ordinal));
     const sizes = pieces.map(piece => automatic.has(piece.component) && !piece.primary ? 0
       : Math.sqrt(cellCount.get(piece.component)! / perComponent.get(piece.component)!));
     const total = sizes.reduce((sum, size) => sum + size, 0);
@@ -201,23 +212,82 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
       seed, primary: false, quota: 0, cells: [] });
     countryClaims.set(nearest.country.id, countryClaims.get(nearest.country.id)! + 1);
   }
-  allocateQuotas(territories, work);
+  allocateQuotas(territories, work, scenario.smallFootholdArea);
   return territories;
+}
+
+function territorialInfluence(g: NormalizedGeography, scenario: Scenario, work: Geography, territories: Territory[]) {
+  const { grid, land, retained } = work;
+  const claimed = new Map(territories.map(t => [t.country.id + ':' + t.component, t.label]));
+  const selected = new Map(territories.map(t => [t.seed, t.label]));
+  const missing: string[] = [];
+  for (const country of scenario.countries) {
+    const components = retained.filter(part => claimed.has(country.id + ':' + part.ordinal));
+    const cells = components.flatMap(part => part.cells);
+    for (const location of country.influencePoints ?? []) {
+      const point = resolvePoint(g, scenario, location);
+      const cell = findAnchor(grid, point, scenario.maxCountrySnapDistance,
+        candidate => claimed.has(country.id + ':' + land[candidate]) && !selected.has(candidate), cells);
+      if (cell < 0) missing.push(country.id + ' near ' + location.join(', '));
+      else selected.set(cell, claimed.get(country.id + ':' + land[cell])!);
+    }
+  }
+  if (missing.length) throw new Error('No matching land for influence points: ' + missing.join('; '));
+  const controls = [...selected];
+  const classification = new Int32Array(grid.size);
+  const nearest = new Float32Array(grid.size);
+  const byComponent = new Map<number, { point: Point; label: number }[]>();
+  for (const [cell, label] of controls) {
+    const group = byComponent.get(land[cell]) ?? [];
+    group.push({ point: grid.point(cell), label });
+    byComponent.set(land[cell], group);
+  }
+  for (const part of retained) {
+    const local = byComponent.get(part.ordinal)!;
+    if (local.every(control => control.label === local[0].label)) continue;
+    for (const cell of part.cells) {
+      const point = grid.point(cell);
+      let distance = Infinity;
+      for (const control of local) {
+        const candidate = grid.distance(point, control.point);
+        if (candidate < distance) {
+          distance = candidate;
+          classification[cell] = control.label;
+        }
+      }
+      nearest[cell] = distance;
+    }
+  }
+  const ownControls = new Map<number, Point[]>();
+  for (const [cell, label] of controls) {
+    const list = ownControls.get(label) ?? [];
+    list.push(grid.point(cell));
+    ownControls.set(label, list);
+  }
+  return (label: number, cell: number) => {
+    if (!classification[cell] || classification[cell] === label) return 1;
+    const point = grid.point(cell);
+    let distance = Infinity;
+    for (const control of ownControls.get(label)!) distance = Math.min(distance, grid.distance(point, control));
+    return 1 + 6 * (distance - nearest[cell]) / Math.max(distance + nearest[cell], Math.min(grid.dx, grid.dy));
+  };
 }
 
 export function partition(g: NormalizedGeography, scenario: Scenario, work: Geography, seed: number) {
   const { grid, land } = work;
   const territories = territoryCores(g, scenario, work);
-  const fields = landscape(g, work, stream(seed, 'landscape'));
+  const fields = landscape(g, work, stream(seed, 'landscape'), scenario.boundaryTexture ?? 0);
   const uniform = new Float64Array(grid.size).fill(1);
   const area = new Map(work.retained.map(component => [component.ordinal, component.cells.length]));
   const totalQuota = new Map<number, number>();
   for (const t of territories) totalQuota.set(t.component, (totalQuota.get(t.component) ?? 0) + t.quota);
   const countryTargets = [0, ...territories.map(t => area.get(t.component)! * t.quota / totalQuota.get(t.component)!)];
-  const countries = growRegions(grid, land, territories.map(t => ({
-    cell: t.seed, label: t.label, group: t.component,
-    speed: Math.sqrt(t.quota / totalQuota.get(t.component)!),
-  })), scenario.provinceFootprint, fields.resistance);
+  const influenced = scenario.countries.some(country => country.influencePoints?.length);
+  const influence = influenced ? territorialInfluence(g, scenario, work, territories) : undefined;
+  const countries = growRegions(grid, land, territories.map(t => {
+    const share = t.quota / totalQuota.get(t.component)!;
+    return { cell: t.seed, label: t.label, group: t.component, speed: influenced ? share ** 0.18 : Math.sqrt(share) };
+  }), scenario.provinceFootprint, fields.resistance, true, influence);
   const countryRepair = rebalance(grid, countries.labels, countries.locked, land, countryTargets, 5);
   for (let cell = 0; cell < grid.size; cell++) {
     const label = countries.labels[cell];
@@ -249,17 +319,16 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
       const eligible = piece.cells.filter(cell => countries.labels[cell] === piece.label
         && grid.fits(cell, scenario.provinceFootprint, next => countries.labels[next] === piece.label));
       const spacing = Math.sqrt(piece.cells.length / piece.quota) * Math.min(grid.dx, grid.dy);
+      const points = eligible.map(cell => grid.point(cell));
+      const nearestSelected = new Float64Array(eligible.length).fill(Infinity);
       for (let i = 0; i < piece.quota; i++) {
         const urban = i < urbanHere;
         let cell = i === 0 ? piece.seed : -1;
         if (cell < 0 || !fits(cell)) {
           let best = -Infinity;
-          for (const candidate of eligible) {
-            if (!fits(candidate)) continue;
-            const point = grid.point(candidate);
-            let nearest = Infinity;
-            for (const previous of selections) nearest = Math.min(nearest, grid.distance(grid.point(previous), point));
-            if (!Number.isFinite(nearest)) nearest = spacing;
+          for (const [ci, candidate] of eligible.entries()) {
+            const point = points[ci];
+            const nearest = selections.length ? nearestSelected[ci] : spacing;
             const site = siteCells.get(candidate);
             const namedSite = urban && site && !names.has(site.name) && nearest >= spacing * 0.34;
             const high = fields.relief[candidate], fertile = fields.fertility[candidate];
@@ -268,7 +337,7 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
               point[1] / grid.spec.height * 17, grid.spec.wrapX ? 17 : undefined);
             const quality = nearest / spacing * suitability + (namedSite ? site.importance * 1.8 + 0.65 : 0)
               + noise * 0.21;
-            if (quality > best) { best = quality; cell = candidate; }
+            if (quality > best && fits(candidate)) { best = quality; cell = candidate; }
           }
         }
         if (cell < 0) throw new Error('Unable to place ' + country.id + ' province ' + (provinceNumber + 1) + ' with its protected footprint');
@@ -278,6 +347,8 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
           : urban && site && !names.has(site.name) ? site.name : country.name + (urban ? ' Seat ' : ' District ') + (provinceNumber + 1);
         names.add(name);
         selections.push(cell);
+        const point = grid.point(cell);
+        for (let ci = 0; ci < points.length; ci++) nearestSelected[ci] = Math.min(nearestSelected[ci], grid.distance(point, points[ci]));
         grid.fits(cell, scenario.provinceFootprint, next => { locked[next] = 1; return true; });
         provinceNumber++;
         provinces.push({ label: provinces.length + 1, id: country.id + '-p' + String(provinceNumber).padStart(3, '0'),

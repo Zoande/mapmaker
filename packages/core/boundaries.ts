@@ -112,7 +112,48 @@ function arcsFromEdges(edges: Edge[], point: (vertex: number) => Point): SharedA
   return arcs;
 }
 
-function vectorize(grid: Grid, edges: Edge[], provinceCount: number, soften: boolean) {
+function splitDiagonalContacts(grid: Grid, labels: Int32Array, original: readonly Edge[]) {
+  const { columns, rows } = grid.spec;
+  const stride = columns + 1;
+  let nextVertex = stride * (rows + 1);
+  const corners = new Map<number, Map<number, number>>();
+  const points = new Map<number, Point>();
+  const inserts: Edge[] = [];
+  for (let y = 1; y < rows; y++) {
+    for (let x = 1; x < columns; x++) {
+      const cornersAround = [labels[(y - 1) * columns + x], labels[y * columns + x],
+        labels[y * columns + x - 1], labels[(y - 1) * columns + x - 1]];
+      if (cornersAround.some((label, i) => label === cornersAround[(i + 1) % 4])) continue;
+      const repeats = [cornersAround[0], cornersAround[1]].filter((label, i) => label === cornersAround[i + 2]);
+      if (!repeats.some(Boolean)) continue;
+      // Give the microscopic diamond to an existing diagonal owner (water first).
+      // This separates the repeated corners without inventing a foreign border pair.
+      const owner = Math.min(...repeats);
+      const vertex = y * stride + x;
+      const compass = [vertex - stride, vertex + 1, vertex + stride, vertex - 1];
+      const shifts = [[0, -0.2], [0.2, 0], [0, 0.2], [-0.2, 0]];
+      const ports = shifts.map(([dx, dy]) => {
+        const id = nextVertex++;
+        points.set(id, [(x + dx) * grid.dx, (y + dy) * grid.dy]);
+        return id;
+      });
+      corners.set(vertex, new Map(compass.map((endpoint, i) => [endpoint, ports[i]])));
+      for (const [i, label] of cornersAround.entries()) {
+        if (label !== owner) inserts.push({ u: ports[i], v: ports[(i + 1) % 4], left: label, right: owner, seam: false });
+      }
+    }
+  }
+  const edges = original.map(edge => ({
+    ...edge,
+    u: corners.get(edge.u)?.get(edge.v) ?? edge.u,
+    v: corners.get(edge.v)?.get(edge.u) ?? edge.v,
+  }));
+  return { edges: [...edges, ...inserts], points };
+}
+
+function vectorize(grid: Grid, edges: Edge[], provinceCount: number, soften: boolean,
+  fixedPoints: ReadonlyMap<number, Point> = new Map(),
+) {
   const stride = grid.spec.columns + 1;
   const incident = new Map<number, number[]>();
   edges.forEach(({ u, v }) => {
@@ -121,11 +162,11 @@ function vectorize(grid: Grid, edges: Edge[], provinceCount: number, soften: boo
       incident.get(a)!.push(b);
     }
   });
-  const at = (vertex: number): Point => [(vertex % stride) * grid.dx, Math.floor(vertex / stride) * grid.dy];
+  const at = (vertex: number): Point => fixedPoints.get(vertex) ?? [(vertex % stride) * grid.dx, Math.floor(vertex / stride) * grid.dy];
   const vertices = new Map<number, Point>();
   for (const [vertex, adjacent] of incident) {
     const [x, y] = at(vertex);
-    if (!soften || adjacent.length !== 2 || vertex % stride === 0 || vertex % stride === stride - 1
+    if (!soften || fixedPoints.has(vertex) || adjacent.length !== 2 || vertex % stride === 0 || vertex % stride === stride - 1
         || vertex < stride || vertex >= grid.spec.rows * stride) {
       vertices.set(vertex, [x, y]);
     } else {
@@ -197,8 +238,8 @@ export function paintPolygons(grid: Grid, shape: readonly (readonly Polygon[])[]
 
 export function boundaries(grid: Grid, labels: Int32Array, provinceCount: number) {
   const { edges, adjacency } = boundaryEdges(grid, labels);
-  const check = (soften: boolean) => {
-    const vector = vectorize(grid, edges, provinceCount, soften);
+  const check = (soften: boolean, cornerSplit?: ReturnType<typeof splitDiagonalContacts>) => {
+    const vector = vectorize(grid, cornerSplit?.edges ?? edges, provinceCount, soften, cornerSplit?.points);
     const painted = paintPolygons(grid, vector.shape);
     const mismatch = painted.findIndex((value, i) => value !== labels[i]);
     if (mismatch >= 0) throw new Error('Vector geometry changed working-grid coverage at ' + grid.point(mismatch).join(', '));
@@ -210,7 +251,14 @@ export function boundaries(grid: Grid, labels: Int32Array, provinceCount: number
     vector = check(true);
   } catch (error) {
     fallback = error instanceof Error ? error.message : String(error);
-    vector = check(false);
+    try {
+      vector = check(false);
+    } catch (error) {
+      const split = splitDiagonalContacts(grid, labels, edges);
+      if (!split.points.size) throw error;
+      vector = check(false, split);
+      fallback += '; resolved ' + split.points.size / 4 + ' diagonal junctions';
+    }
   }
   return { ...vector, adjacency: [...adjacency.values()].sort((a, b) => a.first - b.first || a.second - b.second), fallback };
 }

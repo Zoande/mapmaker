@@ -124,3 +124,15 @@ test('strategic port constraints obtain a real approach by the requested owner o
   preferred.strategicPorts[0].point = [0, 0];
   assert.throws(() => generateWorld(geography, policy, preferred, 24), /no safe coastal approach/);
 });
+
+test('frontier sea routing retains a connected maritime campaign with economic calibration', () => {
+  const profile = scenarioSchema.parse({ ...scenario, seaRouting: 'frontier', boundaryTexture: 0.65, majorPopulation: 2_250_000 });
+  const result = generateWorld(geography, policy, profile, 24);
+  assert.equal(result.validation.combinedComponents, 1);
+  assert.ok(result.validation.routeCounts.sea >= 6);
+  for (const country of result.world.countries.filter(country => country.role === 'major')) {
+    const population = result.world.provinces.filter(province => province.owner === country.id)
+      .reduce((sum, province) => sum + province.population, 0);
+    assert.ok(Math.abs(population - 2_250_000) < country.provinceQuota);
+  }
+});

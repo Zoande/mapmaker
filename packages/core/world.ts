@@ -20,7 +20,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
   const { labels, provinces, fields, targets, countryRepair, provinceRepair } = design;
   const vector = boundaries(grid, labels, provinces.length);
   const strategicPorts = scenario.strategicPorts?.map(port => ({ ...port, point: resolvePoint(g, scenario, port.point) }));
-  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks, strategicPorts);
+  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks, strategicPorts, scenario.seaRouting);
   const stats = provinces.map(() => ({ size: 0, relief: 0, fertility: 0, coastal: false }));
   for (let cell = 0; cell < grid.size; cell++) {
     if (!labels[cell]) continue;
@@ -32,6 +32,13 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
       if (!land[next] && finalWater.ocean.has(finalWater.labels[next])) record.coastal = true;
     });
   }
+  const population = provinces.map((p, index) => {
+    const { size, fertility } = stats[index];
+    return (p.urban ? 120_000 : 5_000) + size / grid.size * 3_800_000 * (0.5 + fertility / size);
+  });
+  const countryPop = new Map<string, number>();
+  for (const [i, p] of provinces.entries()) countryPop.set(p.country, (countryPop.get(p.country) ?? 0) + population[i]);
+  const major = new Set(scenario.countries.filter(c => c.role === 'major').map(c => c.id));
   const id = (label: number) => label > 0 ? provinces[label - 1].id : null;
   const world = worldSchema.parse({
     version: 1,
@@ -52,7 +59,8 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
         id: p.id, name: p.name, owner: p.country, geometry: vector.shape[p.label],
         anchor: grid.point(p.anchor), urban: p.urban, terrain,
         coastal: row.coastal,
-        population: Math.round((p.urban ? 120_000 : 5_000) + row.size / grid.size * 3_800_000 * (0.5 + fertility)),
+        population: Math.round(population[index] * (scenario.majorPopulation && major.has(p.country)
+          ? scenario.majorPopulation / countryPop.get(p.country)! : 1)),
         landscape: { relief, fertility },
       };
     }),
