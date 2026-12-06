@@ -30,12 +30,27 @@ function stepLength(grid: Grid, a: number, b: number) {
   return a % grid.spec.columns === b % grid.spec.columns ? grid.dy : Math.hypot(grid.dx, grid.dy);
 }
 
-export function lineSamples(grid: Grid, a: Point, b: Point, consume: (point: Point) => boolean, interval = 0.19) {
-  const count = Math.max(1, Math.ceil(grid.distance(a, b) / (Math.min(grid.dx, grid.dy) * interval)));
+export function lineSamples(grid: Grid, a: Point, b: Point, consume: (point: Point) => boolean) {
   const dx = grid.deltaX(a[0], b[0]);
-  for (let i = 0; i <= count; i++) {
-    const t = i / count;
-    if (!consume([a[0] + dx * t, a[1] + (b[1] - a[1]) * t])) return false;
+  const dy = b[1] - a[1];
+  const along = (origin: number, delta: number, cell: number) => {
+    if (!delta) return Infinity;
+    const boundary = (delta > 0 ? Math.floor(origin / cell) + 1 : Math.ceil(origin / cell) - 1) * cell;
+    return (boundary - origin) / delta;
+  };
+  const stepX = dx ? grid.dx / Math.abs(dx) : Infinity;
+  const stepY = dy ? grid.dy / Math.abs(dy) : Infinity;
+  let nextX = along(a[0], dx, grid.dx), nextY = along(a[1], dy, grid.dy);
+  if (!consume(a) || !consume(b)) return false;
+  for (let previous = 0; previous < 1;) {
+    const next = Math.min(1, nextX, nextY);
+    if (next - previous > 1e-12) {
+      const t = (previous + next) / 2;
+      if (!consume([a[0] + dx * t, a[1] + dy * t])) return false;
+    }
+    if (nextX <= next + 1e-12) nextX += stepX;
+    if (nextY <= next + 1e-12) nextY += stepY;
+    previous = next;
   }
   return true;
 }

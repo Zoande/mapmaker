@@ -22,8 +22,8 @@ export function exportIronfronts(world: World, fieldWidth = 1024) {
   if (world.manifest.topology !== 'bounded') {
     throw new Error('The M2 Ironfronts adapter accepts bounded maps. Periodic packages need the seam integration gate.');
   }
-  if (!Number.isInteger(fieldWidth) || fieldWidth < 256 || fieldWidth > 2048 || (fieldWidth & (fieldWidth - 1)) !== 0) {
-    throw new Error('Ironfronts surface width must be a power of two between 256 and 2048');
+  if (!Number.isInteger(fieldWidth) || fieldWidth < 256 || fieldWidth > 2048) {
+    throw new Error('Ironfronts surface width must be an integer between 256 and 2048');
   }
   for (const country of world.countries) {
     if (country.role === 'major' && country.urbanQuota !== 5) throw new Error('Ironfronts major powers need five cities: ' + country.id);

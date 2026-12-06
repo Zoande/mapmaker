@@ -42,7 +42,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
   const id = (label: number) => label > 0 ? provinces[label - 1].id : null;
   const world = worldSchema.parse({
     version: 1,
-    manifest: { ...g.manifest, seed, generatorVersion: '0.3.0', profile: scenario.id, title: scenario.name },
+    manifest: { ...g.manifest, seed, generatorVersion: '0.4.0', profile: scenario.id, title: scenario.name },
     name: scenario.name,
     inputs: {
       geography: sha256(canonicalJson(g)), scenario: sha256(canonicalJson(scenario)),
@@ -72,6 +72,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
     arcs: vector.arcs.map(arc => ({ ...arc, left: id(arc.left), right: id(arc.right) })),
     adjacency: vector.adjacency.map(pair => ({ a: id(pair.first)!, b: id(pair.second)!, length: pair.length })),
     ports: movement.ports, routes: movement.routes, waterways: g.waterways ?? [],
+    ...(g.navigableWater?.length ? { navigableWater: g.navigableWater } : {}),
   });
   const result = validateWorld(world);
   return {

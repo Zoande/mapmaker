@@ -68,7 +68,7 @@ export function validateWorld(world: World) {
     validate(provinceById.get(country.capital)?.province.owner === country.id, 'Invalid capital for ' + country.id);
   }
 
-  const water = hydrography(grid, labels);
+  const water = hydrography(grid, labels, world.navigableWater);
   const ocean = (cell: number) => cell >= 0 && !labels[cell] && water.ocean.has(water.labels[cell]);
   const channels = verifyChannels(grid, labels, { waterways: world.waterways }, world.waterFootprint);
   const ports = new Map(world.ports.map(port => [port.id, port]));

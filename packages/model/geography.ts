@@ -82,6 +82,7 @@ export const normalizedGeographySchema = z.strictObject({
     points: z.array(pointSchema).min(2),
     protected: z.boolean(),
   })).optional(),
+  navigableWater: z.array(pointSchema).optional(),
   reliefField: z.strictObject({
     west: z.number(), south: z.number(), stepX: z.number().positive(), stepY: z.number().positive(),
     columns: z.int().min(2), rows: z.int().min(2), elevation: z.array(z.int()),
@@ -98,6 +99,9 @@ export const normalizedGeographySchema = z.strictObject({
   })),
 }).superRefine(({ manifest, land, constraints, ...features }, ctx) => {
   const { width, height } = manifest.extent;
+  if (features.navigableWater?.some(([x, y]) => x < 0 || y < 0 || x >= width || y >= height)) {
+    ctx.addIssue({ code: 'custom', path: ['navigableWater'], message: 'Water body anchor lies outside map extent' });
+  }
   const ids = new Set<string>();
   for (const [i, feature] of land.entries()) {
     if (ids.has(feature.id)) ctx.addIssue({ code: 'custom', path: ['land', i, 'id'], message: 'Duplicate feature ID' });

@@ -10,6 +10,8 @@ import { generateWorld } from '../packages/core/world.js';
 import { paintWorld, validateWorld, worldGrid } from '../packages/core/world-validation.js';
 import { exportIronfronts } from '../packages/exporters/ironfronts.js';
 import { evaluateWorld } from '../packages/analysis/world-review.js';
+import { Grid } from '../packages/core/grid.js';
+import { lineSamples } from '../packages/core/movement.js';
 
 const json = async (path: string) => JSON.parse(await readFile(path, 'utf8'));
 const geography = normalizedGeographySchema.parse(await json('fixtures/eld-strait.json'));
@@ -33,7 +35,7 @@ test('connected generation preserves country quotas, the lake, and independent i
 
 test('same pinned inputs reproduce and multiple seeds change the generated layout', () => {
   const original = canonicalJson(generated.world);
-  assert.equal(sha256(original), '79fea11c35bb1f7b2d8fc8fafc270dfc57e64e548ce6d81b1138009e65cb3fce');
+  assert.equal(sha256(original), '1cfa6dad285d6bb968a6d183305ee1f0bc0b20a47e4ff39ec5625b5a8cf7a3aa');
   assert.equal(canonicalJson(generateWorld(geography, policy, scenario, 24).world), original);
   const alternate = generateWorld(geography, policy, scenario, 61);
   assert.notDeepEqual(alternate.world.provinces.map(p => p.anchor), generated.world.provinces.map(p => p.anchor));
@@ -135,4 +137,11 @@ test('frontier sea routing retains a connected maritime campaign with economic c
       .reduce((sum, province) => sum + province.population, 0);
     assert.ok(Math.abs(population - 2_250_000) < country.provinceQuota);
   }
+});
+
+test('route verification sees a crossed cell even when a segment only grazes a corner', () => {
+  const grid = new Grid({ width: 10, height: 10, columns: 10, rows: 10, wrapX: false });
+  const allowed = (point: readonly [number, number]) => grid.at(point) !== grid.cell(1, 0);
+  assert.equal(lineSamples(grid, [0.2, 0.2], [9.7, 9.5], allowed), false);
+  assert.equal(lineSamples(grid, [9.7, 9.5], [0.2, 0.2], allowed), false);
 });

@@ -35,6 +35,7 @@ export const worldSchema = z.strictObject({
     id: idSchema, name: label, kind: z.enum(['strait', 'canal', 'river', 'coastline']),
     points: z.array(pointSchema).min(2), protected: z.boolean(),
   })),
+  navigableWater: z.array(pointSchema).optional(),
 });
 
 export type World = z.infer<typeof worldSchema>;

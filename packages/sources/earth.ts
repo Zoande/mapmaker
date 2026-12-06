@@ -37,6 +37,7 @@ export const earthConfigSchema = z.strictObject({
   columns: z.int().min(3).max(4096),
   wrapX: z.boolean().default(false),
   includeMinorIslands: z.boolean().default(false),
+  navigableWater: z.array(pointSchema).optional(),
   relief: z.strictObject({
     uri: z.url({ protocol: /^https$/ }), sha256: sha256Schema,
     version: label, attribution: label, rights: label,
@@ -271,6 +272,11 @@ export const naturalEarth: GeographySource<EarthInput> = {
         ],
       },
       land, settlements, waterways, constraints, ...(reliefField ? { reliefField } : {}),
+      ...(config.navigableWater?.length ? { navigableWater: config.navigableWater.map(point => {
+        const location = unwrap(point);
+        if (!contains(config.bounds, location)) throw new Error('Navigable water body anchor lies outside crop: ' + point.join(', '));
+        return project(location);
+      }) } : {}),
     });
   },
 };

@@ -67,10 +67,15 @@ export function paintSource(g: NormalizedGeography, grid: Grid) {
   return source;
 }
 
-export function hydrography(grid: Grid, land: ArrayLike<number>) {
+export function hydrography(grid: Grid, land: ArrayLike<number>, navigableWater: readonly Point[] = []) {
   const topology = components(grid, (a, b) => Boolean(land[a]) === Boolean(land[b]));
   const water = topology.groups.map((group, index) => ({ index, group })).filter(({ group }) => !land[group.cells[0]]);
   const ocean = new Set(water.filter(({ group }) => group.boundary).map(({ index }) => index));
+  for (const point of navigableWater) {
+    const cell = grid.at(point);
+    if (cell < 0 || land[cell]) throw new Error('Navigable water body anchor must lie in water: ' + point.join(', '));
+    ocean.add(topology.labels[cell]);
+  }
   if (ocean.size === 0 && water.length) {
     ocean.add(water.reduce((best, entry) => entry.group.cells.length > best.group.cells.length ? entry : best).index);
   }
@@ -204,7 +209,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
   const source = paintSource(geography, grid);
   const channelCorrections = resolveSubcellChannels(grid, source, geography, policy.channelSubsamples ?? 0,
     policy.maxChannelLandCellsPerLeg ?? 12);
-  const water = hydrography(grid, source);
+  const water = hydrography(grid, source, geography.navigableWater);
   const before = verifyChannels(grid, source, geography, policy.minNavigableChannelWidth);
   const land = new Int32Array(grid.size);
   const transform = geography.manifest.coordinateReference.geographicTransform;
@@ -284,13 +289,13 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     if (!landmark) return matches.reduce((best, item) => item.sourceCells > best.sourceCells ? item : best);
     const exact = sourceOrdinals[grid.at(landmark)];
     const direct = matches.find(item => item.ordinal === exact);
-    if (direct) return direct;
+    if (direct?.boundary || direct?.shore.size) return direct;
     let nearest: Candidate | undefined, distance = Math.hypot(grid.dx, grid.dy) * 1.5;
-    for (const candidate of matches) for (const cell of candidate.cells) {
+    for (const candidate of matches.filter(item => item.boundary || item.shore.size)) for (const cell of candidate.cells) {
       const current = grid.distance(grid.point(cell), landmark);
       if (current < distance) { distance = current; nearest = candidate; }
     }
-    return nearest;
+    return nearest ?? direct;
   };
   const requiredComponents = new Set<number>();
   for (const id of required) {
@@ -392,7 +397,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
   if (!retained.length) throw new Error('Island policy removed all playable land');
   for (const candidate of retained) for (const cell of candidate.cells) land[cell] = candidate.ordinal;
   const after = verifyChannels(grid, land, geography, policy.minNavigableChannelWidth);
-  const finalWater = hydrography(grid, land);
+  const finalWater = hydrography(grid, land, geography.navigableWater);
   const portApproaches = new Map<number, number>();
   for (const candidate of retained) {
     const approaches = new Set<number>();

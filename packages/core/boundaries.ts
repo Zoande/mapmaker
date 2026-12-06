@@ -256,7 +256,11 @@ export function boundaries(grid: Grid, labels: Int32Array, provinceCount: number
     } catch (error) {
       const split = splitDiagonalContacts(grid, labels, edges);
       if (!split.points.size) throw error;
-      vector = check(false, split);
+      try {
+        vector = check(true, split);
+      } catch {
+        vector = check(false, split);
+      }
       fallback += '; resolved ' + split.points.size / 4 + ' diagonal junctions';
     }
   }

@@ -1,8 +1,9 @@
 import { distribution } from './statistics.js';
 import { esc, fmt, pathLine, polygonPath, previewFrame } from './preview.js';
+import { ringMeasurements } from '../model/geometry.js';
 import type { Point } from '../model/geometry.js';
 import type { World } from '../model/world.js';
-import { validateWorld } from '../core/world-validation.js';
+import { validateWorld, worldGrid } from '../core/world-validation.js';
 
 const terrainTone: Record<string, string> = {
   plains: '#d9dcb1', hills: '#c4aa7e', mountains: '#928b87', forest: '#a3b389', urban: '#ebd6a8',
@@ -121,6 +122,8 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
 
 export function evaluateWorld(world: World) {
   const quality = validateWorld(world);
+  const grid = worldGrid(world);
+  const provincesById = new Map(world.provinces.map(province => [province.id, province]));
   const nodeIds = [...world.provinces.map(p => p.id), ...world.ports.map(p => p.id)];
   const index = new Map(nodeIds.map((id, i) => [id, i]));
   const links: { to: number; cost: number }[][] = nodeIds.map(() => []);
@@ -139,6 +142,12 @@ export function evaluateWorld(world: World) {
 
   return {
     ...quality,
+    adjacentCenterDistance: distribution(world.adjacency.map(({ a, b }) =>
+      grid.distance(provincesById.get(a)!.anchor, provincesById.get(b)!.anchor))),
+    mainRingVertices: distribution(world.provinces.map(province => province.geometry.reduce((largest, polygon) => {
+      const area = ringMeasurements(polygon.outer).area;
+      return area > largest.area ? { area, vertices: polygon.outer.length } : largest;
+    }, { area: 0, vertices: 0 }).vertices)),
     averageDegree: 2 * world.adjacency.length / world.provinces.length,
     landDegree: distribution([...degrees.values()]),
     zeroLandDegree: [...degrees.values()].filter(degree => !degree).length,
