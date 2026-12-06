@@ -1,0 +1,16 @@
+{
+  "id": "central-mediterranean",
+  "name": "Central Mediterranean",
+  "bounds": { "west": 11.7, "south": 35.55, "east": 18.3, "north": 40.5 },
+  "mapWidth": 2400,
+  "columns": 560,
+  "includeMinorIslands": true,
+  "landmarks": [
+    { "id": "sicily", "name": "Sicily", "location": [14.08, 37.59] },
+    { "id": "malta", "name": "Malta", "location": [14.44, 35.902], "required": true, "archipelago": "maltese-islands" },
+    { "id": "gozo", "name": "Gozo", "location": [14.246, 36.045], "archipelago": "maltese-islands" }
+  ],
+  "protectedWaterways": [
+    { "id": "messina", "name": "Strait of Messina", "kind": "strait", "coordinates": [[15.578, 38.11], [15.667, 38.30]] }
+  ]
+}

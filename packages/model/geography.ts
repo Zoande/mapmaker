@@ -4,9 +4,9 @@ import { isSimpleRing, ringContains, ringsTouch } from './geometry.js';
 export const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/);
 export const pointSchema = z.tuple([z.number(), z.number()]);
 const nonempty = z.string().min(1);
-const idSchema = z.string().regex(/^[a-z][a-z0-9-]*$/);
+export const idSchema = z.string().regex(/^[a-z][a-z0-9-]*$/);
 const ring = z.array(pointSchema).min(3).refine(isSimpleRing, 'Expected a simple, positive-area open ring');
-const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) }).superRefine(({ outer, holes }, ctx) => {
+export const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) }).superRefine(({ outer, holes }, ctx) => {
   for (const [i, hole] of holes.entries()) {
     if (!ringContains(outer, hole[0]) || ringsTouch(outer, hole)) {
       ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Hole must be strictly inside its outer ring' });
@@ -23,9 +23,15 @@ export const manifestSchema = z.strictObject({
   generatorVersion: nonempty,
   seed: z.int().nonnegative(),
   profile: idSchema,
+  title: nonempty.optional(),
   coordinateReference: z.strictObject({
     id: nonempty,
     axes: z.literal('right-down'),
+    geographicTransform: z.strictObject({
+      kind: z.literal('cylindrical-equal-area'),
+      west: z.number(), north: z.number(), standardParallel: z.number(),
+      kmPerMapUnit: z.number().positive(),
+    }).optional(),
   }),
   extent: z.strictObject({ width: z.number().positive(), height: z.number().positive() }),
   topology: z.enum(['bounded', 'periodic-x']),
@@ -42,14 +48,33 @@ export const manifestSchema = z.strictObject({
 
 export const normalizedGeographySchema = z.strictObject({
   manifest: manifestSchema,
-  land: z.array(z.strictObject({ id: idSchema, polygons: z.array(polygonSchema).min(1) })).min(1),
+  land: z.array(z.strictObject({
+    id: idSchema,
+    name: nonempty.optional(),
+    landmark: pointSchema.optional(),
+    archipelago: idSchema.optional(),
+    areaKm2: z.number().positive().optional(),
+    polygons: z.array(polygonSchema).min(1),
+  })).min(1),
+  settlements: z.array(z.strictObject({
+    id: idSchema, name: nonempty, point: pointSchema, importance: z.number().min(0).max(1),
+  })).optional(),
+  waterways: z.array(z.strictObject({
+    id: idSchema, name: nonempty, kind: z.enum(['strait', 'canal', 'river', 'coastline']),
+    points: z.array(pointSchema).min(2),
+    protected: z.boolean(),
+  })).optional(),
+  landscape: z.array(z.strictObject({
+    point: pointSchema, radius: z.number().positive(),
+    relief: z.number().min(0).max(1), fertility: z.number().min(0).max(1),
+  })).optional(),
   constraints: z.array(z.strictObject({
     featureId: idSchema,
     policy: z.enum(['require', 'exclude']),
     strength: z.enum(['hard', 'soft']),
     reason: nonempty,
   })),
-}).superRefine(({ manifest, land, constraints }, ctx) => {
+}).superRefine(({ manifest, land, constraints, ...features }, ctx) => {
   const { width, height } = manifest.extent;
   const ids = new Set<string>();
   for (const [i, feature] of land.entries()) {
@@ -61,6 +86,20 @@ export const normalizedGeographySchema = z.strictObject({
         ctx.addIssue({ code: 'custom', path: ['land', i, 'polygons', j], message: 'Geometry lies outside map extent' });
       }
     }
+  }
+  const within = ([x, y]: readonly [number, number]) => x >= 0 && x <= width && y >= 0 && y <= height;
+  for (const field of ['settlements', 'waterways'] as const) {
+    const featureIds = new Set<string>();
+    for (const [i, feature] of (features[field] ?? []).entries()) {
+      if (featureIds.has(feature.id)) ctx.addIssue({ code: 'custom', path: [field, i], message: 'Duplicate feature ID' });
+      featureIds.add(feature.id);
+      if (!('point' in feature ? [feature.point] : feature.points).every(within)) {
+        ctx.addIssue({ code: 'custom', path: [field, i], message: 'Feature coordinates lie outside map extent' });
+      }
+    }
+  }
+  if (features.landscape?.some(sample => !within(sample.point))) {
+    ctx.addIssue({ code: 'custom', path: ['landscape'], message: 'Landscape sample lies outside map extent' });
   }
   const hardPolicies = new Map<string, 'require' | 'exclude'>();
   for (const [i, constraint] of constraints.entries()) {

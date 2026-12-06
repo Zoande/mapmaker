@@ -1,0 +1,16 @@
+{
+  "id": "danish-straits",
+  "name": "Danish Straits",
+  "bounds": { "west": 8.9, "south": 54.48, "east": 13.07, "north": 57.65 },
+  "mapWidth": 2200,
+  "columns": 480,
+  "includeMinorIslands": true,
+  "landmarks": [
+    { "id": "zealand", "name": "Zealand", "location": [11.99, 55.59], "required": true },
+    { "id": "funen", "name": "Funen", "location": [10.33, 55.34], "required": true },
+    { "id": "samso", "name": "Samsø", "location": [10.61, 55.884], "required": true }
+  ],
+  "protectedWaterways": [
+    { "id": "great-belt", "name": "Great Belt", "kind": "strait", "coordinates": [[11.01, 55.27], [11.0, 55.55]] }
+  ]
+}

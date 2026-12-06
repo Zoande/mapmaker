@@ -1,0 +1,13 @@
+{
+  "minIslandArea": 8,
+  "ordinaryIslandArea": 3500,
+  "minPlayableFootprint": 3,
+  "optionalSmallIslandBudget": 4,
+  "maxRepresentativesPerCluster": 2,
+  "archipelagoLinkDistance": 125,
+  "regionalBudget": [
+    { "id": "maltese-seas", "min": [0, 1700], "max": [1500, 5000], "budget": 1 }
+  ],
+  "maxEnlargementRatio": 1.2,
+  "minNavigableChannelWidth": 1
+}

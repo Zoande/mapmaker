@@ -20,3 +20,9 @@ Acceptance checks, defined before implementation:
 | M4 World candidate | Qualify 3,303 provinces, 200 countries and 102 five-city majors with the same pipeline. Test wrapping, ocean chains, high latitudes and performance. |
 | M5 Cutover | Obtain approval after provenance review, playtests and regressions. Stage immutable versions, preserve saves and verify rollback. |
 | M6 Toolkit | Stabilize APIs and add documented inputs, profile and export extensibility, and a local editor with locks and partial regeneration. |
+
+## M1 and M2 acceptance checks
+
+M1 requires a pinned Natural Earth crop, reproducible source/playable coast overlays, an explicit disposition for every component, budget/archipelago stress cases, bounded and seam topology, holes/enclosed water, protected channel clearance, and success or an actionable error for every mandatory footprint. Compare clipping implementations on the same input. Inspect the resulting maps before starting province generation.
+
+M2 requires an original 30–80 province scenario and generation on multiple seeds and inputs. Compare a uniform-cost partition against landscape-weighted growth and bounded connected repair. Verify per-country quotas, anchor footprints, shared-edge topology, geometry rerasterization, legal roads and sea paths, and deterministic hashes. Run the exporter and compile the original scenario in an isolated Ironfronts package, then test opening economy and a playable maritime route. Review the generated maps and record the remaining limitations.

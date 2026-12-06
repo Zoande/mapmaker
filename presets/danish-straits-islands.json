@@ -1,0 +1,10 @@
+{
+  "minIslandArea": 8,
+  "ordinaryIslandArea": 250,
+  "minPlayableFootprint": 3,
+  "optionalSmallIslandBudget": 6,
+  "maxRepresentativesPerCluster": 2,
+  "archipelagoLinkDistance": 140,
+  "maxEnlargementRatio": 1.2,
+  "minNavigableChannelWidth": 3
+}

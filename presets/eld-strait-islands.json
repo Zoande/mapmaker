@@ -1,0 +1,13 @@
+{
+  "minIslandArea": 500,
+  "ordinaryIslandArea": 45000,
+  "minPlayableFootprint": 3,
+  "optionalSmallIslandBudget": 2,
+  "maxRepresentativesPerCluster": 1,
+  "archipelagoLinkDistance": 340,
+  "regionalBudget": [
+    { "id": "serrin-seas", "min": [2200, 1000], "max": [3200, 2100], "budget": 1 }
+  ],
+  "maxEnlargementRatio": 1.5,
+  "minNavigableChannelWidth": 3
+}

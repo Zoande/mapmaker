@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdir, open, readFile, realpath, rmdir, unlink } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { canonicalJson, sha256 } from '../../packages/model/serialization.js';
@@ -9,11 +9,15 @@ import { analyzeReference } from '../../packages/ironfronts/reference-analysis.j
 import { runCompiledAudit } from '../../packages/ironfronts/compiled-audit.js';
 import { methodology, summarizeReport } from '../../packages/ironfronts/reference-report.js';
 import type { ReferenceReport } from '../../packages/ironfronts/reference-report.js';
+import { prepareEarth, reviewGeography } from './geography.js';
+import { writeNewDirectory } from './files.js';
 
 const version = '0.1.0';
 const usage = `Mapmaker ${version}
 
   mapmaker validate-fixture <path>
+  mapmaker prepare-earth --config <path> --cache <dir> --out <new-dir> [--offline]
+  mapmaker generalize --geography <path> --policy <path> --out <new-dir>
   mapmaker analyze-reference --material <path> --out <new-dir>
                              [--compiled <world-package-dir>]
                              [--topology bounded|periodic-x]
@@ -43,36 +47,6 @@ async function safeOutput(path: string, inputRoot: string): Promise<string> {
   return target;
 }
 
-async function writeReport(directory: string, report: ReferenceReport) {
-  const files = { 'metrics.json': canonicalJson(report), 'summary.md': summarizeReport(report) };
-  await mkdir(dirname(directory), { recursive: true });
-  try {
-    await mkdir(directory);
-  } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'EEXIST') {
-      throw new Error('Output already exists. Choose a new directory: ' + directory);
-    }
-    throw error;
-  }
-  const created: string[] = [];
-  try {
-    for (const [file, contents] of Object.entries(files)) {
-      const path = join(directory, file);
-      const handle = await open(path, 'wx');
-      created.push(path);
-      try {
-        await handle.writeFile(contents);
-      } finally {
-        await handle.close();
-      }
-    }
-  } catch (error) {
-    await Promise.allSettled(created.map(path => unlink(path)));
-    await rmdir(directory).catch(() => undefined);
-    throw error;
-  }
-}
-
 async function main(args: string[]) {
   const [command, ...argv] = args;
   if (command === undefined || command === '--help' || command === 'help' || argv.length === 1 && argv[0] === '--help') {
@@ -93,6 +67,22 @@ async function main(args: string[]) {
       constraints: fixture.constraints.length,
       sha256: sha256(canonicalJson(fixture)),
     }));
+    return;
+  }
+  if (command === 'prepare-earth') {
+    const { values } = parseArgs({ args: argv, options: {
+      config: { type: 'string' }, cache: { type: 'string' }, out: { type: 'string' }, offline: { type: 'boolean' },
+    } });
+    if (!values.config || !values.cache || !values.out) throw new Error('prepare-earth requires --config, --cache and --out');
+    process.stdout.write(canonicalJson(await prepareEarth(values.config, values.cache, values.out, values.offline ?? false)));
+    return;
+  }
+  if (command === 'generalize') {
+    const { values } = parseArgs({ args: argv, options: {
+      geography: { type: 'string' }, policy: { type: 'string' }, out: { type: 'string' },
+    } });
+    if (!values.geography || !values.policy || !values.out) throw new Error('generalize requires --geography, --policy and --out');
+    process.stdout.write(canonicalJson(await reviewGeography(values.geography, values.policy, values.out)));
     return;
   }
   if (command !== 'analyze-reference') throw new Error('Unknown command ' + command + '. Run mapmaker --help.');
@@ -124,7 +114,7 @@ async function main(args: string[]) {
     metrics,
     compiled,
   };
-  await writeReport(directory, report);
+  await writeNewDirectory(directory, { 'metrics.json': canonicalJson(report), 'summary.md': summarizeReport(report) });
   process.stdout.write(canonicalJson({ output: directory, reference: report.reference, sourceSha256: source.sha256, compiled: compiled.status }));
 }
 
