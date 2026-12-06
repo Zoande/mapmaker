@@ -6,6 +6,7 @@ import { distribution, histogram } from '../analysis/statistics.js';
 import { components, distanceSteps, Grid } from './grid.js';
 import { resolveSubcellChannels } from './channel-resolution.js';
 import { scanPolygon } from './scanline.js';
+import { geographicProjection } from '../model/projection.js';
 
 const count = z.int().nonnegative();
 const oddWidth = z.int().min(1).max(15).refine(n => n % 2 === 1, 'Expected an odd number of cells');
@@ -23,7 +24,7 @@ export const islandPolicySchema = z.strictObject({
   excludedFeatures: z.array(idSchema).default([]),
   maxEnlargementRatio: z.number().min(1).max(25).default(1),
   minNavigableChannelWidth: oddWidth.default(1),
-  channelSubsamples: z.int().min(3).max(9).optional(),
+  channelSubsamples: z.int().min(3).max(25).optional(),
   maxChannelLandCellsPerLeg: z.int().min(1).max(100).optional(),
   allowDecorativeIslands: z.literal(false).default(false),
 }).superRefine((policy, ctx) => {
@@ -213,8 +214,13 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
   const before = verifyChannels(grid, source, geography, policy.minNavigableChannelWidth);
   const land = new Int32Array(grid.size);
   const transform = geography.manifest.coordinateReference.geographicTransform;
-  const cellArea = grid.dx * grid.dy * (transform?.kmPerMapUnit ?? 1) ** 2 / (transform?.heightScale ?? 1);
-  const areaUnit = geography.manifest.coordinateReference.geographicTransform ? 'km² (equal-area cell estimate)' : 'map units²';
+  const projection = transform ? geographicProjection(transform, grid.spec.width) : undefined;
+  const variableArea = transform?.kind === 'azimuthal-compromise';
+  const cellArea = transform?.kind === 'cylindrical-equal-area'
+    ? grid.dx * grid.dy * transform.kmPerMapUnit ** 2 / (transform.heightScale ?? 1) : grid.dx * grid.dy;
+  const areaAt = (cell: number) => variableArea ? cellArea * projection!.areaAt(grid.point(cell)) : cellArea;
+  const areaUnit = transform ? 'km² (projection-adjusted cell estimate)' : 'map units²';
+  const componentArea = new Map<number, number>();
   const required = new Set([...policy.requiredFeatures, ...geography.constraints
     .filter(rule => rule.strength === 'hard' && rule.policy === 'require').map(rule => rule.featureId)]);
   const excluded = new Set([...policy.excludedFeatures, ...geography.constraints
@@ -251,9 +257,11 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     let fitCount = 0;
     let closest = Infinity;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let area = 0;
     for (const cell of cells) {
       sourceOrdinals[cell] = ordinal;
       const point = grid.point(cell);
+      if (variableArea) area += areaAt(cell);
       const x = grid.deltaX(origin[0], point[0]);
       minX = Math.min(minX, x); maxX = Math.max(maxX, x);
       minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
@@ -273,6 +281,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       }
     }
     const named = features.find(feature => feature.name);
+    componentArea.set(ordinal, variableArea ? area : cells.length * cellArea);
     const region = policy.regionalBudget.find(spec => origin.every((value, i) => value >= spec.min[i] && value < spec.max[i]))?.id ?? 'unassigned';
     candidates.push({
       id: (named?.id ?? features[0].id) + '-' + cells[0],
@@ -323,7 +332,8 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       candidate.reason = 'Excluded by hard constraint';
       continue;
     }
-    const ordinary = candidate.boundary || candidate.sourceCells * cellArea >= policy.ordinaryIslandArea;
+    const sourceArea = componentArea.get(candidate.ordinal)!;
+    const ordinary = candidate.boundary || sourceArea >= policy.ordinaryIslandArea;
     const enclosed = !candidate.boundary && candidate.waterBodies.size && !candidate.shore.size;
     if (enclosed) {
       if (isRequired) throw new Error('Required island has no open-water approach: ' + candidate.id);
@@ -339,7 +349,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     }
     if (isRequired || ordinary) {
       if (candidate.anchor < 0) {
-        if (candidate.sourceCells * cellArea >= policy.ordinaryIslandArea) {
+        if (sourceArea >= policy.ordinaryIslandArea) {
           throw new Error('Ordinary landmass lacks a playable footprint: ' + candidate.id);
         }
         candidate.reason = 'Crop-edge fragment below minimum interior footprint';
@@ -349,7 +359,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       candidate.reason = isRequired ? 'Required feature' : candidate.boundary ? 'Land intersects crop boundary' : 'Ordinary landmass above the area threshold';
     } else if (!candidate.shore.size) candidate.reason = 'Island lies in enclosed water';
     else if (candidate.anchor < 0) candidate.reason = 'Below minimum interior footprint';
-    else if (candidate.sourceCells * cellArea < policy.minIslandArea) candidate.reason = 'Below minimum island area';
+    else if (sourceArea < policy.minIslandArea) candidate.reason = 'Below minimum island area';
     else optional.push(candidate);
   }
 
@@ -364,7 +374,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     candidate.cluster = declared ? groups.get(declared)! : cluster;
     let steps = Infinity;
     for (const cell of candidate.shore) if (isolation[cell] >= 0) steps = Math.min(steps, isolation[cell]);
-    const area = Math.min(1, Math.log1p(candidate.sourceCells * cellArea) / Math.log1p(policy.ordinaryIslandArea));
+    const area = Math.min(1, Math.log1p(componentArea.get(candidate.ordinal)!) / Math.log1p(policy.ordinaryIslandArea));
     const shelter = Math.min(1, candidate.shore.size / Math.sqrt(candidate.cells.length) / 3);
     const settlement = settlements.get(water.labels[candidate.cells[0]])?.importance ?? 0;
     const preference = geography.constraints.filter(c => c.strength === 'soft' && candidate.features.includes(c.featureId))
@@ -394,6 +404,9 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     }
   }
   const retained = candidates.filter(candidate => candidate.policy !== 'omitted');
+  const playableArea = (candidate: Candidate) => componentArea.get(candidate.ordinal)!
+    + (variableArea ? candidate.cells.slice(candidate.sourceCells).reduce((sum, cell) => sum + areaAt(cell), 0)
+      : (candidate.cells.length - candidate.sourceCells) * cellArea);
   if (!retained.length) throw new Error('Island policy removed all playable land');
   for (const candidate of retained) for (const cell of candidate.cells) land[cell] = candidate.ordinal;
   const after = verifyChannels(grid, land, geography, policy.minNavigableChannelWidth);
@@ -411,17 +424,18 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     featureId: feature.id, reason: 'Too small or narrow to intersect a working-grid cell centre',
   }));
   const report = {
-    areaUnit, areaPerCell: cellArea, policy,
+    areaUnit: variableArea ? areaUnit : transform ? 'km² (equal-area cell estimate)' : areaUnit,
+    areaPerCell: variableArea ? null : cellArea, policy,
     sourceComponents: candidates.length, retainedComponents: retained.length, dispositionCounts: histogram(candidates.map(c => c.policy)),
     optionalBudgetUsed: used, absentFeatures: unrepresented,
     protectedWaterways: { source: before, playable: after },
     ...(channelCorrections.length ? { channelCorrections } : {}),
-    sourceArea: candidates.reduce((sum, c) => sum + c.sourceCells * cellArea, 0),
-    playableArea: retained.reduce((sum, c) => sum + c.cells.length * cellArea, 0),
-    retainedAreas: distribution(retained.map(c => c.cells.length * cellArea)),
+    sourceArea: candidates.reduce((sum, c) => sum + componentArea.get(c.ordinal)!, 0),
+    playableArea: retained.reduce((sum, c) => sum + playableArea(c), 0),
+    retainedAreas: distribution(retained.map(playableArea)),
     components: candidates.map(c => ({
       id: c.id, features: c.features, name: c.name, region: c.region, cluster: c.cluster, disposition: c.policy, reason: c.reason,
-      sourceArea: c.sourceCells * cellArea, playableArea: c.policy === 'omitted' ? 0 : c.cells.length * cellArea,
+      sourceArea: componentArea.get(c.ordinal)!, playableArea: c.policy === 'omitted' ? 0 : playableArea(c),
       sourceCells: c.sourceCells, sourceDimensions: c.extent, coastLength: c.coastLength,
       usableInteriorCells: c.footprint, boundary: c.boundary, sourceOpenWaterApproaches: c.shore.size,
       playableOpenWaterApproaches: portApproaches.get(c.ordinal) ?? 0, adjacentWaterBodies: c.waterBodies.size,
@@ -429,7 +443,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       anchor: c.anchor < 0 ? null : grid.point(c.anchor),
     })),
   };
-  return { grid, source, sourceOrdinals, land, retained, finalWater, report };
+  return { grid, source, sourceOrdinals, land, retained, finalWater, report, componentArea };
 }
 
 function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, source: Int32Array, policy: IslandPolicy) {

@@ -7,6 +7,7 @@ const odd = z.int().min(1).max(9).refine(n => n % 2 === 1, 'Expected odd footpri
 const location = z.strictObject({
   point: pointSchema, feature: idSchema.optional(), snapDistance: z.number().nonnegative().optional(),
 });
+const foothold = location.extend({ enclave: z.literal(true).optional() });
 export const scenarioSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: idSchema,
@@ -15,6 +16,7 @@ export const scenarioSchema = z.strictObject({
   partition: z.enum(['uniform', 'landscape', 'balanced']).default('balanced'),
   provinceFootprint: odd.default(3),
   allowAutoIslandClaims: z.boolean().default(false),
+  autoIslandClaim: z.enum(['capital', 'territorial-anchors']).optional(),
   maxCountrySnapDistance: z.number().nonnegative().default(30),
   boundaryTexture: z.number().min(0).max(1).optional(),
   majorPopulation: z.int().positive().optional(),
@@ -31,7 +33,7 @@ export const scenarioSchema = z.strictObject({
     urban: z.int().nonnegative(),
     capital: location,
     capitalName: label.optional(),
-    footholds: z.array(location).default([]),
+    footholds: z.array(foothold).default([]),
     influencePoints: z.array(pointSchema).max(64).optional(),
   })).min(1),
 }).superRefine(({ countries, strategicPorts }, ctx) => {

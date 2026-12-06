@@ -6,6 +6,7 @@ import { growRegions, rebalance } from './search.js';
 import type { Grid } from './grid.js';
 import { elevationSampler } from './elevation.js';
 import { distanceSteps, modulo } from './grid.js';
+import { geographicProjection } from '../model/projection.js';
 
 type Geography = ReturnType<typeof generalize>;
 type Country = Scenario['countries'][number];
@@ -107,6 +108,7 @@ export function resolvePoint(g: Pick<NormalizedGeography, 'manifest'>, scenario:
   if (scenario.coordinates === 'map') return point;
   const crs = g.manifest.coordinateReference.geographicTransform;
   if (!crs) throw new Error('Longitude/latitude cores require an Earth geography with its transform');
+  if (crs.kind !== 'cylindrical-equal-area') return geographicProjection(crs, g.manifest.extent.width).forward(point);
   const radians = Math.PI / 180;
   const cos = Math.cos(crs.standardParallel * radians);
   const [lon, lat] = point;
@@ -152,7 +154,7 @@ function allocateQuotas(territories: Territory[], geography: Geography, smallFoo
     const { country } = pieces[0];
     const automatic = new Set(geography.retained.filter(component =>
       component.policy === 'optional' || component.policy === 'archipelago-representative'
-      || smallFootholdArea !== undefined && component.cells.length * geography.report.areaPerCell <= smallFootholdArea).map(component => component.ordinal));
+      || smallFootholdArea !== undefined && geography.componentArea.get(component.ordinal)! <= smallFootholdArea).map(component => component.ordinal));
     const sizes = pieces.map(piece => automatic.has(piece.component) && !piece.primary ? 0
       : Math.sqrt(cellCount.get(piece.component)! / perComponent.get(piece.component)!));
     const total = sizes.reduce((sum, size) => sum + size, 0);
@@ -190,7 +192,7 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
       const seed = findAnchor(grid, wanted, location.snapDistance ?? scenario.maxCountrySnapDistance, fit, candidates);
       if (seed < 0) throw new Error('No safe core for ' + country.id + ' near ' + location.point.join(', '));
       const component = land[seed];
-      if (territories.some(t => t.country.id === country.id && t.component === component)) {
+      if (!('enclave' in location && location.enclave) && territories.some(t => t.country.id === country.id && t.component === component)) {
         throw new Error('Duplicate country core on the same connected land: ' + country.id);
       }
       territories.push({ label: territories.length + 1, country, component, seed, primary: i === 0, quota: 0, cells: [] });
@@ -199,13 +201,24 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
       grid.fits(seed, size, cell => { used[cell] = 1; return true; });
     }
   }
+  const claimSites = new Map<string, Point[]>();
+  const regionalClaims = scenario.autoIslandClaim === 'territorial-anchors';
+  for (const territory of territories) {
+    if (!territory.primary && !regionalClaims) continue;
+    const anchors = claimSites.get(territory.country.id) ?? [];
+    anchors.push(grid.point(territory.seed));
+    if (regionalClaims && territory.primary) {
+      anchors.push(...(territory.country.influencePoints ?? []).map(point => resolvePoint(g, scenario, point)));
+    }
+    claimSites.set(territory.country.id, anchors);
+  }
   for (const component of retained) {
     if (claims.has(component.ordinal)) continue;
     if (!scenario.allowAutoIslandClaims) throw new Error('Unclaimed land component ' + component.id);
     const seed = component.anchor;
     const point = grid.point(seed);
     const nearest = territories.filter(t => t.primary && t.country.provinces > countryClaims.get(t.country.id)!)
-      .map(t => ({ t, distance: grid.distance(grid.point(t.seed), point) }))
+      .map(t => ({ t, distance: Math.min(...claimSites.get(t.country.id)!.map(site => grid.distance(site, point))) }))
       .sort((a, b) => a.distance - b.distance || a.t.label - b.t.label)[0]?.t;
     if (!nearest) throw new Error('No country has province capacity for unclaimed ' + component.id);
     territories.push({ label: territories.length + 1, country: nearest.country, component: component.ordinal,
@@ -218,7 +231,13 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
 
 function territorialInfluence(g: NormalizedGeography, scenario: Scenario, work: Geography, territories: Territory[]) {
   const { grid, land, retained } = work;
-  const claimed = new Map(territories.map(t => [t.country.id + ':' + t.component, t.label]));
+  const claimed = new Map<string, Territory[]>();
+  for (const territory of territories) {
+    const key = territory.country.id + ':' + territory.component;
+    const list = claimed.get(key) ?? [];
+    list.push(territory);
+    claimed.set(key, list);
+  }
   const selected = new Map(territories.map(t => [t.seed, t.label]));
   const missing: string[] = [];
   for (const country of scenario.countries) {
@@ -229,7 +248,12 @@ function territorialInfluence(g: NormalizedGeography, scenario: Scenario, work: 
       const cell = findAnchor(grid, point, scenario.maxCountrySnapDistance,
         candidate => claimed.has(country.id + ':' + land[candidate]) && !selected.has(candidate), cells);
       if (cell < 0) missing.push(country.id + ' near ' + location.join(', '));
-      else selected.set(cell, claimed.get(country.id + ':' + land[cell])!);
+      else {
+        const owners = claimed.get(country.id + ':' + land[cell])!;
+        const nearest = owners.reduce((best, item) => grid.distance(point, grid.point(item.seed))
+          < grid.distance(point, grid.point(best.seed)) ? item : best);
+        selected.set(cell, nearest.label);
+      }
     }
   }
   if (missing.length) throw new Error('No matching land for influence points: ' + missing.join('; '));

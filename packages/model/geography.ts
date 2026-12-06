@@ -35,6 +35,17 @@ export const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) 
   }
 });
 
+export const azimuthalProjectionSchema = z.strictObject({
+  kind: z.literal('azimuthal-compromise'),
+  center: z.tuple([z.number().gte(-180).lte(180), z.number().gt(-90).lt(90)]),
+  origin: pointSchema,
+  matrix: z.tuple([pointSchema, pointSchema]).refine(([[a,b],[c,d]]) => a * d - b * c < -1e-6,
+    'Projection matrix must be invertible and flip north into map Y'),
+  orthographicWeight: z.number().min(0).max(0.5),
+  northingOffsets: z.array(pointSchema).min(2).max(16)
+    .refine(stops => stops.every(([x], i) => i === 0 || x > stops[i - 1][0]), 'Northing stops must increase in X').optional(),
+});
+
 export const manifestSchema = z.strictObject({
   schemaVersion: z.literal(1),
   generatorVersion: nonempty,
@@ -44,12 +55,12 @@ export const manifestSchema = z.strictObject({
   coordinateReference: z.strictObject({
     id: nonempty,
     axes: z.literal('right-down'),
-    geographicTransform: z.strictObject({
+    geographicTransform: z.discriminatedUnion('kind', [z.strictObject({
       kind: z.literal('cylindrical-equal-area'),
       west: z.number(), north: z.number(), standardParallel: z.number(),
       kmPerMapUnit: z.number().positive(),
       heightScale: z.number().positive().optional(),
-    }).optional(),
+    }), azimuthalProjectionSchema]).optional(),
   }),
   extent: z.strictObject({ width: z.number().positive(), height: z.number().positive() }),
   topology: z.enum(['bounded', 'periodic-x']),

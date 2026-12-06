@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import clipping from 'polygon-clipping';
 import type { Geom } from 'polygon-clipping';
-import { idSchema, normalizedGeographySchema, pointSchema, sha256Schema } from '../model/geography.js';
+import { azimuthalProjectionSchema, idSchema, normalizedGeographySchema, pointSchema, sha256Schema } from '../model/geography.js';
 import type { GeographySource, NormalizedGeography } from '../model/geography.js';
 import { ringContains, ringMeasurements, samePoint } from '../model/geometry.js';
 import type { Point } from '../model/geometry.js';
 import { sha256 } from '../model/serialization.js';
+import { geographicProjection } from '../model/projection.js';
 
 export const earthVersion = '5.1.2';
 export const earthLayers = {
@@ -25,17 +26,23 @@ export function earthUrl(layer: EarthLayer) {
 }
 
 const label = z.string().min(1);
+const boundsSchema = z.strictObject({
+  west: z.number().min(-180).max(180), east: z.number().min(-180).max(540),
+  south: z.number().min(-90).max(90), north: z.number().min(-90).max(90),
+});
 export const earthConfigSchema = z.strictObject({
   id: idSchema,
   name: label,
-  bounds: z.strictObject({
-    west: z.number().min(-180).max(180), east: z.number().min(-180).max(540),
-    south: z.number().min(-90).max(90), north: z.number().min(-90).max(90),
-  }),
+  bounds: boundsSchema,
   mapWidth: z.number().positive(),
   mapHeight: z.number().positive().optional(),
   columns: z.int().min(3).max(4096),
   wrapX: z.boolean().default(false),
+  projection: azimuthalProjectionSchema.optional(),
+  shorelinePatches: z.array(z.strictObject({
+    id: idSchema, file: label, bounds: boundsSchema, uri: z.url({ protocol: /^https$/ }),
+    sha256: sha256Schema, version: label, attribution: label, rights: label,
+  })).max(16).optional(),
   includeMinorIslands: z.boolean().default(false),
   navigableWater: z.array(pointSchema).optional(),
   relief: z.strictObject({
@@ -50,9 +57,22 @@ export const earthConfigSchema = z.strictObject({
     id: idSchema, name: label, kind: z.enum(['strait', 'canal', 'river']),
     coordinates: z.array(pointSchema).min(2),
   })).default([]),
-}).superRefine(({ bounds: { west, east, south, north }, wrapX }, ctx) => {
+}).superRefine(({ bounds: { west, east, south, north }, wrapX, projection, mapHeight, shorelinePatches }, ctx) => {
   if (east <= west || east - west > 360 || north <= south || wrapX && east - west !== 360) {
     ctx.addIssue({ code: 'custom', path: ['bounds'], message: 'Expected a positive extent. Periodic maps require 360° of longitude.' });
+  }
+  if (projection && (!mapHeight || wrapX)) {
+    ctx.addIssue({ code: 'custom', path: ['projection'], message: 'A regional azimuthal view needs a bounded map with explicit height.' });
+  }
+  for (const [i, patch] of (shorelinePatches ?? []).entries()) {
+    const b = patch.bounds;
+    if (b.west < west || b.east > east || b.south < south || b.north > north || b.west >= b.east || b.south >= b.north
+        || shorelinePatches!.slice(0, i).some(other => {
+          const a = other.bounds;
+          return patch.id === other.id || b.west < a.east && b.east > a.west && b.south < a.north && b.north > a.south;
+        })) {
+      ctx.addIssue({ code: 'custom', path: ['shorelinePatches', i], message: 'Shoreline patches need unique IDs and disjoint windows inside the source crop.' });
+    }
   }
 });
 export type EarthConfig = z.infer<typeof earthConfigSchema>;
@@ -101,7 +121,8 @@ const featureCollection = z.object({
   features: z.array(z.object({ geometry: geometries, properties: z.record(z.string(), z.unknown()) })),
 });
 type Features = z.infer<typeof featureCollection>['features'];
-type EarthInput = { config: EarthConfig; layers: Partial<Record<EarthLayer, Uint8Array>>; relief?: Uint8Array };
+type EarthInput = { config: EarthConfig; layers: Partial<Record<EarthLayer, Uint8Array>>; relief?: Uint8Array;
+  shoreline?: Readonly<Record<string, Uint8Array>> };
 
 function parseRelief(bytes: Uint8Array): NonNullable<NormalizedGeography['reliefField']> {
   const [header, units, ...lines] = Buffer.from(bytes).toString('utf8').trim().split(/\r?\n/);
@@ -159,7 +180,24 @@ function segmentCrop(a: Point, b: Point, bounds: Bounds): [XY, XY] | undefined {
   return [[a[0] + dx * low, a[1] + dy * low], [a[0] + dx * high, a[1] + dy * high]];
 }
 
-function cropLines(features: Features, bounds: Bounds, kind: 'river' | 'coastline', project: (point: Point) => XY) {
+const rectangle = ({ west, south, east, north }: Bounds): Geom =>
+  [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
+
+function denseProject(points: XY[], project: (point: Point) => XY): XY[] {
+  const projected = [project(points[0])];
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1], [ax, ay] = points[i];
+    const steps = Math.max(1, Math.ceil(Math.hypot(ax - x, ay - y) / 0.5));
+    for (let step = 1; step <= steps; step++) {
+      projected.push(step === steps ? project(points[i]) : project([x + (ax - x) * step / steps, y + (ay - y) * step / steps]));
+    }
+  }
+  return projected;
+}
+
+function cropLines(features: Features, bounds: Bounds, kind: 'river' | 'coastline', project: (point: Point) => XY,
+  viewport?: Bounds,
+) {
   const result: NonNullable<NormalizedGeography['waterways']> = [];
   for (const { geometry, properties } of features) {
     const lines = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.type === 'MultiLineString' ? geometry.coordinates : [];
@@ -174,10 +212,26 @@ function cropLines(features: Features, bounds: Bounds, kind: 'river' | 'coastlin
           if (previous && samePoint(previous[previous.length - 1], clipped[0])) previous.push(clipped[1]);
           else paths.push(clipped);
         }
-        for (const line of paths) result.push({
+        const projected = viewport ? paths.flatMap(path => {
+          const sections: XY[][] = [];
+          const points = denseProject(path, project);
+          for (let i = 1; i < points.length; i++) {
+            const clipped = segmentCrop(points[i - 1], points[i], viewport);
+            if (!clipped) continue;
+            for (const point of clipped) {
+              point[0] = Math.max(viewport.west, Math.min(viewport.east, point[0]));
+              point[1] = Math.max(viewport.south, Math.min(viewport.north, point[1]));
+            }
+            const previous = sections.at(-1);
+            if (previous && samePoint(previous[previous.length - 1], clipped[0])) previous.push(clipped[1]);
+            else sections.push(clipped);
+          }
+          return sections;
+        }) : paths.map(line => line.map(project));
+        for (const line of projected) result.push({
           id: kind + '-ne-' + result.length,
           name: typeof properties.name === 'string' && properties.name ? properties.name : kind === 'coastline' ? 'Coastline' : 'River',
-          kind, points: line.map(project), protected: false,
+          kind, points: line, protected: false,
         });
       }
     }
@@ -186,10 +240,15 @@ function cropLines(features: Features, bounds: Bounds, kind: 'river' | 'coastlin
 }
 
 export const naturalEarth: GeographySource<EarthInput> = {
-  normalize({ config: input, layers, relief }) {
+  normalize({ config: input, layers, relief, shoreline }) {
     const config = earthConfigSchema.parse(input);
-    const { west, east, south, north } = config.bounds;
-    const { project, unwrap, height, kmPerMapUnit, description } = earthProjection(config);
+    const cylindrical = earthProjection(config);
+    const { unwrap, height, kmPerMapUnit } = cylindrical;
+    const description = config.projection ?? cylindrical.description;
+    const projectedView = config.projection ? geographicProjection(config.projection, config.mapWidth) : undefined;
+    const project = projectedView?.forward ?? cylindrical.project;
+    const viewport = projectedView ? { west: 0, south: 0, east: config.mapWidth, north: height } : undefined;
+    const inView = (point: Point) => !viewport || contains(viewport, point);
     if (config.relief && (!relief || sha256(Buffer.from(relief)) !== config.relief.sha256)) {
       throw new Error('Missing or unpinned relief source');
     }
@@ -202,27 +261,39 @@ export const naturalEarth: GeographySource<EarthInput> = {
       features.set(key, featureCollection.parse(JSON.parse(Buffer.from(bytes).toString('utf8'))).features);
     }
 
-    const rectangle: Geom = [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
-    const main = clipping.intersection(polygons(features.get('land')!, config.bounds), rectangle);
+    const crop = rectangle(config.bounds);
+    const main = clipping.intersection(polygons(features.get('land')!, config.bounds), crop);
     const minor = features.get('minor-islands');
-    const landWithIslets = minor ? clipping.union(main, clipping.intersection(polygons(minor, config.bounds), rectangle)) : main;
+    let landWithIslets = minor ? clipping.union(main, clipping.intersection(polygons(minor, config.bounds), crop)) : main;
+    for (const patch of config.shorelinePatches ?? []) {
+      const bytes = shoreline?.[patch.id];
+      if (!bytes || sha256(Buffer.from(bytes)) !== patch.sha256) throw new Error('Missing or unpinned shoreline patch ' + patch.id);
+      const collection = featureCollection.parse(JSON.parse(Buffer.from(bytes).toString('utf8')));
+      const window = rectangle(patch.bounds);
+      const replacement = clipping.intersection(polygons(collection.features, patch.bounds), window);
+      if (!replacement.length) throw new Error('No independent land polygons for shoreline patch ' + patch.id);
+      landWithIslets = clipping.union(clipping.difference(landWithIslets, window), replacement);
+    }
     const lakes = polygons(features.get('lakes')!, config.bounds);
-    const clipped = lakes.length ? clipping.difference(landWithIslets, lakes) : landWithIslets;
+    const geographicLand = lakes.length ? clipping.difference(landWithIslets, lakes) : landWithIslets;
+    const clipped = viewport ? geographicLand.flatMap(rings =>
+      clipping.intersection(rings.map(ring => denseProject(ring, project)), rectangle(viewport))) : geographicLand;
     const land: NormalizedGeography['land'] = [];
     for (const rings of clipped) {
       const [outer, ...holes] = rings.map(points => {
         const open = samePoint(points[0], points[points.length - 1]) ? points.slice(0, -1) : points;
-        return open.map(project).filter((point, i, all) => i === 0 || !samePoint(point, all[i - 1]));
+        return (viewport ? open : open.map(project)).filter((point, i, all) => i === 0 || !samePoint(point, all[i - 1]));
       });
       const area = ringMeasurements(outer).area - holes.reduce((sum, ring) => sum + ringMeasurements(ring).area, 0);
       if (area <= 1e-8) continue; // Degenerate boolean-operation remnants far below a cell.
-      land.push({ id: 'ne-land-' + land.length, polygons: [{ outer, holes }], areaKm2: area * kmPerMapUnit ** 2 / (description.heightScale ?? 1) });
+      land.push({ id: 'ne-land-' + land.length, polygons: [{ outer, holes }],
+        ...(viewport ? {} : { areaKm2: area * kmPerMapUnit ** 2 / (cylindrical.description.heightScale ?? 1) }) });
     }
 
     const constraints: NormalizedGeography['constraints'] = [];
     for (const landmark of config.landmarks) {
       const lonLat = unwrap(landmark.location);
-      if (!contains(config.bounds, lonLat)) throw new Error('Landmark is outside the crop: ' + landmark.id);
+      if (!contains(config.bounds, lonLat) || !inView(project(lonLat))) throw new Error('Landmark is outside the crop: ' + landmark.id);
       const point = project(lonLat);
       const feature = land.find(({ polygons }) => polygons.some(p =>
         ringContains(p.outer, point) && !p.holes.some(hole => ringContains(hole, point))));
@@ -238,20 +309,20 @@ export const naturalEarth: GeographySource<EarthInput> = {
     for (const { geometry, properties } of features.get('places')!) {
       if (geometry.type !== 'Point') continue;
       const location = unwrap(geometry.coordinates);
-      if (!contains(config.bounds, location)) continue;
+      if (!contains(config.bounds, location) || !inView(project(location))) continue;
       const { NE_ID, NAME, POP_MAX } = properties;
       if (typeof NE_ID !== 'number' || typeof NAME !== 'string' || !NAME || typeof POP_MAX !== 'number') continue;
       settlements.push({ id: 'ne-' + NE_ID, name: NAME, point: project(location),
         importance: Math.min(1, Math.log10(Math.max(1, POP_MAX)) / 7) });
     }
     const waterways = [
-      ...cropLines(features.get('coastline')!, config.bounds, 'coastline', project),
-      ...cropLines(features.get('rivers')!, config.bounds, 'river', project),
+      ...cropLines(features.get('coastline')!, config.bounds, 'coastline', project, viewport),
+      ...cropLines(features.get('rivers')!, config.bounds, 'river', project, viewport),
       ...config.protectedWaterways.map(waterway => ({
         id: waterway.id, name: waterway.name, kind: waterway.kind, protected: true,
         points: waterway.coordinates.map(point => {
           const location = unwrap(point);
-          if (!contains(config.bounds, location)) throw new Error('Waterway point lies outside crop: ' + waterway.id);
+          if (!contains(config.bounds, location) || !inView(project(location))) throw new Error('Waterway point lies outside crop: ' + waterway.id);
           return project(location);
         }),
       })),
@@ -259,7 +330,8 @@ export const naturalEarth: GeographySource<EarthInput> = {
     return normalizedGeographySchema.parse({
       manifest: {
         schemaVersion: 1, generatorVersion: '0.2.0', seed: 0, profile: config.id, title: config.name,
-        coordinateReference: { id: 'natural-earth-equal-area', axes: 'right-down', geographicTransform: description },
+        coordinateReference: { id: projectedView ? 'earth-azimuthal-compromise' : 'natural-earth-equal-area',
+          axes: 'right-down', geographicTransform: description },
         extent: { width: config.mapWidth, height },
         topology: config.wrapX ? 'periodic-x' : 'bounded',
         resolution: { width: config.columns, height: Math.max(3, Math.round(height / config.mapWidth * config.columns)) },
@@ -269,12 +341,14 @@ export const naturalEarth: GeographySource<EarthInput> = {
             rights: 'Public Domain (Natural Earth terms of use)', attribution: 'Made with Natural Earth',
           })),
           ...(config.relief ? [{ id: 'earth-relief', ...config.relief }] : []),
+          ...(config.shorelinePatches ?? []).map(({ id, uri, sha256, version, attribution, rights }) =>
+            ({ id, uri, sha256, version, attribution, rights })),
         ],
       },
       land, settlements, waterways, constraints, ...(reliefField ? { reliefField } : {}),
       ...(config.navigableWater?.length ? { navigableWater: config.navigableWater.map(point => {
         const location = unwrap(point);
-        if (!contains(config.bounds, location)) throw new Error('Navigable water body anchor lies outside crop: ' + point.join(', '));
+        if (!contains(config.bounds, location) || !inView(project(location))) throw new Error('Navigable water body anchor lies outside crop: ' + point.join(', '));
         return project(location);
       }) } : {}),
     });

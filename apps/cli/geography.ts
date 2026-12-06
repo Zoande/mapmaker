@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { normalizedGeographySchema } from '../../packages/model/geography.js';
 import { canonicalJson, sha256 } from '../../packages/model/serialization.js';
 import { earthConfigSchema, earthFile, earthLayers, earthUrl, naturalEarth } from '../../packages/sources/earth.js';
@@ -49,7 +49,9 @@ export async function prepareEarth(configPath: string, cache: string, out: strin
       });
     }
   }
-  const geography = naturalEarth.normalize({ config, layers, relief });
+  const shoreline = Object.fromEntries(await Promise.all((config.shorelinePatches ?? []).map(async patch =>
+    [patch.id, await readFile(resolve(dirname(configPath), patch.file))])));
+  const geography = naturalEarth.normalize({ config, layers, relief, shoreline });
   await writeNewDirectory(out, { 'geography.json': canonicalJson(geography) });
   return { output: out, landFeatures: geography.land.length, settlements: geography.settlements?.length ?? 0 };
 }

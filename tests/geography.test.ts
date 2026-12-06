@@ -2,11 +2,26 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { distance, ringMeasurements } from '../packages/model/geometry.js';
-import { syntheticSource } from '../packages/model/geography.js';
+import { azimuthalProjectionSchema, syntheticSource } from '../packages/model/geography.js';
+import { geographicProjection } from '../packages/model/projection.js';
 import { canonicalJson, sha256 } from '../packages/model/serialization.js';
 import { classifyRaster } from '../packages/ironfronts/reference-raster.js';
 
 const fixture = syntheticSource.normalize(JSON.parse(await readFile('fixtures/island-theatre.json', 'utf8')));
+
+test('regional azimuthal views invert beyond the orthographic horizon and conserve area under a shear', () => {
+  const transform = azimuthalProjectionSchema.parse({ kind: 'azimuthal-compromise', center: [34, 8],
+    origin: [6100, 4800], matrix: [[4000, -1000], [-800, -4600]], orthographicWeight: 0.5,
+    northingOffsets: [[0, 1200], [1000, 640], [2200, 0]],
+  });
+  const view = geographicProjection(transform, 5935);
+  const plain = geographicProjection({ ...transform, northingOffsets: undefined }, 5935);
+  for (const point of [[-85, 24], [-15, 58], [14, 54], [50, 66]] as const) {
+    const projected = view.forward(point);
+    assert.ok(distance(view.inverse(projected), point) < 1e-8);
+    assert.ok(Math.abs(view.areaAt(projected) - plain.areaAt(plain.forward(point))) < 1e-8);
+  }
+});
 
 test('loads original geography, including a hole, and checks its pinned checksum', () => {
   assert.equal(fixture.land[0].polygons[0].holes.length, 1);
