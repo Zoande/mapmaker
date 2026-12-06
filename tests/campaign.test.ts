@@ -9,6 +9,7 @@ import { islandPolicySchema } from '../packages/core/islands.js';
 import { generateWorld } from '../packages/core/world.js';
 import { paintWorld, validateWorld, worldGrid } from '../packages/core/world-validation.js';
 import { exportIronfronts } from '../packages/exporters/ironfronts.js';
+import { resourceProfileSchema } from '../packages/exporters/ironfronts-resources.js';
 import { evaluateWorld } from '../packages/analysis/world-review.js';
 import { Grid } from '../packages/core/grid.js';
 import { lineSamples } from '../packages/core/movement.js';
@@ -144,4 +145,19 @@ test('route verification sees a crossed cell even when a segment only grazes a c
   const allowed = (point: readonly [number, number]) => grid.at(point) !== grid.cell(1, 0);
   assert.equal(lineSamples(grid, [0.2, 0.2], [9.7, 9.5], allowed), false);
   assert.equal(lineSamples(grid, [9.7, 9.5], [0.2, 0.2], allowed), false);
+});
+
+test('resource geography is packaged independently and changes the export identity', () => {
+  const { world } = generated;
+  const near = world.provinces[0];
+  const profile = resourceProfileSchema.parse({ coordinates: 'map', background: 0,
+    sites: [{ name: 'Ore district', resource: 'metal', point: near.anchor, radius: 90, strength: 0.6 }] });
+  const ordinary = exportIronfronts(world);
+  const authored = exportIronfronts(world, 1024, profile);
+  const potentials: { provinces: { food: number; metal: number }[] } = JSON.parse(authored.output['metadata/resource-potential.json']);
+  assert.notEqual(authored.mapId, ordinary.mapId);
+  assert.ok(potentials.provinces.some(province => province.metal > 0.4) && potentials.provinces.some(province => province.metal === 0));
+  assert.ok(potentials.provinces.every(province => province.food === 0));
+  assert.equal(sha256(authored.output['metadata/resource-potential.json']),
+    JSON.parse(authored.output['mapmaker-manifest.json']).files['metadata/resource-potential.json']);
 });

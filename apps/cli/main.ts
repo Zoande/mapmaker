@@ -24,7 +24,7 @@ const usage = `Mapmaker ${version}
   mapmaker validate <world.json|dir> [--strict]
   mapmaker evaluate <world.json|dir>
   mapmaker preview <world.json|dir> --out <new-dir>
-  mapmaker export <world.json|dir> --format ironfronts --out <new-dir>
+  mapmaker export <world.json|dir> --format ironfronts --out <new-dir> [--surface-width <columns>] [--resource-profile <path>]
   mapmaker analyze-reference --material <path> --out <new-dir>
                              [--compiled <world-package-dir>]
                              [--topology bounded|periodic-x]

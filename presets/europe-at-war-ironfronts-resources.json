@@ -1,0 +1,446 @@
+{
+  "coordinates": "longitude-latitude",
+  "background": 0.04,
+  "sites": [
+    {
+      "name": "Great Lakes cropland",
+      "resource": "food",
+      "point": [
+        -80.2,
+        43.0
+      ],
+      "radius": 170,
+      "strength": 0.195
+    },
+    {
+      "name": "Chesapeake farms",
+      "resource": "food",
+      "point": [
+        -76.6,
+        38.5
+      ],
+      "radius": 150,
+      "strength": 0.169
+    },
+    {
+      "name": "Paris Basin",
+      "resource": "food",
+      "point": [
+        2.4,
+        48.2
+      ],
+      "radius": 190,
+      "strength": 0.195
+    },
+    {
+      "name": "Lower Rhine",
+      "resource": "food",
+      "point": [
+        6.6,
+        51.2
+      ],
+      "radius": 130,
+      "strength": 0.182
+    },
+    {
+      "name": "Polish Plain",
+      "resource": "food",
+      "point": [
+        18.7,
+        51.4
+      ],
+      "radius": 140,
+      "strength": 0.169
+    },
+    {
+      "name": "Po Valley",
+      "resource": "food",
+      "point": [
+        10.7,
+        45.0
+      ],
+      "radius": 130,
+      "strength": 0.273
+    },
+    {
+      "name": "Danube Plain",
+      "resource": "food",
+      "point": [
+        25.0,
+        44.1
+      ],
+      "radius": 150,
+      "strength": 0.221
+    },
+    {
+      "name": "Black Sea steppe",
+      "resource": "food",
+      "point": [
+        32.0,
+        47.5
+      ],
+      "radius": 220,
+      "strength": 0.286
+    },
+    {
+      "name": "Lower Nile",
+      "resource": "food",
+      "point": [
+        31.2,
+        30.5
+      ],
+      "radius": 105,
+      "strength": 0.338
+    },
+    {
+      "name": "Guadalquivir",
+      "resource": "food",
+      "point": [
+        -5.3,
+        37.5
+      ],
+      "radius": 150,
+      "strength": 0.182
+    },
+    {
+      "name": "Lower Dnieper",
+      "resource": "food",
+      "point": [
+        35.0,
+        46.6
+      ],
+      "radius": 130,
+      "strength": 0.195
+    },
+    {
+      "name": "Pannonian Basin",
+      "resource": "food",
+      "point": [
+        19.4,
+        46.7
+      ],
+      "radius": 150,
+      "strength": 0.208
+    },
+    {
+      "name": "Scottish Highlands",
+      "resource": "stone",
+      "point": [
+        -4.3,
+        57.0
+      ],
+      "radius": 150,
+      "strength": 0.208
+    },
+    {
+      "name": "Canadian Shield",
+      "resource": "stone",
+      "point": [
+        -74.0,
+        50.2
+      ],
+      "radius": 210,
+      "strength": 0.208
+    },
+    {
+      "name": "Appalachian ridge",
+      "resource": "stone",
+      "point": [
+        -79.7,
+        37.4
+      ],
+      "radius": 180,
+      "strength": 0.221
+    },
+    {
+      "name": "Alpine arc",
+      "resource": "stone",
+      "point": [
+        9.8,
+        46.4
+      ],
+      "radius": 210,
+      "strength": 0.286
+    },
+    {
+      "name": "Carpathians",
+      "resource": "stone",
+      "point": [
+        24.7,
+        46.0
+      ],
+      "radius": 170,
+      "strength": 0.234
+    },
+    {
+      "name": "Caucasus ridge",
+      "resource": "stone",
+      "point": [
+        43.8,
+        43.0
+      ],
+      "radius": 180,
+      "strength": 0.234
+    },
+    {
+      "name": "Atlas Mountains",
+      "resource": "stone",
+      "point": [
+        -5.2,
+        32.6
+      ],
+      "radius": 190,
+      "strength": 0.26
+    },
+    {
+      "name": "Caledonian belt",
+      "resource": "stone",
+      "point": [
+        9.4,
+        62.2
+      ],
+      "radius": 160,
+      "strength": 0.221
+    },
+    {
+      "name": "Iberian ranges",
+      "resource": "stone",
+      "point": [
+        -2.0,
+        40.5
+      ],
+      "radius": 130,
+      "strength": 0.156
+    },
+    {
+      "name": "Taurus Mountains",
+      "resource": "stone",
+      "point": [
+        34.0,
+        37.6
+      ],
+      "radius": 200,
+      "strength": 0.26
+    },
+    {
+      "name": "Kiruna ore district",
+      "resource": "metal",
+      "point": [
+        20.2,
+        67.86
+      ],
+      "radius": 120,
+      "strength": 0.351
+    },
+    {
+      "name": "Lorraine ore belt",
+      "resource": "metal",
+      "point": [
+        5.9,
+        49.3
+      ],
+      "radius": 105,
+      "strength": 0.286
+    },
+    {
+      "name": "Rhine Ruhr",
+      "resource": "metal",
+      "point": [
+        7.4,
+        51.5
+      ],
+      "radius": 105,
+      "strength": 0.26
+    },
+    {
+      "name": "Donets basin",
+      "resource": "metal",
+      "point": [
+        37.8,
+        48.0
+      ],
+      "radius": 150,
+      "strength": 0.364
+    },
+    {
+      "name": "Kryvyi Rih iron belt",
+      "resource": "metal",
+      "point": [
+        33.4,
+        48.0
+      ],
+      "radius": 110,
+      "strength": 0.234
+    },
+    {
+      "name": "Labrador Trough",
+      "resource": "metal",
+      "point": [
+        -66.5,
+        54.8
+      ],
+      "radius": 170,
+      "strength": 0.299
+    },
+    {
+      "name": "Adirondacks",
+      "resource": "metal",
+      "point": [
+        -74.0,
+        44.0
+      ],
+      "radius": 130,
+      "strength": 0.195
+    },
+    {
+      "name": "Sierra Morena",
+      "resource": "metal",
+      "point": [
+        -4.7,
+        38.3
+      ],
+      "radius": 140,
+      "strength": 0.286
+    },
+    {
+      "name": "Upper Silesia",
+      "resource": "metal",
+      "point": [
+        18.7,
+        50.2
+      ],
+      "radius": 115,
+      "strength": 0.273
+    },
+    {
+      "name": "Sudbury basin",
+      "resource": "metal",
+      "point": [
+        -81.0,
+        46.6
+      ],
+      "radius": 105,
+      "strength": 0.338
+    },
+    {
+      "name": "Central Sweden ore",
+      "resource": "metal",
+      "point": [
+        15.0,
+        60.0
+      ],
+      "radius": 125,
+      "strength": 0.26
+    },
+    {
+      "name": "Anatolian ore",
+      "resource": "metal",
+      "point": [
+        37.1,
+        39.4
+      ],
+      "radius": 140,
+      "strength": 0.26
+    },
+    {
+      "name": "English Midlands",
+      "resource": "metal",
+      "point": [
+        -1.6,
+        52.8
+      ],
+      "radius": 105,
+      "strength": 0.26
+    },
+    {
+      "name": "Ploiești petroleum",
+      "resource": "oil",
+      "point": [
+        26.0,
+        44.9
+      ],
+      "radius": 115,
+      "strength": 0.468
+    },
+    {
+      "name": "Absheron petroleum",
+      "resource": "oil",
+      "point": [
+        49.7,
+        40.4
+      ],
+      "radius": 140,
+      "strength": 0.507
+    },
+    {
+      "name": "Grozny field",
+      "resource": "oil",
+      "point": [
+        45.7,
+        43.3
+      ],
+      "radius": 115,
+      "strength": 0.416
+    },
+    {
+      "name": "Kirkuk field",
+      "resource": "oil",
+      "point": [
+        44.3,
+        35.6
+      ],
+      "radius": 150,
+      "strength": 0.429
+    },
+    {
+      "name": "Pennsylvania oil district",
+      "resource": "oil",
+      "point": [
+        -79.5,
+        41.6
+      ],
+      "radius": 150,
+      "strength": 0.325
+    },
+    {
+      "name": "Ontario oil district",
+      "resource": "oil",
+      "point": [
+        -81.9,
+        42.8
+      ],
+      "radius": 100,
+      "strength": 0.234
+    },
+    {
+      "name": "Galician oil district",
+      "resource": "oil",
+      "point": [
+        23.3,
+        49.3
+      ],
+      "radius": 115,
+      "strength": 0.299
+    },
+    {
+      "name": "Hassi Messaoud basin",
+      "resource": "oil",
+      "point": [
+        5.9,
+        31.7
+      ],
+      "radius": 150,
+      "strength": 0.299
+    },
+    {
+      "name": "Suez petroleum",
+      "resource": "oil",
+      "point": [
+        33.0,
+        28.5
+      ],
+      "radius": 120,
+      "strength": 0.286
+    }
+  ]
+}

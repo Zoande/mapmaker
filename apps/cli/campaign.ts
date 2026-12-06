@@ -10,6 +10,7 @@ import { generateWorld } from '../../packages/core/world.js';
 import { validateWorld } from '../../packages/core/world-validation.js';
 import { evaluateWorld, previewWorld } from '../../packages/analysis/world-review.js';
 import { exportIronfronts } from '../../packages/exporters/ironfronts.js';
+import { resourceProfileSchema } from '../../packages/exporters/ironfronts-resources.js';
 import { readJson, writeNewDirectory } from './files.js';
 
 export const campaignCommands = new Set(['generate', 'validate', 'evaluate', 'preview', 'export']);
@@ -47,7 +48,8 @@ export async function runCampaignCommand(command: string, argv: string[]) {
   }
 
   const { values, positionals } = parseArgs({ args: argv, allowPositionals: true, options: {
-    out: { type: 'string' }, format: { type: 'string' }, 'surface-width': { type: 'string' }, strict: { type: 'boolean' },
+    out: { type: 'string' }, format: { type: 'string' }, 'surface-width': { type: 'string' },
+    'resource-profile': { type: 'string' }, strict: { type: 'boolean' },
   } });
   if (positionals.length !== 1) throw new Error(command + ' requires one world.json or generated package directory');
   const input = (await stat(positionals[0])).isDirectory() ? join(positionals[0], 'world.json') : positionals[0];
@@ -61,7 +63,8 @@ export async function runCampaignCommand(command: string, argv: string[]) {
     return { output: values.out, files: ['map.svg', 'terrain.svg'] };
   }
   if (values.format !== 'ironfronts') throw new Error('The M2 exporter requires --format ironfronts');
-  const { mapId, output, raster } = exportIronfronts(world, values['surface-width'] === undefined ? undefined : Number(values['surface-width']));
+  const resourceProfile = values['resource-profile'] ? resourceProfileSchema.parse(await readJson(values['resource-profile'])) : undefined;
+  const { mapId, output, raster } = exportIronfronts(world, values['surface-width'] === undefined ? undefined : Number(values['surface-width']), resourceProfile);
   await writeNewDirectory(values.out, output);
   return { output: values.out, mapId, files: Object.keys(output).length, raster };
 }

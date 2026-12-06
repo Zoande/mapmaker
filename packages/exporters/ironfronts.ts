@@ -3,6 +3,8 @@ import type { Point } from '../model/geometry.js';
 import type { World } from '../model/world.js';
 import { paintWorld, validateWorld, worldGrid } from '../core/world-validation.js';
 import { lineSamples } from '../core/movement.js';
+import { authoredResourcePotential } from './ironfronts-resources.js';
+import type { ResourceProfile } from './ironfronts-resources.js';
 
 const terrain = { plains: 10, hills: 11, mountains: 12, forest: 13, urban: 14 } as const;
 const friendly = { plains: 'Plains', hills: 'Hills', mountains: 'Mountain', forest: 'Forest', urban: 'Urban' } as const;
@@ -17,7 +19,7 @@ interface Node {
   location_name: string;
 }
 
-export function exportIronfronts(world: World, fieldWidth = 1024) {
+export function exportIronfronts(world: World, fieldWidth = 1024, profile?: ResourceProfile) {
   validateWorld(world);
   if (world.manifest.topology !== 'bounded') {
     throw new Error('The M2 Ironfronts adapter accepts bounded maps. Periodic packages need the seam integration gate.');
@@ -65,7 +67,9 @@ export function exportIronfronts(world: World, fieldWidth = 1024) {
   const names = new Map(sorted.map(p => [p.id, p.name]));
   const political = new Map(sorted.map(p => [p.id, p.owner]));
   const sourceHash = sha256(canonicalJson(world));
-  const mapId = 'mapmaker-' + world.manifest.profile + '-' + sourceHash.slice(0, 12);
+  const variant = profile ? '-r' + sha256(canonicalJson(profile)).slice(0, 8) : '';
+  const mapId = 'mapmaker-' + world.manifest.profile + variant + '-' + sourceHash.slice(0, 12);
+  const potential = profile ? authoredResourcePotential(world, profile) : undefined;
   const byCoordinate = new Map<string, Node>();
   const nodes: Node[] = [];
   const node = (point: Point, kind: Node['kind'], location: number, name: string) => {
@@ -168,11 +172,11 @@ export function exportIronfronts(world: World, fieldWidth = 1024) {
     },
     'metadata/resource-potential.json': {
       version: 1,
-      provinces: sorted.map((p, id) => ({
+      provinces: sorted.map((p, id) => potential ? { id, ...potential(p) } : {
         id, food: p.landscape.fertility, stone: p.landscape.relief,
         metal: Math.min(1, p.landscape.relief * 0.75 + p.landscape.fertility * 0.18),
         oil: Math.max(0, 0.5 - p.landscape.relief * 0.35 + (p.coastal ? 0.15 : 0)),
-      })),
+      }),
     },
   };
   const output = Object.fromEntries(Object.entries(doc).map(([name, value]) => [name, canonicalJson(value)]));
