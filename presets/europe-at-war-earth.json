@@ -4,7 +4,7 @@
   "bounds": {
     "west": -97,
     "south": 19,
-    "east": 65,
+    "east": 95,
     "north": 77.5
   },
   "mapWidth": 5935,
@@ -63,7 +63,7 @@
     },
     {
       "id": "sao-miguel",
-      "name": "São Miguel",
+      "name": "S\u00e3o Miguel",
       "location": [
         -25.51,
         37.78
@@ -237,7 +237,7 @@
     },
     {
       "id": "aland",
-      "name": "Åland",
+      "name": "\u00c5land",
       "location": [
         20.045,
         60.24
@@ -257,7 +257,7 @@
     },
     {
       "id": "lofoten",
-      "name": "Vestvågøya",
+      "name": "Vestv\u00e5g\u00f8ya",
       "location": [
         13.75,
         68.2
@@ -613,8 +613,8 @@
     }
   ],
   "relief": {
-    "uri": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B%2826.5%29%3A24%3A%2873%29%5D%5B%28-84%29%3A24%3A%2855%29%5D",
-    "sha256": "959bcf5bf117ffa7718d8f3f6585e972175bcde5873366ac3c52a4c657917bc9",
+    "uri": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B%2819%29%3A24%3A%2877.5%29%5D%5B%28-97%29%3A24%3A%2895%29%5D",
+    "sha256": "986dfe3ea12d9d8dd63ec96b4fa3eb68f4d853d60ae75623c65f7f60a184cdd5",
     "version": "ETOPO1 ice surface, 24 arc-minute sample",
     "attribution": "NOAA National Geophysical Data Center (Amante and Eakins, 2009), via NOAA CoastWatch ERDDAP",
     "rights": "NOAA ERDDAP permits free use and redistribution; navigation excluded"
@@ -622,21 +622,21 @@
   "projection": {
     "kind": "azimuthal-compromise",
     "center": [
-      37.36,
-      8.6
+      50.39,
+      10.18
     ],
     "origin": [
-      6089,
-      4805
+      7138.38,
+      4715.73
     ],
     "matrix": [
       [
-        3994,
-        -1457
+        3983.72,
+        -2271.59
       ],
       [
-        -825,
-        -4624
+        -981.34,
+        -4598.6
       ]
     ],
     "orthographicWeight": 0.5,
@@ -647,7 +647,7 @@
           19
         ],
         [
-          -47,
+          -48.3,
           57.4
         ]
       ],
@@ -657,22 +657,22 @@
           0
         ],
         [
-          1930,
+          1980,
           3950
         ]
       ],
       "origin": [
-        5214.5,
-        6475
+        5269.86,
+        5960.45
       ],
       "matrix": [
         [
-          53,
-          -15
+          55.12,
+          -9.57
         ],
         [
-          0,
-          -115
+          -6.41,
+          -113.66
         ]
       ]
     }

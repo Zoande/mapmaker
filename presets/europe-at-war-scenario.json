@@ -185,7 +185,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.38
     },
     {
       "id": "france",
@@ -275,7 +276,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.206
     },
     {
       "id": "united-kingdom",
@@ -381,7 +383,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.956
     },
     {
       "id": "italy",
@@ -475,7 +478,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.144
     },
     {
       "id": "spain",
@@ -581,7 +585,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.128
     },
     {
       "id": "communist-russia",
@@ -689,7 +694,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.149
     },
     {
       "id": "sweden",
@@ -775,7 +781,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.19
     },
     {
       "id": "yugoslavia",
@@ -851,7 +858,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.046
     },
     {
       "id": "greater-romania",
@@ -943,7 +951,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.167
     },
     {
       "id": "bulgaria",
@@ -959,7 +968,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Sofia"
+      "capitalName": "Sofia",
+      "territorialAreaWeight": 1.374
     },
     {
       "id": "greece",
@@ -1045,7 +1055,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.278
     },
     {
       "id": "turkey",
@@ -1152,7 +1163,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.208
     },
     {
       "id": "portugal",
@@ -1208,7 +1220,8 @@
           -7.9,
           40.5
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.032
     },
     {
       "id": "northern-states-of-america",
@@ -1304,7 +1317,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.194
     },
     {
       "id": "canada",
@@ -1412,7 +1426,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.898
     },
     {
       "id": "ireland",
@@ -1443,7 +1458,8 @@
           -7.6,
           55
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.165
     },
     {
       "id": "denmark",
@@ -1502,7 +1518,8 @@
           10.76,
           55.29
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.029
     },
     {
       "id": "norway",
@@ -1554,7 +1571,8 @@
           7.99,
           58.15
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.269
     },
     {
       "id": "greater-finland",
@@ -1652,7 +1670,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.133
     },
     {
       "id": "estonia",
@@ -1678,7 +1697,8 @@
           "snapDistance": 70,
           "feature": "saaremaa"
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.987
     },
     {
       "id": "latvia",
@@ -1694,7 +1714,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Riga"
+      "capitalName": "Riga",
+      "territorialAreaWeight": 1.008
     },
     {
       "id": "lithuania",
@@ -1710,7 +1731,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Kaunas"
+      "capitalName": "Kaunas",
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "poland",
@@ -1786,7 +1808,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.215
     },
     {
       "id": "crimea",
@@ -1820,7 +1843,8 @@
           34.1,
           45.1
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.907
     },
     {
       "id": "czechoslovakia",
@@ -1858,7 +1882,8 @@
           22.3,
           48.62
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.115
     },
     {
       "id": "austria",
@@ -1874,7 +1899,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Vienna"
+      "capitalName": "Vienna",
+      "territorialAreaWeight": 0.945
     },
     {
       "id": "switzerland",
@@ -1890,7 +1916,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Zürich"
+      "capitalName": "Zürich",
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "albania",
@@ -1906,7 +1933,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Tirana"
+      "capitalName": "Tirana",
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "saudi-arabia",
@@ -1936,7 +1964,8 @@
           40.1,
           29.8
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.962
     },
     {
       "id": "iraq",
@@ -1966,7 +1995,8 @@
           44.39,
           33.31
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "luxembourg",
@@ -1982,7 +2012,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Luxembourg"
+      "capitalName": "Luxembourg",
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "belgium",
@@ -1998,7 +2029,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Brussels"
+      "capitalName": "Brussels",
+      "territorialAreaWeight": 0.879
     },
     {
       "id": "netherlands",
@@ -2014,7 +2046,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Amsterdam"
+      "capitalName": "Amsterdam",
+      "territorialAreaWeight": 0.939
     },
     {
       "id": "cuba",
@@ -2045,7 +2078,8 @@
           -81.0,
           22.87
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.08
     },
     {
       "id": "iceland",
@@ -2076,7 +2110,8 @@
           -20.2,
           63.43
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.055
     },
     {
       "id": "southern-united-states",
@@ -2168,7 +2203,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.959
     },
     {
       "id": "michigan",
@@ -2202,7 +2238,8 @@
           -84.54,
           42.73
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "western-sahara",
@@ -2240,7 +2277,8 @@
           -14.9,
           23.3
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.7
     },
     {
       "id": "morocco",
@@ -2320,7 +2358,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.253
     },
     {
       "id": "algeria",
@@ -2392,7 +2431,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.198
     },
     {
       "id": "tunisia",
@@ -2408,7 +2448,8 @@
         ],
         "snapDistance": 95
       },
-      "capitalName": "Tunis"
+      "capitalName": "Tunis",
+      "territorialAreaWeight": 1.192
     },
     {
       "id": "libya",
@@ -2488,7 +2529,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.885
     },
     {
       "id": "egypt",
@@ -2584,7 +2626,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.718
     },
     {
       "id": "syria",
@@ -2626,7 +2669,8 @@
           40.75,
           35.33
         ]
-      ]
+      ],
+      "territorialAreaWeight": 1.026
     },
     {
       "id": "ukraine",
@@ -2722,7 +2766,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.012
     },
     {
       "id": "caucasus",
@@ -2822,7 +2867,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.793
     },
     {
       "id": "cossack-republic",
@@ -2882,7 +2928,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 0.715
     },
     {
       "id": "russian-empire",
@@ -2994,7 +3041,8 @@
           ],
           "snapDistance": 65
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.071
     },
     {
       "id": "karelia",
@@ -3044,7 +3092,8 @@
           36.55,
           63.15
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.871
     },
     {
       "id": "malta",
@@ -3061,7 +3110,8 @@
         "snapDistance": 95,
         "feature": "malta"
       },
-      "capitalName": "Valletta"
+      "capitalName": "Valletta",
+      "territorialAreaWeight": 1.38
     },
     {
       "id": "bermuda",
@@ -3078,7 +3128,8 @@
         "snapDistance": 95,
         "feature": "bermuda"
       },
-      "capitalName": "Hamilton"
+      "capitalName": "Hamilton",
+      "territorialAreaWeight": 1.38
     },
     {
       "id": "belarus",
@@ -3120,7 +3171,8 @@
           28.95,
           52.13
         ]
-      ]
+      ],
+      "territorialAreaWeight": 0.761
     },
     {
       "id": "melilla",
@@ -3147,7 +3199,8 @@
           "enclave": true,
           "provinces": 1
         }
-      ]
+      ],
+      "territorialAreaWeight": 1.057
     }
   ],
   "smallFootholdArea": 2000,
