@@ -25,3 +25,9 @@ NOAA ETOPO 2022 is a candidate for coarse relief. Use a subset or coarser produc
 The extracted Ironfronts material is a local evaluation reference. The analyzer emits aggregate metrics and checksums from a verified checkout. Republishing geometry, coordinates, source binaries or per-province metadata requires separate rights review. Derive new scenarios from independent geographic and historical sources. The synthetic fixture is original and released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 See [ADR 0001](adr/0001-raster-partition-and-independent-inputs.md) for the initial partitioning and island decisions.
+
+## M1 and M2 implementation
+
+The Earth adapter stores the cylindrical equal-area transform and pinned source provenance. The source and playable coast stay distinct. The core grades optional islands by footprint, geography, settlement evidence and navigable access before any province allocation. The [geography review](geography-review.md) records the first visual checks and the clipping comparison.
+
+Campaign generation adds bounded connected region growth, shared border extraction, typed movement and strict validation. Game-specific export rules live in `packages/exporters/ironfronts.ts`. See [ADR 0002](adr/0002-connected-campaigns.md) and the [M2 review](campaign-review.md).

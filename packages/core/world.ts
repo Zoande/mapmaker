@@ -5,7 +5,7 @@ import { worldSchema } from '../model/world.js';
 import { boundaries } from './boundaries.js';
 import { generalize } from './islands.js';
 import type { IslandPolicy } from './islands.js';
-import { partition } from './partition.js';
+import { partition, resolvePoint } from './partition.js';
 import { routeMap } from './movement.js';
 import { validateWorld } from './world-validation.js';
 
@@ -19,7 +19,8 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
   const { grid, land, finalWater } = geo;
   const { labels, provinces, fields, targets, countryRepair, provinceRepair } = design;
   const vector = boundaries(grid, labels, provinces.length);
-  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks);
+  const strategicPorts = scenario.strategicPorts?.map(port => ({ ...port, point: resolvePoint(g, scenario, port.point) }));
+  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks, strategicPorts);
   const stats = provinces.map(() => ({ size: 0, relief: 0, fertility: 0, coastal: false }));
   for (let cell = 0; cell < grid.size; cell++) {
     if (!labels[cell]) continue;

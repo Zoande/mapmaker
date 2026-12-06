@@ -73,8 +73,9 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
   }).join('');
   const capitalLabels = world.provinces.filter(p => capitals.has(p.id)).map(p => {
     const [x, y] = position(p.anchor);
-    const placement = x > 1050 || y < 130 ? -1 : 1;
-    return '<text x="' + fmt(x + 9 * placement) + '" y="' + fmt(y + 16 * placement) + '" text-anchor="'
+    const placement = x > left + scale * width - 125 ? -1 : 1;
+    const labelY = y + (y > top + scale * height - 23 ? -11 : 16);
+    return '<text x="' + fmt(x + 9 * placement) + '" y="' + fmt(labelY) + '" text-anchor="'
       + (placement < 0 ? 'end' : 'start') + '" font-size="15" font-weight="bold" paint-order="stroke" stroke="#f8f2e5" stroke-width="3">'
       + esc(p.name) + '</text>';
   }).join('');
@@ -90,7 +91,12 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
     + anchorMarkers + portMarkers + capitalLabels
     + legend.map(item => '<rect x="' + item.x + '" y="' + (legendY - 12) + '" width="16" height="13" fill="' + item.color
       + '"/><text x="' + (item.x + 23) + '" y="' + legendY + '" font-size="13">' + esc(item.name) + '</text>').join('')
-    + '<text x="36" y="' + (legendY + 24) + '" font-size="13" fill="#455b59">White lines · roads     Dashed blue · sea lanes     Blue squares · ports     Dark circles · province anchors</text>');
+    + '<g font-size="13" fill="#455b59" transform="translate(36 ' + (legendY + 20) + ')">'
+    + '<rect x="0" y="-8" width="18" height="9" fill="#a5a687"/><path d="M1 -4h16" stroke="#fff5db" stroke-width="1.5"/>'
+    + '<text x="25" y="1">Roads</text>'
+    + '<path d="M102 -4h19" stroke="#1c6b8c" stroke-dasharray="4 3"/><text x="128" y="1">Sea lanes</text>'
+    + '<rect x="220" y="-8" width="8" height="8" fill="#17627f"/><text x="236" y="1">Ports</text>'
+    + '<circle cx="305" cy="-4" r="3" fill="#1e302d"/><text x="316" y="1">Province anchors</text></g>');
 }
 
 export function evaluateWorld(world: World) {

@@ -33,6 +33,7 @@ test('connected generation preserves country quotas, the lake, and independent i
 
 test('same pinned inputs reproduce and multiple seeds change the generated layout', () => {
   const original = canonicalJson(generated.world);
+  assert.equal(sha256(original), '79fea11c35bb1f7b2d8fc8fafc270dfc57e64e548ce6d81b1138009e65cb3fce');
   assert.equal(canonicalJson(generateWorld(geography, policy, scenario, 24).world), original);
   const alternate = generateWorld(geography, policy, scenario, 61);
   assert.notDeepEqual(alternate.world.provinces.map(p => p.anchor), generated.world.provinces.map(p => p.anchor));
@@ -110,4 +111,16 @@ test('a lake enclosed by one province exports as an explicit inner ring', () => 
   const output = exportIronfronts(generateWorld(local, policy, profile, 3).world, 512).output;
   const geometry = JSON.parse(output['geometry/province_polygons_decoded.json']);
   assert.equal(geometry.provinces[0].polygons[0].holes.length, 1);
+});
+
+test('strategic port constraints obtain a real approach by the requested owner or fail explicitly', () => {
+  const preferred = structuredClone(scenario);
+  const shore = generated.world.ports.find(port =>
+    generated.world.provinces.find(p => p.id === port.province)!.owner === 'redmarsh')!.land;
+  preferred.strategicPorts = [{ id: 'reed-mouth', country: 'redmarsh', point: shore, searchRadius: 18 }];
+  const moved = generateWorld(geography, policy, preferred, 24);
+  const port = moved.world.ports.find(item => item.id === 'port-reed-mouth')!;
+  assert.equal(moved.world.provinces.find(province => province.id === port.province)?.owner, 'redmarsh');
+  preferred.strategicPorts[0].point = [0, 0];
+  assert.throws(() => generateWorld(geography, policy, preferred, 24), /no safe coastal approach/);
 });

@@ -68,13 +68,15 @@ function length(grid: Grid, points: readonly Point[]) {
   return points.slice(1).reduce((sum, point, i) => sum + grid.distance(points[i], point), 0);
 }
 
-interface Approach { cell: number; water: number; sea: number; depth: number }
+interface Approach { cell: number; water: number; sea: number }
+export interface StrategicPort { id: string; country: string; point: Point; searchRadius: number }
 
 export function routeMap(
   geography: ReturnType<typeof generalize>,
   partition: ReturnType<typeof partitionMap>,
   adjacency: readonly Crossing[],
   seaLinks: number,
+  strategicPorts: readonly StrategicPort[] = [],
 ) {
   const { grid, land, retained, finalWater } = geography;
   const { labels, fields, provinces } = partition;
@@ -124,7 +126,9 @@ export function routeMap(
     grid.neighbors(current, backfill);
   }
 
-  const chosen: (Approach & { component: typeof retained[number]; cost: number })[] = [];
+  type Site = Approach & { component: typeof retained[number]; cost: number; designation?: string };
+  const chosen: Site[] = [];
+  const coast: Site[] = [];
   for (const component of retained) {
     const byCountry = new Map<string, typeof chosen[number]>();
     for (const cell of component.cells) {
@@ -136,18 +140,33 @@ export function routeMap(
         if (!nav[sea]) return;
         const cost = landPaths.scores[cell] + approach * Math.min(grid.dx, grid.dy) * 2.2
           + (p.urban ? 0 : 2.2 * Math.min(grid.dx, grid.dy));
-        if (cost < (byCountry.get(p.country)?.cost ?? Infinity)) {
-          byCountry.set(p.country, { cell, water, sea, depth: approach, component, cost });
-        }
+        const site = { cell, water, sea, component, cost };
+        if (strategicPorts.length) coast.push(site);
+        if (cost < (byCountry.get(p.country)?.cost ?? Infinity)) byCountry.set(p.country, site);
       });
     }
     if (!byCountry.size && component.shore.size) throw new Error('No navigable port for ' + component.id);
     chosen.push(...[...byCountry.values()].sort((a, b) => a.cost - b.cost || a.cell - b.cell));
   }
+  for (const request of strategicPorts) {
+    const matches = coast.filter(site => provinceAt(site.cell).country === request.country)
+      .map(site => ({ site, distance: grid.distance(request.point, grid.point(site.cell)) }))
+      .filter(site => site.distance <= request.searchRadius)
+      .sort((a, b) => a.distance - b.distance || a.site.cost - b.site.cost || a.site.cell - b.site.cell);
+    if (!matches.length) throw new Error('Strategic port has no safe coastal approach: ' + request.id);
+    const match = matches.find(({ site }) => {
+      const current = chosen.find(port => port.sea === site.sea);
+      return !current || !current.designation && provinceAt(current.cell).country === request.country;
+    })?.site;
+    if (!match) throw new Error('Strategic port has no distinct water anchor: ' + request.id);
+    const existing = chosen.find(port => port.sea === match.sea);
+    if (existing) existing.designation = request.id;
+    else chosen.push({ ...match, designation: request.id });
+  }
   const ports: Port[] = [];
   for (const [i, approach] of chosen.entries()) {
     const { cell, water, sea, component } = approach;
-    const id = 'port-' + String(i + 1).padStart(3, '0');
+    const id = 'port-' + (approach.designation ?? String(i + 1).padStart(3, '0'));
     const p = provinceAt(cell);
     const points = shorten(grid, tracePath(landPaths.previous, cell), next => labels[next] === p.label, 0.23);
     const shoreIndex = points.length - 1;

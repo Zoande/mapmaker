@@ -6,6 +6,10 @@
   "allowAutoIslandClaims": true,
   "maxCountrySnapDistance": 60,
   "additionalSeaLinks": 4,
+  "strategicPorts": [
+    { "id": "messina", "country": "sicilian-league", "point": [15.561, 38.198], "searchRadius": 25 },
+    { "id": "villa-san-giovanni", "country": "calabrian-union", "point": [15.635, 38.221], "searchRadius": 25 }
+  ],
   "countries": [
     { "id": "sicilian-league", "name": "Sicilian League", "role": "major", "color": "#819c76", "provinces": 16, "urban": 5,
       "capital": { "point": [13.378, 38.108], "feature": "sicily" }, "capitalName": "Palermo" },

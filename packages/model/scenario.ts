@@ -16,6 +16,9 @@ export const scenarioSchema = z.strictObject({
   provinceFootprint: odd.default(3),
   allowAutoIslandClaims: z.boolean().default(false),
   maxCountrySnapDistance: z.number().nonnegative().default(30),
+  strategicPorts: z.array(z.strictObject({
+    id: idSchema, country: idSchema, point: pointSchema, searchRadius: z.number().positive(),
+  })).max(32).optional(),
   additionalSeaLinks: z.int().nonnegative().max(50).default(3),
   countries: z.array(z.strictObject({
     id: idSchema, name: label, role: idSchema,
@@ -26,13 +29,20 @@ export const scenarioSchema = z.strictObject({
     capitalName: label.optional(),
     footholds: z.array(location).default([]),
   })).min(1),
-}).superRefine(({ countries }, ctx) => {
+}).superRefine(({ countries, strategicPorts }, ctx) => {
   const ids = new Set<string>();
   for (const [i, country] of countries.entries()) {
     if (ids.has(country.id) || country.urban > country.provinces || country.footholds.length >= country.provinces) {
       ctx.addIssue({ code: 'custom', path: ['countries', i], message: 'Country IDs and territory/city quotas must be feasible and unique' });
     }
     ids.add(country.id);
+  }
+  const portIds = new Set<string>();
+  for (const [i, port] of (strategicPorts ?? []).entries()) {
+    if (!ids.has(port.country) || portIds.has(port.id)) {
+      ctx.addIssue({ code: 'custom', path: ['strategicPorts', i], message: 'Port requires a known owner and a unique ID' });
+    }
+    portIds.add(port.id);
   }
   if (countries.reduce((sum, country) => sum + country.provinces, 0) > 4096) {
     ctx.addIssue({ code: 'custom', path: ['countries'], message: 'Scenario exceeds 4,096 provinces' });

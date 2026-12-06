@@ -93,7 +93,7 @@ function landscape(g: NormalizedGeography, work: Geography, seed: number) {
   return { relief, fertility, resistance, seaDistance };
 }
 
-function resolvePoint(g: NormalizedGeography, scenario: Scenario, point: Point): Point {
+export function resolvePoint(g: NormalizedGeography, scenario: Scenario, point: Point): Point {
   if (scenario.coordinates === 'map') return point;
   const crs = g.manifest.coordinateReference.geographicTransform;
   if (!crs) throw new Error('Longitude/latitude cores require an Earth geography with its transform');

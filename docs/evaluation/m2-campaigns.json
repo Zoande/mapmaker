@@ -1,0 +1,1400 @@
+{
+  "results": [
+    {
+      "adjacencyPairs": 85,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.689854302199055,
+        "min": 0.39630835606868586,
+        "p10": 0.5571040019257884,
+        "p50": 0.6969220589575695,
+        "p90": 0.8210970850710407
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 11,
+          "id": "westmere",
+          "nearestForeignCityCost": 724.8809044602749,
+          "population": 1223706,
+          "ports": 1,
+          "thirdForeignCityCost": 1074.5913236788879
+        },
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 840.0917335332285,
+          "population": 1280201,
+          "ports": 1,
+          "thirdForeignCityCost": 1119.2137643468154
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 4,
+          "id": "serrin",
+          "nearestForeignCityCost": 1410.6064178767797,
+          "population": 793119,
+          "ports": 2,
+          "thirdForeignCityCost": 2147.185175057031
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 6,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1118.758697937322,
+          "population": 194616,
+          "ports": 1,
+          "thirdForeignCityCost": 1624.7783053965136
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 13,
+          "id": "cairn",
+          "nearestForeignCityCost": 1172.9605685680626,
+          "population": 152812,
+          "ports": 2,
+          "thirdForeignCityCost": 1410.6064178767797
+        }
+      ],
+      "hash": "1cd7f05f2c4af2f97ace0bd33124431ea966cb38516254ec2607337b4c453b3d",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 48,
+        "max": 108977.99999999996,
+        "mean": 46996.09,
+        "min": 2711.9999999999977,
+        "p10": 13486,
+        "p50": 39556,
+        "p90": 88827.2
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.4038058127216287,
+      "routeCounts": {
+        "port": 7,
+        "road": 85,
+        "sea": 8
+      },
+      "seed": 24,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 86,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.6904931735992125,
+        "min": 0.4423124587809682,
+        "p10": 0.5444941693163987,
+        "p50": 0.683965187973751,
+        "p90": 0.8286985779486483
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 11,
+          "id": "westmere",
+          "nearestForeignCityCost": 724.8809044602749,
+          "population": 1223707,
+          "ports": 1,
+          "thirdForeignCityCost": 1074.5913236788879
+        },
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 15,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 840.0917335332285,
+          "population": 1280201,
+          "ports": 1,
+          "thirdForeignCityCost": 1125.0146360641688
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 4,
+          "id": "serrin",
+          "nearestForeignCityCost": 1410.0347102286555,
+          "population": 793118,
+          "ports": 2,
+          "thirdForeignCityCost": 1961.1519335899302
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 6,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1122.0541418879434,
+          "population": 194616,
+          "ports": 1,
+          "thirdForeignCityCost": 1629.1133804957753
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 13,
+          "id": "cairn",
+          "nearestForeignCityCost": 1172.9605685680626,
+          "population": 152812,
+          "ports": 2,
+          "thirdForeignCityCost": 1410.0347102286557
+        }
+      ],
+      "hash": "7d3de9a6e21aeb7d9ed9c57df615ee2088afd10d030e8ec2f721421d82c48c74",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 48,
+        "max": 110121.99999999996,
+        "mean": 46998.940833333334,
+        "min": 2711.9999999999977,
+        "p10": 14351.400000000001,
+        "p50": 38834,
+        "p90": 84400.00000000001
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.3747053106715056,
+      "routeCounts": {
+        "port": 7,
+        "road": 86,
+        "sea": 8
+      },
+      "seed": 24,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 87,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.6926519425661916,
+        "min": 0.5235473655920103,
+        "p10": 0.5896961746874377,
+        "p50": 0.6918541145204782,
+        "p90": 0.7827636072812879
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 11,
+          "id": "westmere",
+          "nearestForeignCityCost": 724.0448614797481,
+          "population": 1223706,
+          "ports": 1,
+          "thirdForeignCityCost": 1073.755280698361
+        },
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 17,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 839.788849578757,
+          "population": 1280201,
+          "ports": 1,
+          "thirdForeignCityCost": 1120.629132183156
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 4,
+          "id": "serrin",
+          "nearestForeignCityCost": 1410.0347102286555,
+          "population": 793119,
+          "ports": 2,
+          "thirdForeignCityCost": 1953.5176745403353
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 6,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1122.5361826939445,
+          "population": 194615,
+          "ports": 1,
+          "thirdForeignCityCost": 1629.5954213017765
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 13,
+          "id": "cairn",
+          "nearestForeignCityCost": 1172.9605685680626,
+          "population": 152812,
+          "ports": 2,
+          "thirdForeignCityCost": 1410.0347102286557
+        }
+      ],
+      "hash": "79fea11c35bb1f7b2d8fc8fafc270dfc57e64e548ce6d81b1138009e65cb3fce",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 48,
+        "max": 108821.99999999996,
+        "mean": 46997.92333333333,
+        "min": 2711.9999999999977,
+        "p10": 19631.4,
+        "p50": 43467,
+        "p90": 77406.6
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.24372919298795737,
+      "routeCounts": {
+        "port": 7,
+        "road": 87,
+        "sea": 8
+      },
+      "seed": 24,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 84,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.6942621564886443,
+        "min": 0.47569539130869704,
+        "p10": 0.5755976962347357,
+        "p50": 0.6994018308398899,
+        "p90": 0.8208402180719457
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "westmere",
+          "nearestForeignCityCost": 732.1560560853699,
+          "population": 1220796,
+          "ports": 1,
+          "thirdForeignCityCost": 1081.866475303983
+        },
+        {
+          "foreignLandFronts": 5,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 839.1781687179039,
+          "population": 1277472,
+          "ports": 1,
+          "thirdForeignCityCost": 1089.821735244932
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "serrin",
+          "nearestForeignCityCost": 2705.126964834201,
+          "population": 793437,
+          "ports": 2,
+          "thirdForeignCityCost": 3102.774045836017
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 9,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 979.3998715283387,
+          "population": 194880,
+          "ports": 1,
+          "thirdForeignCityCost": 1510.2597708828423
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "cairn",
+          "nearestForeignCityCost": 2101.6287633860006,
+          "population": 153486,
+          "ports": 2,
+          "thirdForeignCityCost": 2488.179665239225
+        }
+      ],
+      "hash": "b70226458403399df5148c9f6ecbd8a4b16d3cae05454fa732599cea6980893f",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 48,
+        "max": 122444,
+        "mean": 46997.92333333334,
+        "min": 2711.9999999999977,
+        "p10": 13822.612000000003,
+        "p50": 37239.000000000015,
+        "p90": 90930.19999999998
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.4351976356327925,
+      "routeCounts": {
+        "port": 7,
+        "road": 84,
+        "sea": 7
+      },
+      "seed": 61,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 86,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.6900834842510847,
+        "min": 0.46955652385596675,
+        "p10": 0.5587422996880151,
+        "p50": 0.694271354631945,
+        "p90": 0.8293094059378829
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 13,
+          "id": "westmere",
+          "nearestForeignCityCost": 732.1560560853699,
+          "population": 1220797,
+          "ports": 1,
+          "thirdForeignCityCost": 1084.5749247450972
+        },
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 841.8866181590181,
+          "population": 1277471,
+          "ports": 1,
+          "thirdForeignCityCost": 1086.3382668434924
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "serrin",
+          "nearestForeignCityCost": 2702.7362636041685,
+          "population": 793437,
+          "ports": 2,
+          "thirdForeignCityCost": 3103.2120438552815
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 9,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 979.2695496621884,
+          "population": 194880,
+          "ports": 1,
+          "thirdForeignCityCost": 1558.648547132358
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "cairn",
+          "nearestForeignCityCost": 2101.6287633860006,
+          "population": 153486,
+          "ports": 2,
+          "thirdForeignCityCost": 2485.7889640091926
+        }
+      ],
+      "hash": "3be0b89e48914f271c3f3d4ae31706d1e16ae02e0f55c2106e7bab170c3f08a6",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 48,
+        "max": 119000,
+        "mean": 47000.315833333334,
+        "min": 2711.9999999999977,
+        "p10": 15317.999999999995,
+        "p50": 36628,
+        "p90": 85226.8
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.4081694110769859,
+      "routeCounts": {
+        "port": 7,
+        "road": 86,
+        "sea": 7
+      },
+      "seed": 61,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 87,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.686427129908754,
+        "min": 0.494671463470888,
+        "p10": 0.5736928948408208,
+        "p50": 0.6819959138271903,
+        "p90": 0.8096699767358927
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 13,
+          "id": "westmere",
+          "nearestForeignCityCost": 733.3192863133232,
+          "population": 1220797,
+          "ports": 1,
+          "thirdForeignCityCost": 1085.7381549730505
+        },
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 15,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 841.8420309466295,
+          "population": 1277473,
+          "ports": 1,
+          "thirdForeignCityCost": 1085.7381549730505
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "serrin",
+          "nearestForeignCityCost": 2703.6532371725025,
+          "population": 793439,
+          "ports": 2,
+          "thirdForeignCityCost": 3106.7070229883498
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 9,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 982.4800197219231,
+          "population": 194879,
+          "ports": 1,
+          "thirdForeignCityCost": 1561.8590171920928
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "cairn",
+          "nearestForeignCityCost": 2102.3464569914645,
+          "population": 153486,
+          "ports": 2,
+          "thirdForeignCityCost": 2482.7458763920677
+        }
+      ],
+      "hash": "dcb5e97d4aca93b43333f954c3591ed858014ee83b94ff123911c14740564766",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 48,
+        "max": 109599.99999999999,
+        "mean": 47000.215,
+        "min": 2711.9999999999977,
+        "p10": 20356.000000000007,
+        "p50": 41638.99999999999,
+        "p90": 76227.252
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.24236676142480804,
+      "routeCounts": {
+        "port": 7,
+        "road": 87,
+        "sea": 7
+      },
+      "seed": 61,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 85,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.7079785405070863,
+        "min": 0.4770631935864706,
+        "p10": 0.6147418742621372,
+        "p50": 0.7058454269744663,
+        "p90": 0.8217684805610259
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 10,
+          "id": "westmere",
+          "nearestForeignCityCost": 732.6476098891833,
+          "population": 1225339,
+          "ports": 1,
+          "thirdForeignCityCost": 1082.3580291077963
+        },
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 840.5433842911458,
+          "population": 1276752,
+          "ports": 1,
+          "thirdForeignCityCost": 1082.3580291077965
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 2,
+          "id": "serrin",
+          "nearestForeignCityCost": 1400.434144814348,
+          "population": 791707,
+          "ports": 2,
+          "thirdForeignCityCost": 2732.889981251354
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 3,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1417.5208517608512,
+          "population": 194655,
+          "ports": 1,
+          "thirdForeignCityCost": 2035.6505034213048
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 12,
+          "id": "cairn",
+          "nearestForeignCityCost": 1170.4822766727852,
+          "population": 151431,
+          "ports": 2,
+          "thirdForeignCityCost": 1400.434144814348
+        }
+      ],
+      "hash": "b39c9dc17e89a1836c9f774d04c247c6898fd7b0057821c006b874ee5358e170",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 48,
+        "max": 121944,
+        "mean": 46996.64916666666,
+        "min": 2711.9999999999977,
+        "p10": 13320.599999999999,
+        "p50": 39756,
+        "p90": 90458.79999999999
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.42755883905341396,
+      "routeCounts": {
+        "port": 7,
+        "road": 85,
+        "sea": 8
+      },
+      "seed": 108,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 86,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.6985539479639463,
+        "min": 0.4730104887106287,
+        "p10": 0.5918828520354604,
+        "p50": 0.6986437118260556,
+        "p90": 0.8070978864345686
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 10,
+          "id": "westmere",
+          "nearestForeignCityCost": 731.3642379558968,
+          "population": 1225335,
+          "ports": 1,
+          "thirdForeignCityCost": 1081.0746571745099
+        },
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 14,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 840.5433842911458,
+          "population": 1276753,
+          "ports": 1,
+          "thirdForeignCityCost": 1081.0746571745099
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 2,
+          "id": "serrin",
+          "nearestForeignCityCost": 1399.1331368983942,
+          "population": 791706,
+          "ports": 2,
+          "thirdForeignCityCost": 2729.198272105368
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 3,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1417.5208517608512,
+          "population": 194655,
+          "ports": 1,
+          "thirdForeignCityCost": 2036.3175538719327
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 12,
+          "id": "cairn",
+          "nearestForeignCityCost": 1170.4822766727852,
+          "population": 151431,
+          "ports": 2,
+          "thirdForeignCityCost": 1399.1331368983945
+        }
+      ],
+      "hash": "a50d4711afca2e3fcf7c90c1a41d8e1ed67189ecf6a40790b8ec806956fbd806",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 48,
+        "max": 113477.99999999999,
+        "mean": 46999.39916666667,
+        "min": 2711.9999999999977,
+        "p10": 14086,
+        "p50": 38147.57999999999,
+        "p90": 88090.2
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.395227220120705,
+      "routeCounts": {
+        "port": 7,
+        "road": 86,
+        "sea": 8
+      },
+      "seed": 108,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 86,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 48,
+        "max": 0.8949725703418531,
+        "mean": 0.7003792779338543,
+        "min": 0.5225590593305409,
+        "p10": 0.5925217337514157,
+        "p50": 0.6936789411545786,
+        "p90": 0.8373511448091986
+      },
+      "countries": 5,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 10,
+          "id": "westmere",
+          "nearestForeignCityCost": 732.1884567519737,
+          "population": 1225337,
+          "ports": 1,
+          "thirdForeignCityCost": 1081.8988759705867
+        },
+        {
+          "foreignLandFronts": 6,
+          "foreignTargetsWithinHalfMapWidth": 15,
+          "id": "redmarsh",
+          "nearestForeignCityCost": 840.2405003366741,
+          "population": 1276753,
+          "ports": 1,
+          "thirdForeignCityCost": 1081.8988759705867
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 2,
+          "id": "serrin",
+          "nearestForeignCityCost": 1397.957975861873,
+          "population": 791706,
+          "ports": 2,
+          "thirdForeignCityCost": 2724.9800234517215
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 3,
+          "id": "greyhaven",
+          "nearestForeignCityCost": 1418.445160027206,
+          "population": 194654,
+          "ports": 1,
+          "thirdForeignCityCost": 2038.0709200414442
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 12,
+          "id": "cairn",
+          "nearestForeignCityCost": 1170.4822766727852,
+          "population": 151431,
+          "ports": 2,
+          "thirdForeignCityCost": 1397.957975861873
+        }
+      ],
+      "hash": "84adec9a196bc707944d7e6c4c26f0d417de4ea986521de7d3dc5bea6f844fd6",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 48,
+        "max": 105322,
+        "mean": 46998.482500000006,
+        "min": 2711.9999999999977,
+        "p10": 18469.4,
+        "p50": 42773,
+        "p90": 76951.2
+      },
+      "provinces": 48,
+      "relativeAreaError": 0.24626182510984929,
+      "routeCounts": {
+        "port": 7,
+        "road": 86,
+        "sea": 8
+      },
+      "seed": 108,
+      "theatre": "eld-strait"
+    },
+    {
+      "adjacencyPairs": 54,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6268620828870468,
+        "min": 0.2703007504649479,
+        "p10": 0.5206921045759451,
+        "p50": 0.6282859797014951,
+        "p90": 0.7658443467889495
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1238.2214006114225,
+          "population": 977827,
+          "ports": 5,
+          "thirdForeignCityCost": 2037.3284248364082
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1090.661253416353,
+          "population": 935293,
+          "ports": 2,
+          "thirdForeignCityCost": 1872.4193113176548
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1581.683793502345,
+          "population": 139138,
+          "ports": 2,
+          "thirdForeignCityCost": 2016.728489166062
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2407.9141628382795,
+          "population": 293211,
+          "ports": 1,
+          "thirdForeignCityCost": 2842.9588585019965
+        }
+      ],
+      "hash": "733284762b8e90bbfec6326d3af0591aae85cf854d43acb8dfc41485e137370e",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 40,
+        "max": 64029.01120557142,
+        "mean": 22517.59041496906,
+        "min": 371.3315300461282,
+        "p10": 1400.6667631997857,
+        "p50": 19098.131173645717,
+        "p90": 45541.782187031
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.3552451759521996,
+      "routeCounts": {
+        "port": 10,
+        "road": 54,
+        "sea": 10
+      },
+      "seed": 24,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 54,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.627787587217458,
+        "min": 0.2894333141412258,
+        "p10": 0.5071085518125934,
+        "p50": 0.6200339305764275,
+        "p90": 0.7722874002549892
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1240.340464586207,
+          "population": 977827,
+          "ports": 5,
+          "thirdForeignCityCost": 2034.9358221451123
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1086.1495867502726,
+          "population": 935296,
+          "ports": 2,
+          "thirdForeignCityCost": 1871.1049849063702
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1581.683793502345,
+          "population": 139139,
+          "ports": 2,
+          "thirdForeignCityCost": 2015.4869686205539
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2407.484516686568,
+          "population": 293211,
+          "ports": 1,
+          "thirdForeignCityCost": 2841.287691804777
+        }
+      ],
+      "hash": "d5bb524a75bb5b050d55d24c1a8d28072bd3a2c83b1a3383516f987e9680957d",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 40,
+        "max": 72474.0079847158,
+        "mean": 22517.48939386704,
+        "min": 371.3315300461282,
+        "p10": 1387.80953203401,
+        "p50": 19456.296898978107,
+        "p90": 45837.05768448963
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.36533074013893213,
+      "routeCounts": {
+        "port": 10,
+        "road": 54,
+        "sea": 10
+      },
+      "seed": 24,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 54,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.625742157334812,
+        "min": 0.38073360014392593,
+        "p10": 0.5070498993217516,
+        "p50": 0.6216987073075936,
+        "p90": 0.7466977626363155
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1247.1790061065758,
+          "population": 977828,
+          "ports": 5,
+          "thirdForeignCityCost": 2043.409697164586
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1087.7849202493778,
+          "population": 935294,
+          "ports": 2,
+          "thirdForeignCityCost": 1878.703367596359
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1581.683793502345,
+          "population": 139138,
+          "ports": 2,
+          "thirdForeignCityCost": 2017.122302119659
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2407.9141628382795,
+          "population": 293211,
+          "ports": 1,
+          "thirdForeignCityCost": 2843.3526714555937
+        }
+      ],
+      "hash": "39e26c4cc0b17cffee039d596376a3bf14829d118315039a8d7dec6d016238c1",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 40,
+        "max": 70527.05583675529,
+        "mean": 22517.41059740747,
+        "min": 371.3315300461282,
+        "p10": 1450.1325723386153,
+        "p50": 23403.283192140807,
+        "p90": 41952.79337314713
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.26616055643758446,
+      "routeCounts": {
+        "port": 10,
+        "road": 54,
+        "sea": 10
+      },
+      "seed": 24,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 55,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.624704823222072,
+        "min": 0.2703007504649479,
+        "p10": 0.5189682728398681,
+        "p50": 0.6221389847043571,
+        "p90": 0.7655905595732995
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1242.7335429604882,
+          "population": 972657,
+          "ports": 5,
+          "thirdForeignCityCost": 1977.3958602909206
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1032.3629792846768,
+          "population": 931903,
+          "ports": 2,
+          "thirdForeignCityCost": 1814.1210371859788
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1597.0718981429313,
+          "population": 139015,
+          "ports": 2,
+          "thirdForeignCityCost": 2029.6484836719078
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2402.0499627614427,
+          "population": 294444,
+          "ports": 1,
+          "thirdForeignCityCost": 2834.626548290419
+        }
+      ],
+      "hash": "05c92fdc0b9219eca1c3ef14eaed04aac93d453032cfab358adf373e9a98c335",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 40,
+        "max": 64029.01120557142,
+        "mean": 22517.287351663013,
+        "min": 371.3315300461282,
+        "p10": 1400.6667631997857,
+        "p50": 19197.57634647107,
+        "p90": 45791.65329100134
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.35406263675510297,
+      "routeCounts": {
+        "port": 10,
+        "road": 55,
+        "sea": 10
+      },
+      "seed": 61,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 54,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6275336985262225,
+        "min": 0.2890314018194837,
+        "p10": 0.5175159564884338,
+        "p50": 0.6226896087948237,
+        "p90": 0.7671464047583041
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1243.87798105632,
+          "population": 972657,
+          "ports": 5,
+          "thirdForeignCityCost": 2037.6822104090181
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1091.5048913069427,
+          "population": 931903,
+          "ports": 2,
+          "thirdForeignCityCost": 1873.8488228115202
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1597.0718981429313,
+          "population": 139015,
+          "ports": 2,
+          "thirdForeignCityCost": 2028.710122881585
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2404.034969954194,
+          "population": 294443,
+          "ports": 1,
+          "thirdForeignCityCost": 2835.6731946928476
+        }
+      ],
+      "hash": "d9cdf77e0f03d206154243c80aaca56cea4bf9a8a72c48c3eac2b446d58d935f",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 40,
+        "max": 67184.1757336531,
+        "mean": 22517.28735166301,
+        "min": 371.3315300461282,
+        "p10": 1422.5813626976637,
+        "p50": 19204.739660977724,
+        "p90": 47896.05141832338
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.35668597083601855,
+      "routeCounts": {
+        "port": 10,
+        "road": 54,
+        "sea": 10
+      },
+      "seed": 61,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 53,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6266891115487422,
+        "min": 0.37909783912481443,
+        "p10": 0.5273874764739345,
+        "p50": 0.619514260241312,
+        "p90": 0.7455405386884312
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1244.0161138844408,
+          "population": 972659,
+          "ports": 5,
+          "thirdForeignCityCost": 2038.3094288749705
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1091.9939769447744,
+          "population": 931902,
+          "ports": 2,
+          "thirdForeignCityCost": 1874.3173359701077
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1597.0718981429313,
+          "population": 139015,
+          "ports": 2,
+          "thirdForeignCityCost": 2029.1992085194165
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2401.2560421719845,
+          "population": 294443,
+          "ports": 1,
+          "thirdForeignCityCost": 2833.3833525484697
+        }
+      ],
+      "hash": "ea445503a060357819e65ac61dbad8780d6ec080d3046670867bd2c37a785a82",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 40,
+        "max": 65590.24641855858,
+        "mean": 22517.388372765028,
+        "min": 371.3315300461282,
+        "p10": 1442.381498692961,
+        "p50": 23303.15107582172,
+        "p90": 43353.58356576611
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.2695042879604095,
+      "routeCounts": {
+        "port": 10,
+        "road": 53,
+        "sea": 10
+      },
+      "seed": 61,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 55,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6236088779643817,
+        "min": 0.2703007504649479,
+        "p10": 0.5284827934067962,
+        "p50": 0.6352885228767149,
+        "p90": 0.7560164547871367
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1245.3291941077773,
+          "population": 979181,
+          "ports": 5,
+          "thirdForeignCityCost": 2029.52882911727
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1089.8092423141834,
+          "population": 924951,
+          "ports": 2,
+          "thirdForeignCityCost": 1750.4013308789736
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1604.8356449051591,
+          "population": 139238,
+          "ports": 2,
+          "thirdForeignCityCost": 2030.1057962224588
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2366.1941706586067,
+          "population": 293990,
+          "ports": 1,
+          "thirdForeignCityCost": 2791.4643219759064
+        }
+      ],
+      "hash": "1e6aafadb98bda46010116acff4103537fa5d8196de1aa9aaa9a825c3915eee6",
+      "method": "uniform",
+      "provinceArea": {
+        "count": 40,
+        "max": 64029.01120557142,
+        "mean": 22517.59041496906,
+        "min": 371.3315300461282,
+        "p10": 1400.6667631997857,
+        "p50": 19151.213170887288,
+        "p90": 46193.82748186683
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.3560199430123665,
+      "routeCounts": {
+        "port": 10,
+        "road": 55,
+        "sea": 10
+      },
+      "seed": 108,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 56,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6188903864332717,
+        "min": 0.288382262811013,
+        "p10": 0.502961942076765,
+        "p50": 0.6216652567382142,
+        "p90": 0.7568759713644962
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1246.0385020205154,
+          "population": 979180,
+          "ports": 5,
+          "thirdForeignCityCost": 2027.1928166951127
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1086.763921979288,
+          "population": 924952,
+          "ports": 2,
+          "thirdForeignCityCost": 1747.193295608969
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1604.8356449051591,
+          "population": 139238,
+          "ports": 2,
+          "thirdForeignCityCost": 2030.568354308613
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2368.179177851358,
+          "population": 293991,
+          "ports": 1,
+          "thirdForeignCityCost": 2793.911887254812
+        }
+      ],
+      "hash": "111d5d1b074abb8a7b94cb14d20dc8168da5f8f5f1a50ec8b09351aca060b58f",
+      "method": "landscape",
+      "provinceArea": {
+        "count": 40,
+        "max": 65861.71767088748,
+        "mean": 22517.691436071076,
+        "min": 371.3315300461282,
+        "p10": 1385.9727847246118,
+        "p50": 19706.278207787,
+        "p90": 45296.42948144177
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.3633802300839509,
+      "routeCounts": {
+        "port": 10,
+        "road": 56,
+        "sea": 10
+      },
+      "seed": 108,
+      "theatre": "central-mediterranean"
+    },
+    {
+      "adjacencyPairs": 55,
+      "boundaryFallback": null,
+      "combinedComponents": 1,
+      "compactness": {
+        "count": 40,
+        "max": 0.8398731261899642,
+        "mean": 0.6173498305824814,
+        "min": 0.38143655145118743,
+        "p10": 0.4525563960351028,
+        "p50": 0.6220956532712735,
+        "p90": 0.7393290123636744
+      },
+      "countries": 4,
+      "countryAccess": [
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "sicilian-league",
+          "nearestForeignCityCost": 1245.542048488265,
+          "population": 979182,
+          "ports": 5,
+          "thirdForeignCityCost": 2026.329031561654
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 1,
+          "id": "calabrian-union",
+          "nearestForeignCityCost": 1086.3965903780795,
+          "population": 924950,
+          "ports": 2,
+          "thirdForeignCityCost": 1929.2627048704292
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "malta",
+          "nearestForeignCityCost": 1604.8356449051591,
+          "population": 139239,
+          "ports": 2,
+          "thirdForeignCityCost": 2030.2010227074047
+        },
+        {
+          "foreignLandFronts": 0,
+          "foreignTargetsWithinHalfMapWidth": 0,
+          "id": "apulian-coast",
+          "nearestForeignCityCost": 2365.4002500691486,
+          "population": 293990,
+          "ports": 1,
+          "thirdForeignCityCost": 2790.765627871394
+        }
+      ],
+      "hash": "52e9bbe211f5cd4743afc20ce4eaaefbb7706439279dec3e5586c72a8cb461a2",
+      "method": "balanced",
+      "provinceArea": {
+        "count": 40,
+        "max": 65604.57304757195,
+        "mean": 22517.69143607108,
+        "min": 371.3315300461282,
+        "p10": 1446.459077719822,
+        "p50": 25014.033439094783,
+        "p90": 39996.97267447787
+      },
+      "provinces": 40,
+      "relativeAreaError": 0.25878667696143576,
+      "routeCounts": {
+        "port": 10,
+        "road": 55,
+        "sea": 10
+      },
+      "seed": 108,
+      "theatre": "central-mediterranean"
+    }
+  ],
+  "version": 1
+}
