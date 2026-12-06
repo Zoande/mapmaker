@@ -1,5 +1,8 @@
 import type { Point } from '../model/geometry.js';
+import type { NormalizedGeography } from '../model/geography.js';
+import type { Scenario } from '../model/scenario.js';
 import type { Crossing } from './boundaries.js';
+import { traceProtectedWaterway } from './islands.js';
 import type { generalize } from './islands.js';
 import type { partition as partitionMap } from './partition.js';
 import type { Grid } from './grid.js';
@@ -93,6 +96,8 @@ export function routeMap(
   seaLinks: number,
   strategicPorts: readonly StrategicPort[] = [],
   seaRouting: 'pairwise' | 'frontier' = 'pairwise',
+  seaCorridors: NonNullable<Scenario['seaCorridors']> = [],
+  waterways: NonNullable<NormalizedGeography['waterways']> = [],
 ) {
   const { grid, land, retained, finalWater } = geography;
   const { labels, fields, provinces } = partition;
@@ -234,15 +239,43 @@ export function routeMap(
   };
   const skipped: typeof seaEdges = [];
   const nearestSeaLinks = ports.map(() => [] as { to: number; length: number }[]);
-  const add = ({ from, to, path, score }: typeof seaEdges[number]) => {
-    const points = shorten(grid, path, cell => nav[cell] === 1, 0.12);
+  const add = ({ from, to, path, score }: typeof seaEdges[number], authoredPoints?: Point[]) => {
+    const points = authoredPoints ?? shorten(grid, path, cell => nav[cell] === 1, 0.12);
     if (points.length < 2) throw new Error('Two ports reuse one sea anchor');
     routes.push({ id: 'sea-' + ports[from].id + '-' + ports[to].id, type: 'sea',
       from: ports[from].id, to: ports[to].id, points, length: length(grid, points) });
     nearestSeaLinks[from].push({ to, length: score });
     nearestSeaLinks[to].push({ to: from, length: score });
   };
+  const forced = new Set<string>();
+  const pairKey = (from: number, to: number) => `${Math.min(from, to)}:${Math.max(from, to)}`;
+  for (const { waterway: id, fromPort, toPort } of seaCorridors) {
+    const from = chosen.findIndex(port => port.designation === fromPort);
+    const to = chosen.findIndex(port => port.designation === toPort);
+    const waterway = waterways.find(feature => feature.id === id && feature.protected);
+    if (!waterway || from < 0 || to < 0) throw new Error('Undefined protected waterway or strategic port for sea corridor ' + id);
+    const path = traceProtectedWaterway(grid, land, waterway, waterFootprint);
+    if (path.length < 2 || !path.every(cell => nav[cell])) throw new Error('Sea corridor ' + id + ' is outside the navigable water grid');
+    const occupied = new Set(path);
+    const pathToGate = (port: number, gate: number) => {
+      const { scores, previous } = shortestPaths(grid, [chosen[port].sea], (a, b) =>
+        b !== gate && occupied.has(b) ? Infinity : oceanCost(a, b), cell => cell === gate, true);
+      if (!Number.isFinite(scores[gate])) throw new Error('No safe ' + id + ' corridor approach for ' + ports[port].id);
+      return tracePath(previous, gate);
+    };
+    const before = pathToGate(from, path[0]);
+    const after = pathToGate(to, path.at(-1)!).reverse();
+    const legal = (cell: number) => nav[cell] === 1;
+    const points = [...shorten(grid, before, legal, 0.12), ...shorten(grid, path, legal, 0.12).slice(1),
+      ...shorten(grid, after, legal, 0.12).slice(1)];
+    const combined = [...before, ...path.slice(1), ...after.slice(1)];
+    const score = combined.slice(1).reduce((sum, cell, i) => sum + oceanCost(combined[i], cell), 0);
+    add({ from, to, path: combined, score }, points);
+    forced.add(pairKey(from, to));
+    linked[find(from)] = find(to);
+  }
   for (const edge of seaEdges) {
+    if (forced.has(pairKey(edge.from, edge.to))) continue;
     if (find(edge.from) === find(edge.to)) { skipped.push(edge); continue; }
     linked[find(edge.from)] = find(edge.to);
     add(edge);
@@ -262,5 +295,5 @@ export function routeMap(
     if (extra >= seaLinks) break;
     if (traveled(edge.from, edge.to) > edge.score * 1.32) { add(edge); extra++; }
   }
-  return { routes, ports, availableSeaPaths: seaEdges.length, alternateRoutes: extra };
+  return { routes, ports, availableSeaPaths: seaEdges.length, alternateRoutes: extra, requiredCorridors: seaCorridors.length };
 }

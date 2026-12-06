@@ -20,11 +20,13 @@ export const scenarioSchema = z.strictObject({
   maxCountrySnapDistance: z.number().nonnegative().default(30),
   boundaryTexture: z.number().min(0).max(1).optional(),
   majorPopulation: z.int().positive().optional(),
+  majorPopulationBalance: z.number().min(0).max(1).optional(),
   seaRouting: z.enum(['pairwise', 'frontier']).optional(),
   smallFootholdArea: z.number().positive().optional(),
   strategicPorts: z.array(z.strictObject({
     id: idSchema, country: idSchema, point: pointSchema, searchRadius: z.number().positive(),
   })).max(32).optional(),
+  seaCorridors: z.array(z.strictObject({ waterway: idSchema, fromPort: idSchema, toPort: idSchema })).max(16).optional(),
   additionalSeaLinks: z.int().nonnegative().max(160).default(3),
   countries: z.array(z.strictObject({
     id: idSchema, name: label, role: idSchema,
@@ -40,7 +42,7 @@ export const scenarioSchema = z.strictObject({
       snapDistance: z.number().positive().optional(), required: z.literal(true).optional() }))
       .max(63).optional(),
   })).min(1),
-}).superRefine(({ countries, strategicPorts }, ctx) => {
+}).superRefine(({ countries, strategicPorts, seaCorridors, majorPopulationBalance, majorPopulation }, ctx) => {
   const ids = new Set<string>();
   for (const [i, country] of countries.entries()) {
     const requiredTerritory = country.footholds.reduce((sum, item) => sum + (item.provinces ?? 1), 1);
@@ -60,8 +62,20 @@ export const scenarioSchema = z.strictObject({
     }
     portIds.add(port.id);
   }
+  const corridorPairs = new Set<string>();
+  for (const [i, corridor] of (seaCorridors ?? []).entries()) {
+    const { fromPort, toPort } = corridor;
+    const pair = [fromPort, toPort].sort().join(':');
+    if (fromPort === toPort || !portIds.has(fromPort) || !portIds.has(toPort) || corridorPairs.has(pair)) {
+      ctx.addIssue({ code: 'custom', path: ['seaCorridors', i], message: 'A sea corridor requires a unique pair of distinct strategic ports' });
+    }
+    corridorPairs.add(pair);
+  }
   if (countries.reduce((sum, country) => sum + country.provinces, 0) > 4096) {
     ctx.addIssue({ code: 'custom', path: ['countries'], message: 'Scenario exceeds 4,096 provinces' });
+  }
+  if (majorPopulationBalance !== undefined && majorPopulation === undefined) {
+    ctx.addIssue({ code: 'custom', path: ['majorPopulationBalance'], message: 'A population balance requires a major-country population total' });
   }
 });
 export type Scenario = z.infer<typeof scenarioSchema>;

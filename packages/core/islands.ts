@@ -97,38 +97,42 @@ function segmentDistance(grid: Grid, p: Point, a: Point, b: Point) {
   return Math.hypot(x - dx * t, y - dy * t);
 }
 
-export function verifyChannels(grid: Grid, land: ArrayLike<number>, geography: Pick<NormalizedGeography, 'waterways'>, width: number) {
+export function traceProtectedWaterway(grid: Grid, land: ArrayLike<number>,
+  feature: NonNullable<NormalizedGeography['waterways']>[number], width: number,
+) {
   const water = (cell: number) => !land[cell];
-  const reports = [];
-  for (const feature of geography.waterways ?? []) {
-    if (!feature.protected) continue;
-    const anchors = feature.points.map(point => grid.at(point));
-    if (anchors.some(cell => cell < 0 || !grid.fits(cell, width, water))) {
-      throw new Error('Protected waterway ' + feature.id + ' has an endpoint without a ' + width + '×' + width + ' water footprint');
-    }
-    let pathSteps = 0;
-    for (let i = 1; i < anchors.length; i++) {
-      const a = feature.points[i - 1], b = feature.points[i];
-      const corridor = Math.max(grid.dx * 4, grid.dy * 4, grid.distance(a, b) * 0.22);
-      const queue = [anchors[i - 1]];
-      const steps = new Map([[anchors[i - 1], 0]]);
-      let current = anchors[i - 1];
-      const traverse = (next: number) => {
-        if (steps.has(next) || !grid.fits(next, width, water) || segmentDistance(grid, grid.point(next), a, b) > corridor) return;
-        steps.set(next, steps.get(current)! + 1);
-        queue.push(next);
-      };
-      for (let j = 0; j < queue.length && !steps.has(anchors[i]); j++) {
-        current = queue[j];
-        grid.neighbors(current, traverse);
-      }
-      const length = steps.get(anchors[i]);
-      if (length === undefined) throw new Error('Protected waterway ' + feature.id + ' cannot pass ' + width + '×' + width + ' cells near leg ' + i);
-      pathSteps += length;
-    }
-    reports.push({ id: feature.id, widthCells: width, pathSteps });
+  const anchors = feature.points.map(point => grid.at(point));
+  if (anchors.some(cell => cell < 0 || !grid.fits(cell, width, water))) {
+    throw new Error('Protected waterway ' + feature.id + ' has an endpoint without a ' + width + '×' + width + ' water footprint');
   }
-  return reports;
+  const path = [anchors[0]];
+  for (let i = 1; i < anchors.length; i++) {
+    const a = feature.points[i - 1], b = feature.points[i];
+    const corridor = Math.max(grid.dx * 4, grid.dy * 4, grid.distance(a, b) * 0.22);
+    const queue = [anchors[i - 1]];
+    const previous = new Map([[anchors[i - 1], -1]]);
+    let current = anchors[i - 1];
+    const traverse = (next: number) => {
+      if (previous.has(next) || !grid.fits(next, width, water) || segmentDistance(grid, grid.point(next), a, b) > corridor) return;
+      previous.set(next, current);
+      queue.push(next);
+    };
+    for (let j = 0; j < queue.length && !previous.has(anchors[i]); j++) {
+      current = queue[j];
+      grid.neighbors(current, traverse);
+    }
+    if (!previous.has(anchors[i])) throw new Error('Protected waterway ' + feature.id + ' cannot pass ' + width + '×' + width + ' cells near leg ' + i);
+    const leg = [];
+    for (let cell = anchors[i]; previous.get(cell) !== -1; cell = previous.get(cell)!) leg.push(cell);
+    path.push(...leg.reverse());
+  }
+  return path;
+}
+
+export function verifyChannels(grid: Grid, land: ArrayLike<number>, geography: Pick<NormalizedGeography, 'waterways'>, width: number) {
+  return (geography.waterways ?? []).filter(feature => feature.protected).map(feature => ({
+    id: feature.id, widthCells: width, pathSteps: traceProtectedWaterway(grid, land, feature, width).length - 1,
+  }));
 }
 
 interface Candidate {

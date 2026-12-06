@@ -142,7 +142,8 @@ test('strategic port constraints obtain a real approach by the requested owner o
 });
 
 test('frontier sea routing retains a connected maritime campaign with economic calibration', () => {
-  const profile = scenarioSchema.parse({ ...scenario, seaRouting: 'frontier', boundaryTexture: 0.65, majorPopulation: 2_250_000 });
+  const profile = scenarioSchema.parse({ ...scenario, seaRouting: 'frontier', boundaryTexture: 0.65,
+    majorPopulation: 2_250_000, majorPopulationBalance: 0.52 });
   const result = generateWorld(geography, policy, profile, 24);
   assert.equal(result.validation.combinedComponents, 1);
   assert.ok(result.validation.routeCounts.sea >= 6);
@@ -151,6 +152,22 @@ test('frontier sea routing retains a connected maritime campaign with economic c
       .reduce((sum, province) => sum + province.population, 0);
     assert.ok(Math.abs(population - 2_250_000) < country.provinceQuota);
   }
+});
+
+test('a protected channel receives a verified sea route between the designated ports', () => {
+  const campaign = structuredClone(scenario);
+  const portFor = (id: string, country: string) => {
+    const port = generated.world.ports.find(item =>
+      generated.world.provinces.find(province => province.id === item.province)?.owner === country)!;
+    return { id, country, point: port.land, searchRadius: 60 };
+  };
+  campaign.strategicPorts = [portFor('west-approach', 'redmarsh'), portFor('east-approach', 'serrin')];
+  campaign.seaCorridors = [{ waterway: 'eld-strait', fromPort: 'west-approach', toPort: 'east-approach' }];
+  const result = generateWorld(geography, policy, campaign, 24);
+  assert.equal(result.diagnostics.requiredSeaCorridors, 1);
+  assert.ok(result.world.routes.some(route => route.id === 'sea-port-west-approach-port-east-approach'));
+  campaign.seaCorridors[0].waterway = 'absent';
+  assert.throws(() => generateWorld(geography, policy, campaign, 24), /Undefined protected waterway/);
 });
 
 test('declared enclaves reserve their own quotas on a shared landmass', () => {

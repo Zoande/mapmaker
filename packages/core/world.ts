@@ -20,7 +20,8 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
   const { labels, provinces, fields, targets, countryRepair, provinceRepair } = design;
   const vector = boundaries(grid, labels, provinces.length);
   const strategicPorts = scenario.strategicPorts?.map(port => ({ ...port, point: resolvePoint(g, scenario, port.point) }));
-  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks, strategicPorts, scenario.seaRouting);
+  const movement = routeMap(geo, design, vector.adjacency, scenario.additionalSeaLinks, strategicPorts, scenario.seaRouting,
+    scenario.seaCorridors, g.waterways);
   const stats = provinces.map(() => ({ size: 0, relief: 0, fertility: 0, coastal: false }));
   for (let cell = 0; cell < grid.size; cell++) {
     if (!labels[cell]) continue;
@@ -39,6 +40,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
   const countryPop = new Map<string, number>();
   for (const [i, p] of provinces.entries()) countryPop.set(p.country, (countryPop.get(p.country) ?? 0) + population[i]);
   const major = new Set(scenario.countries.filter(c => c.role === 'major').map(c => c.id));
+  const quotaByCountry = new Map(scenario.countries.map(country => [country.id, country.provinces]));
   const id = (label: number) => label > 0 ? provinces[label - 1].id : null;
   const world = worldSchema.parse({
     version: 1,
@@ -55,12 +57,18 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
       const relief = row.relief / row.size, fertility = row.fertility / row.size;
       const terrain = p.urban ? 'urban' : relief >= 0.63 ? 'mountains'
         : relief >= 0.51 ? 'hills' : fertility >= 0.64 && relief >= 0.33 ? 'forest' : 'plains';
+      let residents = population[index];
+      if (scenario.majorPopulation && major.has(p.country)) {
+        residents *= scenario.majorPopulation / countryPop.get(p.country)!;
+        const balance = scenario.majorPopulationBalance ?? 0;
+        if (balance) residents = residents * (1 - balance)
+          + scenario.majorPopulation / quotaByCountry.get(p.country)! * balance;
+      }
       return {
         id: p.id, name: p.name, owner: p.country, geometry: vector.shape[p.label],
         anchor: grid.point(p.anchor), urban: p.urban, terrain,
         coastal: row.coastal,
-        population: Math.round(population[index] * (scenario.majorPopulation && major.has(p.country)
-          ? scenario.majorPopulation / countryPop.get(p.country)! : 1)),
+        population: Math.round(residents),
         landscape: { relief, fertility },
       };
     }),
@@ -81,6 +89,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
       method: scenario.partition, boundaryFallback: vector.fallback, countryRepair, provinceRepair,
       ...(design.unplacedUrbanSites.length ? { unplacedUrbanSites: design.unplacedUrbanSites } : {}),
       targetCells: targets.slice(1), availableSeaPaths: movement.availableSeaPaths, alternateRoutes: movement.alternateRoutes,
+      ...(movement.requiredCorridors ? { requiredSeaCorridors: movement.requiredCorridors } : {}),
     },
   };
 }

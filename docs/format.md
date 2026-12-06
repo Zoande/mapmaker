@@ -55,3 +55,7 @@ A periodic Earth profile spans 360° of longitude. It can select `cylindricalLat
 `preserveSubcellRequiredIslands` lets a geographically verified landmark supply one seed cell for a required island that misses every working-grid center. The island still needs a separate footprint, navigation clearance, and an enlargement ratio within policy. `requiredFeatureProvinceCounts` reserves multiple non-overlapping footprints on a required island when a scenario needs more than one province there. Synthetic seed cells appear explicitly in the island report.
 
 The periodic Ironfronts export carries `wrapX` in the package manifest and measures route lengths through the nearest horizontal copy. A province can have geometry on both sides of the coordinate cut. The exporter reconciles opposite raster edges to emit only actual coastline or shared borders there.
+
+A scenario can name a verified `seaCorridors` passage and two strategic ports. The route follows the protected waterway cells and uses legal water approaches from the two ports. Both ports and the passage must be reachable in the normal sea grid. The corridor participates in the same connectivity and route validation as every other sea route.
+
+`majorPopulationBalance` redistributes a share of the configured major-country population total evenly across its provinces. The remaining share follows settlement and landscape weights. The default retains the original weighting.
