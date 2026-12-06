@@ -2,10 +2,10 @@
   "id": "europe-atlantic",
   "name": "Europe and the North Atlantic",
   "bounds": {
-    "west": -83.8,
-    "south": 26.4,
-    "east": 54.4,
-    "north": 72.75
+    "west": -97,
+    "south": 19,
+    "east": 65,
+    "north": 77.5
   },
   "mapWidth": 5935,
   "mapHeight": 3950,
@@ -282,6 +282,24 @@
         66.2
       ],
       "required": true
+    },
+    {
+      "id": "bermuda",
+      "name": "Bermuda",
+      "location": [
+        -64.75,
+        32.304
+      ],
+      "required": true
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "location": [
+        -82.447,
+        23.073
+      ],
+      "required": true
     }
   ],
   "protectedWaterways": [
@@ -359,6 +377,239 @@
           55.43
         ]
       ]
+    },
+    {
+      "id": "bosphorus",
+      "name": "Bosphorus",
+      "kind": "strait",
+      "coordinates": [
+        [
+          28.98,
+          40.95
+        ],
+        [
+          28.994,
+          40.98
+        ],
+        [
+          28.997,
+          41.021
+        ],
+        [
+          29.024,
+          41.038
+        ],
+        [
+          29.046,
+          41.06
+        ],
+        [
+          29.059,
+          41.091
+        ],
+        [
+          29.072,
+          41.122
+        ],
+        [
+          29.065,
+          41.159
+        ],
+        [
+          29.085,
+          41.183
+        ],
+        [
+          29.111,
+          41.201
+        ],
+        [
+          29.129,
+          41.227
+        ],
+        [
+          29.157,
+          41.243
+        ],
+        [
+          29.16,
+          41.243
+        ]
+      ]
+    },
+    {
+      "id": "dardanelles",
+      "name": "Dardanelles",
+      "kind": "strait",
+      "coordinates": [
+        [
+          26.145,
+          40.019
+        ],
+        [
+          26.185,
+          40.023
+        ],
+        [
+          26.226,
+          40.026
+        ],
+        [
+          26.26,
+          40.036
+        ],
+        [
+          26.29,
+          40.05
+        ],
+        [
+          26.316,
+          40.068
+        ],
+        [
+          26.335,
+          40.093
+        ],
+        [
+          26.356,
+          40.116
+        ],
+        [
+          26.381,
+          40.135
+        ],
+        [
+          26.381,
+          40.179
+        ],
+        [
+          26.397,
+          40.207
+        ],
+        [
+          26.435,
+          40.213
+        ],
+        [
+          26.468,
+          40.224
+        ],
+        [
+          26.495,
+          40.241
+        ],
+        [
+          26.515,
+          40.265
+        ],
+        [
+          26.542,
+          40.282
+        ],
+        [
+          26.571,
+          40.297
+        ],
+        [
+          26.6,
+          40.312
+        ],
+        [
+          26.623,
+          40.333
+        ],
+        [
+          26.644,
+          40.356
+        ],
+        [
+          26.663,
+          40.381
+        ],
+        [
+          26.688,
+          40.4
+        ],
+        [
+          26.716,
+          40.416
+        ],
+        [
+          26.743,
+          40.433
+        ],
+        [
+          26.787,
+          40.433
+        ],
+        [
+          26.79,
+          40.433
+        ]
+      ]
+    },
+    {
+      "id": "corfu-strait",
+      "name": "Corfu Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          19.92,
+          39.81
+        ],
+        [
+          19.95,
+          39.796
+        ],
+        [
+          19.964,
+          39.766
+        ],
+        [
+          19.964,
+          39.722
+        ],
+        [
+          19.964,
+          39.678
+        ],
+        [
+          19.974,
+          39.644
+        ],
+        [
+          19.995,
+          39.621
+        ],
+        [
+          20.013,
+          39.595
+        ],
+        [
+          20.031,
+          39.569
+        ],
+        [
+          20.05,
+          39.544
+        ],
+        [
+          20.073,
+          39.523
+        ],
+        [
+          20.095,
+          39.501
+        ],
+        [
+          20.118,
+          39.48
+        ],
+        [
+          20.13,
+          39.48
+        ]
+      ]
     }
   ],
   "relief": {
@@ -367,5 +618,110 @@
     "version": "ETOPO1 ice surface, 24 arc-minute sample",
     "attribution": "NOAA National Geophysical Data Center (Amante and Eakins, 2009), via NOAA CoastWatch ERDDAP",
     "rights": "NOAA ERDDAP permits free use and redistribution; navigation excluded"
-  }
+  },
+  "projection": {
+    "kind": "azimuthal-compromise",
+    "center": [
+      37.36,
+      8.6
+    ],
+    "origin": [
+      6089,
+      4805
+    ],
+    "matrix": [
+      [
+        3994,
+        -1457
+      ],
+      [
+        -825,
+        -4624
+      ]
+    ],
+    "orthographicWeight": 0.5,
+    "inset": {
+      "sourceBounds": [
+        [
+          -97,
+          19
+        ],
+        [
+          -47,
+          57.4
+        ]
+      ],
+      "mapBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          1930,
+          3950
+        ]
+      ],
+      "origin": [
+        5214.5,
+        6475
+      ],
+      "matrix": [
+        [
+          53,
+          -15
+        ],
+        [
+          0,
+          -115
+        ]
+      ]
+    }
+  },
+  "shorelinePatches": [
+    {
+      "id": "gshhg-turkish-straits",
+      "file": "data/turkish-straits-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 26,
+        "south": 39.9,
+        "east": 29.4,
+        "north": 41.32
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "4ed5c3490287e1dae72124deaa25b84bffb8bca2ff842014c227209f672196f2",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-bermuda",
+      "file": "data/bermuda-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": -65,
+        "south": 32.2,
+        "east": -64.6,
+        "north": 32.42
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "dc7b691fccf0f8055b02cb8d7526b14571e3f7d8beae105f7d65f2c80524432c",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-corfu-strait",
+      "file": "data/corfu-strait-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 19.65,
+        "south": 39.35,
+        "east": 20.23,
+        "north": 39.87
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "4c51689fa6e8ba502d4c05fcf066e65515d875c4a78c63a3ffd3dec181bf4db3",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    }
+  ]
 }

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "europe-at-war-review",
+  "id": "europe-at-war-refinement",
   "name": "Europe at War",
   "coordinates": "longitude-latitude",
   "allowAutoIslandClaims": true,
   "maxCountrySnapDistance": 95,
   "additionalSeaLinks": 36,
   "seaRouting": "frontier",
-  "boundaryTexture": 0.65,
+  "boundaryTexture": 0.84,
   "majorPopulation": 2250000,
   "strategicPorts": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "tangier",
-      "country": "morocco",
+      "country": "melilla",
       "point": [
         -5.82,
         35.79
@@ -68,14 +68,14 @@
       "id": "bosphorus",
       "country": "turkey",
       "point": [
-        29.13,
-        40.97
+        29.05,
+        41.07
       ],
-      "searchRadius": 105
+      "searchRadius": 130
     },
     {
       "id": "halifax",
-      "country": "novascotia",
+      "country": "canada",
       "point": [
         -63.56,
         44.66
@@ -99,142 +99,92 @@
         64.14
       ],
       "searchRadius": 65
+    },
+    {
+      "id": "sevastopol",
+      "country": "crimea",
+      "point": [
+        33.52,
+        44.62
+      ],
+      "searchRadius": 120
     }
   ],
   "countries": [
     {
-      "id": "united-states",
-      "name": "United States",
+      "id": "germany",
+      "name": "Germany",
       "role": "major",
-      "color": "#698e79",
-      "provinces": 23,
+      "color": "#9b8b73",
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
-          -77.037,
-          38.897
+          13.405,
+          52.52
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
-      "capitalName": "Washington",
+      "capitalName": "Berlin",
       "influencePoints": [
         [
-          -82,
-          34
+          9.99,
+          53.55
         ],
         [
-          -82,
-          40
+          11.54,
+          48.13
         ],
         [
-          -80,
-          43
+          6.79,
+          51.23
         ],
         [
-          -74.5,
-          43
+          7.85,
+          48
         ],
         [
-          -70.5,
-          44.5
+          9.18,
+          49.4
         ],
         [
-          -76.2,
-          36.8
-        ],
-        [
-          -80.9,
-          28.7
+          14.5,
+          53.45
         ]
-      ]
-    },
-    {
-      "id": "canada",
-      "name": "Canada",
-      "role": "major",
-      "color": "#a57373",
-      "provinces": 23,
-      "urban": 5,
-      "capital": {
-        "point": [
-          -75.692,
-          45.421
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Ottawa",
-      "influencePoints": [
-        [
-          -82,
-          47
-        ],
-        [
-          -81,
-          51
-        ],
-        [
-          -76,
-          54
-        ],
-        [
-          -82.8,
-          53.0
-        ],
-        [
-          -81.3,
-          44
-        ]
-      ]
-    },
-    {
-      "id": "united-kingdom",
-      "name": "United Kingdom",
-      "role": "major",
-      "color": "#bc7764",
-      "provinces": 23,
-      "urban": 5,
-      "capital": {
-        "point": [
-          -0.127,
-          51.507
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "London",
-      "footholds": [
-        {
-          "point": [
-            -6.45,
-            54.66
-          ],
-          "snapDistance": 24
-        }
       ],
-      "influencePoints": [
-        [
-          -3.2,
-          55.94
-        ],
-        [
-          -3.15,
-          51.48
-        ],
-        [
-          -5.52,
-          50.12
-        ],
-        [
-          -4.25,
-          57.46
-        ],
-        [
-          -1.85,
-          52.48
-        ],
-        [
-          -1.61,
-          54.95
-        ]
+      "urbanSites": [
+        {
+          "name": "Hamburg",
+          "point": [
+            9.99,
+            53.55
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Duisburg",
+          "point": [
+            6.76,
+            51.43
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Munich",
+          "point": [
+            11.58,
+            48.14
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Cologne",
+          "point": [
+            6.96,
+            50.94
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
@@ -242,14 +192,14 @@
       "name": "France",
       "role": "major",
       "color": "#7096b3",
-      "provinces": 23,
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
           2.352,
           48.856
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Paris",
       "footholds": [
@@ -258,7 +208,8 @@
             9.02,
             42.18
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "corsica"
         }
       ],
       "influencePoints": [
@@ -290,48 +241,146 @@
           -4.49,
           48.39
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Marseille",
+          "point": [
+            5.37,
+            43.3
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Nancy",
+          "point": [
+            6.18,
+            48.69
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Bordeaux",
+          "point": [
+            -0.58,
+            44.84
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Lyon",
+          "point": [
+            4.84,
+            45.76
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "germany",
-      "name": "Germany",
+      "id": "united-kingdom",
+      "name": "United Kingdom",
       "role": "major",
-      "color": "#9b8b73",
+      "color": "#bc7764",
       "provinces": 23,
       "urban": 5,
       "capital": {
         "point": [
-          13.405,
-          52.52
+          -0.128,
+          51.507
         ],
-        "snapDistance": 85
+        "snapDistance": 95,
+        "feature": "great-britain"
       },
-      "capitalName": "Berlin",
+      "capitalName": "London",
+      "footholds": [
+        {
+          "point": [
+            -6.45,
+            54.66
+          ],
+          "snapDistance": 70,
+          "feature": "ireland",
+          "provinces": 1
+        },
+        {
+          "point": [
+            -53.4,
+            48.3
+          ],
+          "snapDistance": 70,
+          "feature": "newfoundland",
+          "provinces": 1
+        },
+        {
+          "point": [
+            -7.0,
+            62.11
+          ],
+          "snapDistance": 70,
+          "feature": "faroe-main",
+          "provinces": 1
+        }
+      ],
       "influencePoints": [
         [
-          9.99,
-          53.55
+          -3.2,
+          55.94
         ],
         [
-          11.54,
-          48.13
+          -3.15,
+          51.48
         ],
         [
-          6.79,
-          51.23
+          -5.52,
+          50.12
         ],
         [
-          7.85,
-          48
+          -4.25,
+          57.46
         ],
         [
-          9.18,
-          49.4
+          -1.85,
+          52.48
         ],
         [
-          14.5,
-          53.45
+          -1.61,
+          54.95
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Manchester",
+          "point": [
+            -2.24,
+            53.48
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Glasgow",
+          "point": [
+            -4.25,
+            55.86
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Birmingham",
+          "point": [
+            -1.89,
+            52.49
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Plymouth",
+          "point": [
+            -4.14,
+            50.37
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
@@ -339,14 +388,14 @@
       "name": "Italy",
       "role": "major",
       "color": "#72957b",
-      "provinces": 23,
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
           12.496,
           41.903
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Rome",
       "footholds": [
@@ -355,14 +404,16 @@
             14.1,
             37.59
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "sicily"
         },
         {
           "point": [
             9.12,
             40.11
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "sardinia"
         }
       ],
       "influencePoints": [
@@ -390,6 +441,40 @@
           15.55,
           38.19
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Milan",
+          "point": [
+            9.19,
+            45.46
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Naples",
+          "point": [
+            14.27,
+            40.85
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Turin",
+          "point": [
+            7.68,
+            45.07
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Genoa",
+          "point": [
+            8.93,
+            44.41
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
@@ -404,7 +489,7 @@
           -3.704,
           40.417
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Madrid",
       "footholds": [
@@ -413,21 +498,24 @@
             2.93,
             39.61
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "mallorca"
         },
         {
           "point": [
             -16.59,
             28.28
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "tenerife"
         },
         {
           "point": [
             -15.55,
             27.98
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "gran-canaria"
         }
       ],
       "influencePoints": [
@@ -459,21 +547,55 @@
           -2.93,
           43.26
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Barcelona",
+          "point": [
+            2.17,
+            41.39
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Valencia",
+          "point": [
+            -0.38,
+            39.47
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Málaga",
+          "point": [
+            -4.42,
+            36.72
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Seville",
+          "point": [
+            -5.98,
+            37.39
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "soviet-union",
-      "name": "Soviet Union",
+      "id": "communist-russia",
+      "name": "Communist Russia",
       "role": "major",
       "color": "#a96e6c",
-      "provinces": 23,
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
           37.618,
-          55.756
+          55.75
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Moscow",
       "influencePoints": [
@@ -482,49 +604,447 @@
           59.94
         ],
         [
-          42,
-          68
+          28.34,
+          57.82
         ],
         [
-          48,
-          61
+          31.26,
+          58.52
         ],
         [
-          36,
-          65
+          34.33,
+          57.6
         ],
         [
-          51,
-          51
+          35.9,
+          56.86
         ],
         [
-          44,
-          56
+          39.88,
+          57.6
         ],
         [
-          39,
-          48
+          40.97,
+          56.13
         ],
         [
-          33,
-          45
+          39.74,
+          54.63
         ],
         [
-          28,
-          49
+          35.04,
+          57.16
         ],
         [
-          32,
-          53
+          32.05,
+          54.78
         ],
         [
-          51,
-          57
+          36.28,
+          54.51
         ],
         [
-          49,
-          45
+          36.06,
+          52.97
+        ],
+        [
+          37.62,
+          54.19
+        ],
+        [
+          37.6,
+          56.75
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Leningrad",
+          "point": [
+            30.33,
+            59.94
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Veliky Novgorod",
+          "point": [
+            31.28,
+            58.52
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Kalinin",
+          "point": [
+            35.92,
+            56.85
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Yaroslavl",
+          "point": [
+            39.89,
+            57.63
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "role": "major",
+      "color": "#92a96d",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          18.07,
+          59.33
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Stockholm",
+      "footholds": [
+        {
+          "point": [
+            18.52,
+            57.51
+          ],
+          "snapDistance": 70,
+          "feature": "gotland"
+        }
+      ],
+      "influencePoints": [
+        [
+          11.98,
+          57.71
+        ],
+        [
+          13.0,
+          55.6
+        ],
+        [
+          20.26,
+          63.83
+        ],
+        [
+          22.15,
+          65.58
+        ],
+        [
+          20.22,
+          67.86
+        ],
+        [
+          14.64,
+          63.17
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Karlskrona",
+          "point": [
+            15.59,
+            56.16
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Gothenburg",
+          "point": [
+            11.97,
+            57.71
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Malmö",
+          "point": [
+            13.0,
+            55.61
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Uppsala",
+          "point": [
+            17.64,
+            59.86
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "yugoslavia",
+      "name": "Yugoslavia",
+      "role": "major",
+      "color": "#72969d",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          20.45,
+          44.82
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Belgrade",
+      "influencePoints": [
+        [
+          14.51,
+          46.06
+        ],
+        [
+          15.98,
+          45.81
+        ],
+        [
+          18.41,
+          43.86
+        ],
+        [
+          21.43,
+          42
+        ],
+        [
+          16.44,
+          43.51
+        ],
+        [
+          19.26,
+          42.43
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Sarajevo",
+          "point": [
+            18.41,
+            43.85
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Split",
+          "point": [
+            16.44,
+            43.51
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Zagreb",
+          "point": [
+            15.98,
+            45.81
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Dubrovnik",
+          "point": [
+            18.1,
+            42.65
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "greater-romania",
+      "name": "Greater Romania",
+      "role": "major",
+      "color": "#9d876f",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          26.1,
+          44.43
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Bucharest",
+      "influencePoints": [
+        [
+          26.1,
+          47.64
+        ],
+        [
+          21.21,
+          45.76
+        ],
+        [
+          28.63,
+          44.16
+        ],
+        [
+          23.6,
+          46.77
+        ],
+        [
+          28.83,
+          47
+        ],
+        [
+          19.04,
+          47.5
+        ],
+        [
+          21.62,
+          47.53
+        ],
+        [
+          18.3,
+          46.04
+        ],
+        [
+          17.63,
+          47.68
+        ],
+        [
+          20.15,
+          46.25
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Budapest",
+          "point": [
+            19.04,
+            47.5
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Constanța",
+          "point": [
+            28.63,
+            44.17
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Iași",
+          "point": [
+            27.59,
+            47.16
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Debrecen",
+          "point": [
+            21.63,
+            47.53
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "bulgaria",
+      "name": "Bulgaria",
+      "role": "minor",
+      "color": "#b59672",
+      "provinces": 6,
+      "urban": 1,
+      "capital": {
+        "point": [
+          23.32,
+          42.697
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Sofia"
+    },
+    {
+      "id": "greece",
+      "name": "Greece",
+      "role": "minor",
+      "color": "#719bb6",
+      "provinces": 12,
+      "urban": 2,
+      "capital": {
+        "point": [
+          23.73,
+          37.98
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Athens",
+      "footholds": [
+        {
+          "point": [
+            25.0,
+            35.21
+          ],
+          "snapDistance": 70,
+          "feature": "crete"
+        },
+        {
+          "point": [
+            33.11,
+            35.03
+          ],
+          "snapDistance": 70,
+          "feature": "cyprus"
+        },
+        {
+          "point": [
+            28.03,
+            36.23
+          ],
+          "snapDistance": 70,
+          "feature": "rhodes"
+        },
+        {
+          "point": [
+            19.84,
+            39.63
+          ],
+          "snapDistance": 70,
+          "feature": "corfu"
+        },
+        {
+          "point": [
+            26.29,
+            39.15
+          ],
+          "snapDistance": 70,
+          "feature": "lesbos"
+        }
+      ],
+      "influencePoints": [
+        [
+          22.94,
+          40.63
+        ],
+        [
+          21.73,
+          38.25
+        ],
+        [
+          22.11,
+          37.04
+        ],
+        [
+          24.4,
+          40.94
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Thessaloniki",
+          "point": [
+            22.94,
+            40.64
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
@@ -532,14 +1052,14 @@
       "name": "Turkey",
       "role": "major",
       "color": "#8e9282",
-      "provinces": 23,
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
-          32.855,
-          39.934
+          32.86,
+          39.93
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Ankara",
       "influencePoints": [
@@ -587,114 +1107,416 @@
           31.16,
           41.27
         ]
-      ]
-    },
-    {
-      "id": "poland",
-      "name": "Poland",
-      "role": "major",
-      "color": "#b4828d",
-      "provinces": 23,
-      "urban": 5,
-      "capital": {
-        "point": [
-          21.012,
-          52.23
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Warsaw",
-      "influencePoints": [
-        [
-          18.62,
-          54.34
-        ],
-        [
-          17.04,
-          51.11
-        ],
-        [
-          19.94,
-          50.06
-        ],
-        [
-          24.03,
-          49.84
-        ],
-        [
-          25.27,
-          54.69
-        ],
-        [
-          23.15,
-          53.13
-        ]
-      ]
-    },
-    {
-      "id": "sweden",
-      "name": "Sweden",
-      "role": "major",
-      "color": "#92a96d",
-      "provinces": 23,
-      "urban": 5,
-      "capital": {
-        "point": [
-          18.068,
-          59.333
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Stockholm",
+      ],
       "footholds": [
         {
           "point": [
-            18.55,
-            57.52
+            28.79,
+            41.13
           ],
-          "snapDistance": 24
+          "enclave": true,
+          "provinces": 2,
+          "snapDistance": 30
+        }
+      ],
+      "urbanSites": [
+        {
+          "name": "Istanbul",
+          "point": [
+            28.98,
+            41.01
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "İzmir",
+          "point": [
+            27.14,
+            38.42
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Adana",
+          "point": [
+            35.32,
+            37.0
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Trabzon",
+          "point": [
+            39.72,
+            41.0
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "role": "minor",
+      "color": "#91a06a",
+      "provinces": 6,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -9.14,
+          38.72
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Lisbon",
+      "footholds": [
+        {
+          "point": [
+            -25.51,
+            37.78
+          ],
+          "snapDistance": 70,
+          "feature": "sao-miguel"
+        },
+        {
+          "point": [
+            -27.19,
+            38.72
+          ],
+          "snapDistance": 70,
+          "feature": "terceira"
+        },
+        {
+          "point": [
+            -16.96,
+            32.77
+          ],
+          "snapDistance": 70,
+          "feature": "madeira"
         }
       ],
       "influencePoints": [
         [
-          11.98,
-          57.71
+          -8.61,
+          41.15
         ],
         [
-          13.0,
-          55.6
+          -7.93,
+          37.02
         ],
         [
-          20.26,
-          63.83
+          -7.9,
+          40.5
+        ]
+      ]
+    },
+    {
+      "id": "northern-states-of-america",
+      "name": "Northern States of America",
+      "role": "major",
+      "color": "#698e79",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          -77.037,
+          38.897
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Washington",
+      "influencePoints": [
+        [
+          -77.61,
+          43.15
         ],
         [
-          22.15,
-          65.58
+          -80.0,
+          40.44
         ],
         [
-          20.22,
-          67.86
+          -82.99,
+          39.96
         ],
         [
-          14.64,
-          63.17
+          -85.75,
+          38.25
+        ],
+        [
+          -74.01,
+          40.71
+        ],
+        [
+          -71.06,
+          42.36
+        ],
+        [
+          -70.25,
+          43.65
+        ],
+        [
+          -77.43,
+          37.54
+        ],
+        [
+          -76.29,
+          36.85
+        ],
+        [
+          -79.94,
+          37.27
+        ],
+        [
+          -83.63,
+          38.6
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Boston",
+          "point": [
+            -71.06,
+            42.36
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "New York",
+          "point": [
+            -74.01,
+            40.71
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Philadelphia",
+          "point": [
+            -75.17,
+            39.95
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Pittsburgh",
+          "point": [
+            -80.0,
+            40.44
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "role": "major",
+      "color": "#a57373",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          -75.69,
+          45.42
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Ottawa",
+      "influencePoints": [
+        [
+          -79.38,
+          43.65
+        ],
+        [
+          -73.57,
+          45.5
+        ],
+        [
+          -71.21,
+          46.81
+        ],
+        [
+          -63.56,
+          44.65
+        ],
+        [
+          -66.64,
+          45.96
+        ],
+        [
+          -60.24,
+          46.14
+        ],
+        [
+          -60.41,
+          53.3
+        ],
+        [
+          -66.4,
+          55.2
+        ],
+        [
+          -68.7,
+          55.8
+        ],
+        [
+          -74.4,
+          52.2
+        ],
+        [
+          -78.3,
+          47.8
+        ],
+        [
+          -82.6,
+          49.7
+        ],
+        [
+          -82,
+          46.47
+        ],
+        [
+          -81.24,
+          42.98
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Montréal",
+          "point": [
+            -73.57,
+            45.5
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Toronto",
+          "point": [
+            -79.38,
+            43.65
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Québec",
+          "point": [
+            -71.22,
+            46.81
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Halifax",
+          "point": [
+            -63.57,
+            44.65
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland",
+      "role": "minor",
+      "color": "#88a18b",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -6.26,
+          53.35
+        ],
+        "snapDistance": 95,
+        "feature": "ireland"
+      },
+      "capitalName": "Dublin",
+      "influencePoints": [
+        [
+          -8.5,
+          51.9
+        ],
+        [
+          -9.05,
+          53.27
+        ],
+        [
+          -7.6,
+          55
+        ]
+      ]
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark",
+      "role": "minor",
+      "color": "#9d8fa8",
+      "provinces": 5,
+      "urban": 1,
+      "capital": {
+        "point": [
+          12.57,
+          55.68
+        ],
+        "snapDistance": 95,
+        "feature": "zealand"
+      },
+      "capitalName": "Copenhagen",
+      "footholds": [
+        {
+          "point": [
+            9.21,
+            56.18
+          ],
+          "snapDistance": 70,
+          "provinces": 1
+        },
+        {
+          "point": [
+            10.34,
+            55.33
+          ],
+          "snapDistance": 70,
+          "feature": "funen",
+          "provinces": 1
+        },
+        {
+          "point": [
+            -44.0,
+            66.2
+          ],
+          "snapDistance": 70,
+          "feature": "greenland",
+          "provinces": 1
+        }
+      ],
+      "influencePoints": [
+        [
+          10.2,
+          56.15
+        ],
+        [
+          9.5,
+          57.06
+        ],
+        [
+          10.76,
+          55.29
         ]
       ]
     },
     {
       "id": "norway",
       "name": "Norway",
-      "role": "major",
+      "role": "minor",
       "color": "#7897a4",
-      "provinces": 23,
-      "urban": 5,
+      "provinces": 8,
+      "urban": 1,
       "capital": {
         "point": [
-          10.752,
-          59.914
+          10.75,
+          59.91
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Oslo",
       "footholds": [
@@ -703,8 +1525,8 @@
             13.75,
             68.2
           ],
-          "feature": "lofoten",
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "lofoten"
         }
       ],
       "influencePoints": [
@@ -735,27 +1557,28 @@
       ]
     },
     {
-      "id": "finland",
-      "name": "Finland",
+      "id": "greater-finland",
+      "name": "Greater Finland",
       "role": "major",
       "color": "#a895b3",
-      "provinces": 23,
+      "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
           24.938,
-          60.174
+          60.17
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Helsinki",
       "footholds": [
         {
           "point": [
-            20.03,
-            60.24
+            19.97,
+            60.23
           ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "aland"
         }
       ],
       "influencePoints": [
@@ -777,217 +1600,241 @@
         ],
         [
           31.88,
-          69.55
+          68.2
         ],
         [
           28.73,
           60.71
+        ],
+        [
+          33.08,
+          68.96
+        ],
+        [
+          33.42,
+          67.55
+        ],
+        [
+          31.16,
+          65.4
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Murmansk",
+          "point": [
+            33.08,
+            68.97
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Turku",
+          "point": [
+            22.27,
+            60.45
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Oulu",
+          "point": [
+            25.47,
+            65.01
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Tampere",
+          "point": [
+            23.76,
+            61.5
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "portugal",
-      "name": "Portugal",
-      "role": "major",
-      "color": "#91a06a",
-      "provinces": 23,
-      "urban": 5,
+      "id": "estonia",
+      "name": "Estonia",
+      "role": "minor",
+      "color": "#9d8fa8",
+      "provinces": 3,
+      "urban": 1,
       "capital": {
         "point": [
-          -9.155,
-          38.726
+          24.75,
+          59.44
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
-      "capitalName": "Lisbon",
+      "capitalName": "Tallinn",
       "footholds": [
         {
           "point": [
-            -25.49,
-            37.78
+            22.52,
+            58.43
           ],
-          "snapDistance": 24
-        },
-        {
-          "point": [
-            -16.96,
-            32.77
-          ],
-          "snapDistance": 24
-        },
-        {
-          "point": [
-            -27.19,
-            38.72
-          ],
-          "snapDistance": 24
+          "snapDistance": 70,
+          "feature": "saaremaa"
         }
+      ]
+    },
+    {
+      "id": "latvia",
+      "name": "Latvia",
+      "role": "minor",
+      "color": "#88a18b",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          24.1,
+          56.95
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Riga"
+    },
+    {
+      "id": "lithuania",
+      "name": "Lithuania",
+      "role": "minor",
+      "color": "#b68675",
+      "provinces": 3,
+      "urban": 1,
+      "capital": {
+        "point": [
+          23.9,
+          54.9
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Kaunas"
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "role": "major",
+      "color": "#b4828d",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          21.01,
+          52.23
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Warsaw",
+      "influencePoints": [
+        [
+          18.62,
+          54.34
+        ],
+        [
+          17.04,
+          51.11
+        ],
+        [
+          19.94,
+          50.06
+        ],
+        [
+          24.03,
+          49.84
+        ],
+        [
+          25.27,
+          54.69
+        ],
+        [
+          23.15,
+          53.13
+        ]
       ],
-      "influencePoints": [
-        [
-          -8.61,
-          41.15
-        ],
-        [
-          -7.93,
-          37.02
-        ],
-        [
-          -7.9,
-          40.5
-        ]
-      ]
-    },
-    {
-      "id": "romania",
-      "name": "Romania",
-      "role": "major",
-      "color": "#9d876f",
-      "provinces": 22,
-      "urban": 5,
-      "capital": {
-        "point": [
-          26.102,
-          44.433
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Bucharest",
-      "influencePoints": [
-        [
-          26.1,
-          47.64
-        ],
-        [
-          21.21,
-          45.76
-        ],
-        [
-          28.63,
-          44.16
-        ],
-        [
-          23.6,
-          46.77
-        ],
-        [
-          28.83,
-          47
-        ]
-      ]
-    },
-    {
-      "id": "yugoslavia",
-      "name": "Yugoslavia",
-      "role": "major",
-      "color": "#72969d",
-      "provinces": 22,
-      "urban": 5,
-      "capital": {
-        "point": [
-          20.457,
-          44.817
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Belgrade",
-      "influencePoints": [
-        [
-          14.51,
-          46.06
-        ],
-        [
-          15.98,
-          45.81
-        ],
-        [
-          18.41,
-          43.86
-        ],
-        [
-          21.43,
-          42
-        ],
-        [
-          16.44,
-          43.51
-        ],
-        [
-          19.26,
-          42.43
-        ]
-      ]
-    },
-    {
-      "id": "greece",
-      "name": "Greece",
-      "role": "major",
-      "color": "#719bb6",
-      "provinces": 22,
-      "urban": 5,
-      "capital": {
-        "point": [
-          23.727,
-          37.984
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Athens",
-      "footholds": [
+      "urbanSites": [
         {
+          "name": "Kraków",
           "point": [
-            28.17,
-            36.22
+            19.94,
+            50.06
           ],
-          "snapDistance": 24
+          "snapDistance": 65
         },
         {
+          "name": "Danzig",
           "point": [
-            19.85,
-            39.57
+            18.65,
+            54.35
           ],
-          "snapDistance": 24
+          "snapDistance": 65
         },
         {
+          "name": "Vilnius",
           "point": [
-            26.3,
-            39.19
+            25.28,
+            54.69
           ],
-          "snapDistance": 24
+          "snapDistance": 65
+        },
+        {
+          "name": "Lwów",
+          "point": [
+            24.03,
+            49.84
+          ],
+          "snapDistance": 65
         }
-      ],
+      ]
+    },
+    {
+      "id": "crimea",
+      "name": "Crimea",
+      "role": "minor",
+      "color": "#a69396",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          33.53,
+          44.59
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Sevastopol",
       "influencePoints": [
         [
-          22.94,
-          40.63
+          36.47,
+          45.34
         ],
         [
-          21.73,
-          38.25
+          33.61,
+          46.76
         ],
         [
-          22.11,
-          37.04
+          35.35,
+          46.85
         ],
         [
-          24.4,
-          40.94
+          34.1,
+          45.1
         ]
       ]
     },
     {
       "id": "czechoslovakia",
       "name": "Czechoslovakia",
-      "role": "major",
+      "role": "minor",
       "color": "#779884",
-      "provinces": 22,
-      "urban": 5,
+      "provinces": 7,
+      "urban": 1,
       "capital": {
         "point": [
-          14.438,
-          50.075
+          14.42,
+          50.08
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Prague",
       "influencePoints": [
@@ -1014,75 +1861,465 @@
       ]
     },
     {
-      "id": "hungary",
-      "name": "Hungary",
-      "role": "major",
-      "color": "#ac996d",
-      "provinces": 22,
-      "urban": 5,
+      "id": "austria",
+      "name": "Austria",
+      "role": "minor",
+      "color": "#ad8190",
+      "provinces": 5,
+      "urban": 1,
       "capital": {
         "point": [
-          19.04,
-          47.498
+          16.37,
+          48.21
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
-      "capitalName": "Budapest",
+      "capitalName": "Vienna"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "role": "minor",
+      "color": "#9a9d77",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          8.54,
+          47.38
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Zürich"
+    },
+    {
+      "id": "albania",
+      "name": "Albania",
+      "role": "minor",
+      "color": "#839dad",
+      "provinces": 3,
+      "urban": 1,
+      "capital": {
+        "point": [
+          19.81,
+          41.33
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Tirana"
+    },
+    {
+      "id": "saudi-arabia",
+      "name": "Saudi-Arabia",
+      "role": "minor",
+      "color": "#ac9b75",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          39.61,
+          24.47
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Medina",
       "influencePoints": [
         [
-          21.62,
-          47.52
+          38.06,
+          24.08
         ],
         [
-          18.23,
-          46.07
+          41.69,
+          27.51
         ],
         [
-          17.64,
-          47.68
+          40.1,
+          29.8
         ]
       ]
     },
     {
-      "id": "egypt",
-      "name": "Egypt",
+      "id": "iraq",
+      "name": "Iraq",
+      "role": "minor",
+      "color": "#9a9d77",
+      "provinces": 3,
+      "urban": 1,
+      "capital": {
+        "point": [
+          43.12,
+          36.34
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Mosul",
+      "influencePoints": [
+        [
+          44.66,
+          35.47
+        ],
+        [
+          43.5,
+          34.9
+        ],
+        [
+          44.39,
+          33.31
+        ]
+      ]
+    },
+    {
+      "id": "luxembourg",
+      "name": "Luxembourg",
+      "role": "minor",
+      "color": "#9a9d77",
+      "provinces": 1,
+      "urban": 1,
+      "capital": {
+        "point": [
+          6.13,
+          49.61
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Luxembourg"
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "role": "minor",
+      "color": "#839dad",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          4.35,
+          50.846
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Brussels"
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "role": "minor",
+      "color": "#b59672",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          4.9,
+          52.37
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Amsterdam"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "role": "minor",
+      "color": "#738ba5",
+      "provinces": 5,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -82.447,
+          23.073
+        ],
+        "snapDistance": 95,
+        "feature": "cuba"
+      },
+      "capitalName": "Havana",
+      "influencePoints": [
+        [
+          -81.55,
+          23.05
+        ],
+        [
+          -81.32,
+          22.96
+        ],
+        [
+          -81.0,
+          22.87
+        ]
+      ]
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland",
+      "role": "minor",
+      "color": "#b68675",
+      "provinces": 3,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -21.94,
+          64.14
+        ],
+        "snapDistance": 95,
+        "feature": "iceland"
+      },
+      "capitalName": "Reykjavík",
+      "influencePoints": [
+        [
+          -18.1,
+          65.68
+        ],
+        [
+          -14.5,
+          65.27
+        ],
+        [
+          -20.2,
+          63.43
+        ]
+      ]
+    },
+    {
+      "id": "southern-united-states",
+      "name": "Southern United States",
       "role": "major",
-      "color": "#c6a46e",
+      "color": "#708f80",
       "provinces": 22,
       "urban": 5,
       "capital": {
         "point": [
-          31.235,
-          30.045
+          -84.39,
+          33.75
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
-      "capitalName": "Cairo",
+      "capitalName": "Atlanta",
       "influencePoints": [
         [
-          29.92,
-          31.2
+          -80.19,
+          25.77
         ],
         [
-          32.54,
-          30.6
+          -81.66,
+          30.33
         ],
         [
-          32.9,
-          27.23
+          -81.09,
+          32.08
         ],
         [
-          31,
-          26.8
+          -82.46,
+          27.95
         ],
         [
-          29,
-          27
+          -80.84,
+          35.22
         ],
         [
-          25.55,
-          29.2
+          -77.95,
+          34.21
+        ],
+        [
+          -84.29,
+          30.44
+        ],
+        [
+          -83.92,
+          35.96
+        ],
+        [
+          -83.55,
+          36.35
+        ],
+        [
+          -85.3,
+          35.05
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Miami",
+          "point": [
+            -80.19,
+            25.77
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Jacksonville",
+          "point": [
+            -81.66,
+            30.33
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Savannah",
+          "point": [
+            -81.09,
+            32.08
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Charlotte",
+          "point": [
+            -80.84,
+            35.23
+          ],
+          "snapDistance": 65
+        }
+      ]
+    },
+    {
+      "id": "michigan",
+      "name": "Michigan",
+      "role": "minor",
+      "color": "#a69396",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -83.045,
+          42.33
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Detroit",
+      "influencePoints": [
+        [
+          -83.89,
+          43.59
+        ],
+        [
+          -83.54,
+          41.65
+        ],
+        [
+          -83.7,
+          42.29
+        ],
+        [
+          -84.54,
+          42.73
+        ]
+      ]
+    },
+    {
+      "id": "western-sahara",
+      "name": "Western Sahara",
+      "role": "minor",
+      "color": "#7d9e8b",
+      "provinces": 4,
+      "urban": 1,
+      "capital": {
+        "point": [
+          -15.91,
+          23.72
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Dakhla",
+      "influencePoints": [
+        [
+          -13.2,
+          27.14
+        ],
+        [
+          -14.48,
+          26.13
+        ],
+        [
+          -11.68,
+          26.74
+        ],
+        [
+          -13.6,
+          24.5
+        ],
+        [
+          -14.9,
+          23.3
+        ]
+      ]
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco",
+      "role": "major",
+      "color": "#b7876e",
+      "provinces": 22,
+      "urban": 5,
+      "capital": {
+        "point": [
+          -6.84,
+          34.02
+        ],
+        "snapDistance": 95
+      },
+      "capitalName": "Rabat",
+      "influencePoints": [
+        [
+          -6.0,
+          31.1
+        ],
+        [
+          -9.6,
+          30.42
+        ],
+        [
+          -6.12,
+          33.24
+        ],
+        [
+          -1.91,
+          34.68
+        ],
+        [
+          -7.59,
+          33.59
+        ],
+        [
+          -5.83,
+          35.55
+        ],
+        [
+          -10.05,
+          29.0
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Fez",
+          "point": [
+            -5.0,
+            34.03
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Marrakesh",
+          "point": [
+            -8.0,
+            31.63
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Casablanca",
+          "point": [
+            -7.59,
+            33.59
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Oujda",
+          "point": [
+            -1.91,
+            34.68
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
@@ -1094,10 +2331,10 @@
       "urban": 5,
       "capital": {
         "point": [
-          3.055,
-          36.748
+          3.06,
+          36.75
         ],
-        "snapDistance": 85
+        "snapDistance": 95
       },
       "capitalName": "Algiers",
       "influencePoints": [
@@ -1121,320 +2358,41 @@
           -0.26,
           31.64
         ]
-      ]
-    },
-    {
-      "id": "morocco",
-      "name": "Morocco",
-      "role": "major",
-      "color": "#b7876e",
-      "provinces": 22,
-      "urban": 5,
-      "capital": {
-        "point": [
-          -6.833,
-          34.02
-        ],
-        "snapDistance": 85
-      },
-      "capitalName": "Rabat",
-      "influencePoints": [
-        [
-          -5.82,
-          35.79
-        ],
-        [
-          -9.6,
-          30.42
-        ],
-        [
-          -6.0,
-          31.1
-        ],
-        [
-          -1.91,
-          34.68
-        ],
-        [
-          -7.59,
-          33.59
-        ]
-      ]
-    },
-    {
-      "id": "belgium",
-      "name": "Belgium",
-      "role": "minor",
-      "color": "#839dad",
-      "provinces": 6,
-      "urban": 1,
-      "capital": {
-        "point": [
-          4.353,
-          50.847
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Brussels"
-    },
-    {
-      "id": "netherlands",
-      "name": "Netherlands",
-      "role": "minor",
-      "color": "#b59672",
-      "provinces": 7,
-      "urban": 1,
-      "capital": {
-        "point": [
-          4.904,
-          52.368
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Amsterdam"
-    },
-    {
-      "id": "denmark",
-      "name": "Denmark",
-      "role": "minor",
-      "color": "#9d8fa8",
-      "provinces": 5,
-      "urban": 1,
-      "capital": {
-        "point": [
-          12.541,
-          55.68
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Copenhagen",
-      "footholds": [
+      ],
+      "urbanSites": [
         {
+          "name": "Oran",
           "point": [
-            9.21,
-            56.18
+            -0.64,
+            35.7
           ],
-          "snapDistance": 24
+          "snapDistance": 65
         },
         {
+          "name": "Bône",
           "point": [
-            10.34,
-            55.33
+            7.76,
+            36.9
           ],
-          "snapDistance": 24
-        }
-      ],
-      "influencePoints": [
-        [
-          10.2,
-          56.15
-        ],
-        [
-          9.5,
-          57.06
-        ],
-        [
-          10.76,
-          55.29
-        ]
-      ]
-    },
-    {
-      "id": "ireland",
-      "name": "Ireland",
-      "role": "minor",
-      "color": "#88a18b",
-      "provinces": 8,
-      "urban": 1,
-      "capital": {
-        "point": [
-          -6.289,
-          53.335
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Dublin",
-      "influencePoints": [
-        [
-          -8.5,
-          51.9
-        ],
-        [
-          -9.05,
-          53.27
-        ],
-        [
-          -7.6,
-          55
-        ]
-      ]
-    },
-    {
-      "id": "iceland",
-      "name": "Iceland",
-      "role": "minor",
-      "color": "#b68675",
-      "provinces": 6,
-      "urban": 1,
-      "capital": {
-        "point": [
-          -21.91,
-          64.112
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Reykjavík",
-      "influencePoints": [
-        [
-          -18.1,
-          65.68
-        ],
-        [
-          -14.5,
-          65.27
-        ],
-        [
-          -20.2,
-          63.43
-        ]
-      ]
-    },
-    {
-      "id": "switzerland",
-      "name": "Switzerland",
-      "role": "minor",
-      "color": "#9a9d77",
-      "provinces": 5,
-      "urban": 1,
-      "capital": {
-        "point": [
-          7.444,
-          46.948
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Bern"
-    },
-    {
-      "id": "austria",
-      "name": "Austria",
-      "role": "minor",
-      "color": "#ad8190",
-      "provinces": 6,
-      "urban": 1,
-      "capital": {
-        "point": [
-          16.372,
-          48.205
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Vienna"
-    },
-    {
-      "id": "albania",
-      "name": "Albania",
-      "role": "minor",
-      "color": "#839dad",
-      "provinces": 4,
-      "urban": 1,
-      "capital": {
-        "point": [
-          19.819,
-          41.329
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Tirana"
-    },
-    {
-      "id": "bulgaria",
-      "name": "Bulgaria",
-      "role": "minor",
-      "color": "#b59672",
-      "provinces": 6,
-      "urban": 1,
-      "capital": {
-        "point": [
-          23.321,
-          42.696
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Sofia"
-    },
-    {
-      "id": "estonia",
-      "name": "Estonia",
-      "role": "minor",
-      "color": "#9d8fa8",
-      "provinces": 4,
-      "urban": 1,
-      "capital": {
-        "point": [
-          24.745,
-          59.416
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Tallinn",
-      "footholds": [
+          "snapDistance": 65
+        },
         {
+          "name": "Constantine",
           "point": [
-            22.49,
-            58.37
+            6.61,
+            36.36
           ],
-          "snapDistance": 24
+          "snapDistance": 65
+        },
+        {
+          "name": "Touggourt",
+          "point": [
+            6.06,
+            33.11
+          ],
+          "snapDistance": 65
         }
       ]
-    },
-    {
-      "id": "latvia",
-      "name": "Latvia",
-      "role": "minor",
-      "color": "#88a18b",
-      "provinces": 4,
-      "urban": 1,
-      "capital": {
-        "point": [
-          24.106,
-          56.952
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Riga"
-    },
-    {
-      "id": "lithuania",
-      "name": "Lithuania",
-      "role": "minor",
-      "color": "#b68675",
-      "provinces": 4,
-      "urban": 1,
-      "capital": {
-        "point": [
-          23.904,
-          54.898
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Kaunas"
-    },
-    {
-      "id": "luxembourg",
-      "name": "Luxembourg",
-      "role": "minor",
-      "color": "#9a9d77",
-      "provinces": 1,
-      "urban": 1,
-      "capital": {
-        "point": [
-          6.132,
-          49.612
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Luxembourg"
     },
     {
       "id": "tunisia",
@@ -1445,26 +2403,26 @@
       "urban": 1,
       "capital": {
         "point": [
-          10.181,
-          36.803
+          10.18,
+          36.82
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
       "capitalName": "Tunis"
     },
     {
       "id": "libya",
       "name": "Libya",
-      "role": "minor",
+      "role": "major",
       "color": "#839dad",
-      "provinces": 6,
-      "urban": 1,
+      "provinces": 22,
+      "urban": 5,
       "capital": {
         "point": [
           13.19,
-          32.886
+          32.89
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
       "capitalName": "Tripoli",
       "influencePoints": [
@@ -1483,56 +2441,166 @@
         [
           16.6,
           29.94
+        ],
+        [
+          14,
+          26.8
+        ],
+        [
+          22,
+          27.3
+        ],
+        [
+          19.2,
+          32.1
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Tobruk",
+          "point": [
+            23.96,
+            32.08
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Benghazi",
+          "point": [
+            20.07,
+            32.12
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Sirte",
+          "point": [
+            16.59,
+            31.21
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Derna",
+          "point": [
+            22.64,
+            32.76
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "lebanon",
-      "name": "Lebanon",
-      "role": "minor",
-      "color": "#b59672",
-      "provinces": 2,
-      "urban": 1,
+      "id": "egypt",
+      "name": "Egypt",
+      "role": "major",
+      "color": "#c6a46e",
+      "provinces": 22,
+      "urban": 5,
       "capital": {
         "point": [
-          35.505,
-          33.871
+          31.23,
+          30.04
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Beirut"
-    },
-    {
-      "id": "palestine",
-      "name": "Palestine",
-      "role": "minor",
-      "color": "#9d8fa8",
-      "provinces": 3,
-      "urban": 1,
-      "capital": {
-        "point": [
-          35.218,
-          31.775
+      "capitalName": "Cairo",
+      "influencePoints": [
+        [
+          29.92,
+          31.2
         ],
-        "snapDistance": 38
-      },
-      "capitalName": "Jerusalem"
+        [
+          32.54,
+          30.6
+        ],
+        [
+          32.64,
+          25.69
+        ],
+        [
+          31,
+          26.8
+        ],
+        [
+          29,
+          27
+        ],
+        [
+          25.55,
+          29.2
+        ],
+        [
+          31.2,
+          22.7
+        ],
+        [
+          35.21,
+          31.78
+        ],
+        [
+          35.93,
+          31.95
+        ],
+        [
+          34.45,
+          31.5
+        ],
+        [
+          35.0,
+          29.53
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Alexandria",
+          "point": [
+            29.92,
+            31.2
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Amman",
+          "point": [
+            35.93,
+            31.95
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Gaza",
+          "point": [
+            34.45,
+            31.51
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Luxor",
+          "point": [
+            32.64,
+            25.69
+          ],
+          "snapDistance": 65
+        }
+      ]
     },
     {
       "id": "syria",
       "name": "Syria",
       "role": "minor",
       "color": "#88a18b",
-      "provinces": 4,
+      "provinces": 5,
       "urban": 1,
       "capital": {
         "point": [
-          36.288,
-          33.513
+          35.5,
+          33.89
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Damascus",
+      "capitalName": "Beirut",
       "influencePoints": [
         [
           37.15,
@@ -1543,200 +2611,440 @@
           35.52
         ],
         [
+          36.28,
+          33.51
+        ],
+        [
+          36.72,
+          34.73
+        ],
+        [
+          38.27,
+          34.56
+        ],
+        [
           40.75,
           35.33
         ]
       ]
     },
     {
-      "id": "transjordan",
-      "name": "Transjordan",
-      "role": "minor",
-      "color": "#b68675",
-      "provinces": 3,
-      "urban": 1,
+      "id": "ukraine",
+      "name": "Ukraine",
+      "role": "major",
+      "color": "#be827a",
+      "provinces": 22,
+      "urban": 5,
       "capital": {
         "point": [
-          35.932,
-          31.953
+          30.52,
+          50.45
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Amman"
-    },
-    {
-      "id": "iraq",
-      "name": "Iraq",
-      "role": "minor",
-      "color": "#9a9d77",
-      "provinces": 5,
-      "urban": 1,
-      "capital": {
-        "point": [
-          44.366,
-          33.312
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Baghdad",
+      "capitalName": "Kyiv",
       "influencePoints": [
         [
-          43.12,
-          36.34
+          30.73,
+          46.48
         ],
         [
-          44.66,
-          35.47
+          36.23,
+          49.99
         ],
         [
-          46.65,
-          31.04
+          34.59,
+          48.5
+        ],
+        [
+          35.14,
+          47.84
+        ],
+        [
+          37.54,
+          47.1
+        ],
+        [
+          38.93,
+          48.57
+        ],
+        [
+          35.21,
+          51.24
+        ],
+        [
+          34.37,
+          53.25
+        ],
+        [
+          32.05,
+          50.0
+        ],
+        [
+          29.2,
+          48.8
+        ],
+        [
+          28.65,
+          50.25
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Odesa",
+          "point": [
+            30.73,
+            46.48
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Kharkiv",
+          "point": [
+            36.23,
+            49.99
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Kremenchuk",
+          "point": [
+            33.42,
+            49.07
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Mariupol",
+          "point": [
+            37.54,
+            47.1
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "georgia",
-      "name": "Georgia",
-      "role": "minor",
-      "color": "#ad8190",
-      "provinces": 4,
-      "urban": 1,
+      "id": "caucasus",
+      "name": "Caucasus",
+      "role": "major",
+      "color": "#a49f76",
+      "provinces": 22,
+      "urban": 5,
       "capital": {
         "point": [
-          44.79,
-          41.717
+          44.8,
+          41.72
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Tbilisi"
-    },
-    {
-      "id": "armenia",
-      "name": "Armenia",
-      "role": "minor",
-      "color": "#839dad",
-      "provinces": 3,
-      "urban": 1,
-      "capital": {
-        "point": [
-          44.507,
+      "capitalName": "Tbilisi",
+      "influencePoints": [
+        [
+          39.71,
+          47.22
+        ],
+        [
+          38.98,
+          45.06
+        ],
+        [
+          43.99,
+          44.08
+        ],
+        [
+          45.69,
+          43.32
+        ],
+        [
+          44.5,
+          43.02
+        ],
+        [
+          41.64,
+          41.65
+        ],
+        [
+          43.85,
+          40.79
+        ],
+        [
+          44.52,
           40.18
         ],
-        "snapDistance": 38
-      },
-      "capitalName": "Yerevan"
-    },
-    {
-      "id": "azerbaijan",
-      "name": "Azerbaijan",
-      "role": "minor",
-      "color": "#b59672",
-      "provinces": 4,
-      "urban": 1,
-      "capital": {
-        "point": [
-          49.835,
-          40.407
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Baku"
-    },
-    {
-      "id": "newfoundland",
-      "name": "Newfoundland",
-      "role": "minor",
-      "color": "#9d8fa8",
-      "provinces": 6,
-      "urban": 1,
-      "capital": {
-        "point": [
-          -52.756,
-          47.568
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "St. John’s",
-      "influencePoints": [
         [
-          -58.95,
-          48.96
+          48.5,
+          40.8
         ],
         [
-          -55.1,
-          49.7
+          47.5,
+          42.98
         ],
         [
-          -55.2,
-          47.6
+          44.26,
+          46.31
+        ],
+        [
+          41.54,
+          46.48
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Rostov-on-Don",
+          "point": [
+            39.71,
+            47.22
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Krasnodar",
+          "point": [
+            38.98,
+            45.04
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Grozny",
+          "point": [
+            45.69,
+            43.32
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Stavropol",
+          "point": [
+            41.97,
+            45.04
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "greenland",
-      "name": "Greenland",
+      "id": "cossack-republic",
+      "name": "Cossack Republic",
       "role": "minor",
-      "color": "#88a18b",
-      "provinces": 7,
-      "urban": 0,
+      "color": "#738ba5",
+      "provinces": 11,
+      "urban": 2,
       "capital": {
         "point": [
-          -51.644,
-          64.173
+          44.51,
+          48.71
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Nuuk",
+      "capitalName": "Volgograd",
       "influencePoints": [
         [
-          -45,
-          61
+          39.19,
+          51.67
         ],
         [
-          -55,
-          68
+          41.45,
+          52.72
         ],
         [
-          -47,
-          67
+          46.03,
+          51.53
         ],
         [
-          -40,
-          65
+          43.17,
+          51.55
+        ],
+        [
+          44.0,
+          50.15
+        ],
+        [
+          42.16,
+          49.12
+        ],
+        [
+          44.8,
+          49.87
+        ],
+        [
+          40.4,
+          50.7
         ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Voronezh",
+          "point": [
+            39.2,
+            51.67
+          ],
+          "snapDistance": 65
+        }
       ]
     },
     {
-      "id": "faroe-islands",
-      "name": "Faroe Islands",
-      "role": "minor",
-      "color": "#b68675",
-      "provinces": 1,
-      "urban": 1,
+      "id": "russian-empire",
+      "name": "Russian Empire",
+      "role": "major",
+      "color": "#a3846d",
+      "provinces": 23,
+      "urban": 5,
       "capital": {
         "point": [
-          -6.79,
-          62.011
+          44.0,
+          56.33
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Tórshavn"
+      "capitalName": "Nizhny Novgorod",
+      "influencePoints": [
+        [
+          49.13,
+          55.8
+        ],
+        [
+          50.12,
+          53.2
+        ],
+        [
+          48.4,
+          54.32
+        ],
+        [
+          43.99,
+          56.33
+        ],
+        [
+          43.1,
+          57.45
+        ],
+        [
+          42.15,
+          64.54
+        ],
+        [
+          45.76,
+          62.12
+        ],
+        [
+          44.21,
+          60.87
+        ],
+        [
+          43.9,
+          58.3
+        ],
+        [
+          41.0,
+          57.77
+        ],
+        [
+          45.2,
+          54.19
+        ],
+        [
+          45.0,
+          53.2
+        ],
+        [
+          50.0,
+          58.7
+        ],
+        [
+          53.5,
+          64.0
+        ],
+        [
+          47.0,
+          69.0
+        ]
+      ],
+      "urbanSites": [
+        {
+          "name": "Kazan",
+          "point": [
+            49.12,
+            55.79
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Arkhangelsk",
+          "point": [
+            40.54,
+            64.54
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Vologda",
+          "point": [
+            39.89,
+            59.22
+          ],
+          "snapDistance": 65
+        },
+        {
+          "name": "Samara",
+          "point": [
+            50.1,
+            53.2
+          ],
+          "snapDistance": 65
+        }
+      ]
     },
     {
-      "id": "cyprus",
-      "name": "Cyprus",
+      "id": "karelia",
+      "name": "Karelia",
       "role": "minor",
-      "color": "#9a9d77",
-      "provinces": 3,
+      "color": "#708f80",
+      "provinces": 10,
       "urban": 1,
       "capital": {
         "point": [
-          33.362,
-          35.187
+          38.09,
+          63.91
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Nicosia"
+      "capitalName": "Onega",
+      "influencePoints": [
+        [
+          34.35,
+          61.78
+        ],
+        [
+          38.52,
+          61.01
+        ],
+        [
+          37.95,
+          59.13
+        ],
+        [
+          37.91,
+          58.05
+        ],
+        [
+          39.89,
+          59.22
+        ],
+        [
+          40.58,
+          64.55
+        ],
+        [
+          38.13,
+          64.6
+        ],
+        [
+          36.55,
+          63.15
+        ]
+      ]
     },
     {
       "id": "malta",
@@ -1744,104 +3052,104 @@
       "role": "minor",
       "color": "#ad8190",
       "provinces": 1,
-      "urban": 1,
+      "urban": 0,
       "capital": {
         "point": [
-          14.499,
-          35.888
+          14.51,
+          35.9
         ],
-        "snapDistance": 38
+        "snapDistance": 95,
+        "feature": "malta"
       },
       "capitalName": "Valletta"
     },
     {
-      "id": "quebec",
-      "name": "Quebec",
+      "id": "bermuda",
+      "name": "Bermuda",
       "role": "minor",
-      "color": "#839dad",
+      "color": "#7d9e8b",
+      "provinces": 1,
+      "urban": 0,
+      "capital": {
+        "point": [
+          -64.75,
+          32.304
+        ],
+        "snapDistance": 95,
+        "feature": "bermuda"
+      },
+      "capitalName": "Hamilton"
+    },
+    {
+      "id": "belarus",
+      "name": "Belarus",
+      "role": "minor",
+      "color": "#b78172",
       "provinces": 6,
       "urban": 1,
       "capital": {
         "point": [
-          -71.216,
-          46.813
+          27.56,
+          53.9
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Québec",
+      "capitalName": "Minsk",
       "influencePoints": [
         [
-          -73.6,
-          45.55
+          23.69,
+          52.09
         ],
         [
-          -70,
-          48
+          25.3,
+          53.13
         ],
         [
-          -69,
-          50
+          26.69,
+          55.14
         ],
         [
-          -69,
-          55
+          30.97,
+          52.45
         ],
         [
-          -71,
-          60
+          30.34,
+          53.89
         ],
         [
-          -62,
-          56
+          28.95,
+          52.13
         ]
       ]
     },
     {
-      "id": "novascotia",
-      "name": "Nova Scotia",
+      "id": "melilla",
+      "name": "Melilla",
       "role": "minor",
-      "color": "#b59672",
-      "provinces": 4,
-      "urban": 1,
+      "color": "#829685",
+      "provinces": 2,
+      "urban": 0,
       "capital": {
         "point": [
-          -63.631,
-          44.651
+          -2.95,
+          35.27
         ],
-        "snapDistance": 38
+        "snapDistance": 95
       },
-      "capitalName": "Halifax",
-      "influencePoints": [
-        [
-          -64.8,
-          45.8
-        ],
-        [
-          -66,
-          44.3
-        ],
-        [
-          -60.7,
-          46.2
-        ]
+      "capitalName": "Melilla",
+      "footholds": [
+        {
+          "point": [
+            -5.82,
+            35.79
+          ],
+          "snapDistance": 30,
+          "enclave": true,
+          "provinces": 1
+        }
       ]
-    },
-    {
-      "id": "crete",
-      "name": "Crete",
-      "role": "minor",
-      "color": "#9d8fa8",
-      "provinces": 3,
-      "urban": 1,
-      "capital": {
-        "point": [
-          25.125,
-          35.33
-        ],
-        "snapDistance": 38
-      },
-      "capitalName": "Heraklion"
     }
   ],
-  "smallFootholdArea": 2000
+  "smallFootholdArea": 2000,
+  "autoIslandClaim": "territorial-anchors"
 }
