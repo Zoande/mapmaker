@@ -1,0 +1,371 @@
+{
+  "id": "europe-atlantic",
+  "name": "Europe and the North Atlantic",
+  "bounds": {
+    "west": -83.8,
+    "south": 26.4,
+    "east": 54.4,
+    "north": 72.75
+  },
+  "mapWidth": 5935,
+  "mapHeight": 3950,
+  "columns": 2048,
+  "includeMinorIslands": true,
+  "navigableWater": [
+    [
+      19.2,
+      59.6
+    ],
+    [
+      33.7,
+      43.1
+    ]
+  ],
+  "landmarks": [
+    {
+      "id": "great-britain",
+      "name": "Great Britain",
+      "location": [
+        -1.6,
+        53.6
+      ],
+      "required": true,
+      "archipelago": "british-isles"
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland",
+      "location": [
+        -7.5,
+        53.35
+      ],
+      "required": true,
+      "archipelago": "british-isles"
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland",
+      "location": [
+        -19.0,
+        64.91
+      ],
+      "required": true
+    },
+    {
+      "id": "faroe-main",
+      "name": "Streymoy",
+      "location": [
+        -7.0,
+        62.11
+      ],
+      "required": true,
+      "archipelago": "faroe-isles"
+    },
+    {
+      "id": "sao-miguel",
+      "name": "São Miguel",
+      "location": [
+        -25.51,
+        37.78
+      ],
+      "required": true,
+      "archipelago": "azores"
+    },
+    {
+      "id": "terceira",
+      "name": "Terceira",
+      "location": [
+        -27.19,
+        38.72
+      ],
+      "required": true,
+      "archipelago": "azores"
+    },
+    {
+      "id": "madeira",
+      "name": "Madeira",
+      "location": [
+        -16.96,
+        32.77
+      ],
+      "required": true
+    },
+    {
+      "id": "tenerife",
+      "name": "Tenerife",
+      "location": [
+        -16.59,
+        28.28
+      ],
+      "required": true,
+      "archipelago": "canary-isles"
+    },
+    {
+      "id": "gran-canaria",
+      "name": "Gran Canaria",
+      "location": [
+        -15.55,
+        27.98
+      ],
+      "required": true,
+      "archipelago": "canary-isles"
+    },
+    {
+      "id": "mallorca",
+      "name": "Mallorca",
+      "location": [
+        2.93,
+        39.61
+      ],
+      "required": true,
+      "archipelago": "balearics"
+    },
+    {
+      "id": "corsica",
+      "name": "Corsica",
+      "location": [
+        9.02,
+        42.18
+      ],
+      "required": true
+    },
+    {
+      "id": "sardinia",
+      "name": "Sardinia",
+      "location": [
+        9.12,
+        40.11
+      ],
+      "required": true
+    },
+    {
+      "id": "sicily",
+      "name": "Sicily",
+      "location": [
+        14.1,
+        37.59
+      ],
+      "required": true
+    },
+    {
+      "id": "malta",
+      "name": "Malta",
+      "location": [
+        14.43,
+        35.894
+      ],
+      "required": true,
+      "archipelago": "maltese-isles"
+    },
+    {
+      "id": "crete",
+      "name": "Crete",
+      "location": [
+        24.9,
+        35.219
+      ],
+      "required": true
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus",
+      "location": [
+        33.21,
+        35.03
+      ],
+      "required": true
+    },
+    {
+      "id": "rhodes",
+      "name": "Rhodes",
+      "location": [
+        28.155,
+        36.235
+      ],
+      "required": true,
+      "archipelago": "aegean"
+    },
+    {
+      "id": "corfu",
+      "name": "Corfu",
+      "location": [
+        19.85,
+        39.57
+      ],
+      "required": true,
+      "archipelago": "ionian"
+    },
+    {
+      "id": "lesbos",
+      "name": "Lesbos",
+      "location": [
+        26.3,
+        39.19
+      ],
+      "required": true,
+      "archipelago": "aegean"
+    },
+    {
+      "id": "zealand",
+      "name": "Zealand",
+      "location": [
+        11.99,
+        55.59
+      ],
+      "required": true,
+      "archipelago": "danish-isles"
+    },
+    {
+      "id": "funen",
+      "name": "Funen",
+      "location": [
+        10.33,
+        55.34
+      ],
+      "required": true,
+      "archipelago": "danish-isles"
+    },
+    {
+      "id": "gotland",
+      "name": "Gotland",
+      "location": [
+        18.55,
+        57.52
+      ],
+      "required": true,
+      "archipelago": "baltic"
+    },
+    {
+      "id": "aland",
+      "name": "Åland",
+      "location": [
+        20.045,
+        60.24
+      ],
+      "required": true,
+      "archipelago": "baltic"
+    },
+    {
+      "id": "saaremaa",
+      "name": "Saaremaa",
+      "location": [
+        22.49,
+        58.37
+      ],
+      "required": true,
+      "archipelago": "baltic"
+    },
+    {
+      "id": "lofoten",
+      "name": "Vestvågøya",
+      "location": [
+        13.75,
+        68.2
+      ],
+      "required": true,
+      "archipelago": "lofoten"
+    },
+    {
+      "id": "newfoundland",
+      "name": "Newfoundland",
+      "location": [
+        -57.53,
+        48.885
+      ],
+      "required": true
+    },
+    {
+      "id": "greenland",
+      "name": "Greenland",
+      "location": [
+        -44.0,
+        66.2
+      ],
+      "required": true
+    }
+  ],
+  "protectedWaterways": [
+    {
+      "id": "dover-strait",
+      "name": "Dover Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          1.54,
+          51.02
+        ],
+        [
+          1.68,
+          51.07
+        ]
+      ]
+    },
+    {
+      "id": "messina-strait",
+      "name": "Strait of Messina",
+      "kind": "strait",
+      "coordinates": [
+        [
+          15.578,
+          38.11
+        ],
+        [
+          15.667,
+          38.3
+        ]
+      ]
+    },
+    {
+      "id": "gibraltar-strait",
+      "name": "Strait of Gibraltar",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -5.65,
+          35.96
+        ],
+        [
+          -5.41,
+          35.99
+        ]
+      ]
+    },
+    {
+      "id": "great-belt",
+      "name": "Great Belt",
+      "kind": "strait",
+      "coordinates": [
+        [
+          11.01,
+          55.27
+        ],
+        [
+          11.0,
+          55.55
+        ]
+      ]
+    },
+    {
+      "id": "little-belt",
+      "name": "Little Belt",
+      "kind": "strait",
+      "coordinates": [
+        [
+          9.89,
+          55.58
+        ],
+        [
+          9.66,
+          55.43
+        ]
+      ]
+    }
+  ],
+  "relief": {
+    "uri": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B%2826.5%29%3A24%3A%2873%29%5D%5B%28-84%29%3A24%3A%2855%29%5D",
+    "sha256": "959bcf5bf117ffa7718d8f3f6585e972175bcde5873366ac3c52a4c657917bc9",
+    "version": "ETOPO1 ice surface, 24 arc-minute sample",
+    "attribution": "NOAA National Geophysical Data Center (Amante and Eakins, 2009), via NOAA CoastWatch ERDDAP",
+    "rights": "NOAA ERDDAP permits free use and redistribution; navigation excluded"
+  }
+}

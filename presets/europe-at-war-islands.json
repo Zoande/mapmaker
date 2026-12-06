@@ -1,0 +1,50 @@
+{
+  "minIslandArea": 34,
+  "ordinaryIslandArea": 4200,
+  "minPlayableFootprint": 3,
+  "optionalSmallIslandBudget": 9,
+  "maxRepresentativesPerCluster": 2,
+  "archipelagoLinkDistance": 120,
+  "maxEnlargementRatio": 2.2,
+  "minNavigableChannelWidth": 1,
+  "regionalBudget": [
+    {
+      "id": "atlantic",
+      "min": [
+        0,
+        0
+      ],
+      "max": [
+        2875,
+        3950
+      ],
+      "budget": 3
+    },
+    {
+      "id": "northern",
+      "min": [
+        2875,
+        0
+      ],
+      "max": [
+        5935,
+        1775
+      ],
+      "budget": 3
+    },
+    {
+      "id": "southern",
+      "min": [
+        2875,
+        1775
+      ],
+      "max": [
+        5935,
+        3950
+      ],
+      "budget": 3
+    }
+  ],
+  "channelSubsamples": 7,
+  "maxChannelLandCellsPerLeg": 22
+}
