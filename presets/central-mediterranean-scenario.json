@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "central-mediterranean-playtest",
+  "name": "Central Mediterranean",
+  "coordinates": "longitude-latitude",
+  "allowAutoIslandClaims": true,
+  "maxCountrySnapDistance": 60,
+  "additionalSeaLinks": 4,
+  "countries": [
+    { "id": "sicilian-league", "name": "Sicilian League", "role": "major", "color": "#819c76", "provinces": 16, "urban": 5,
+      "capital": { "point": [13.378, 38.108], "feature": "sicily" }, "capitalName": "Palermo" },
+    { "id": "calabrian-union", "name": "Calabrian Union", "role": "major", "color": "#c59364", "provinces": 15, "urban": 5,
+      "capital": { "point": [16.26, 39.29] }, "capitalName": "Cosenza" },
+    { "id": "malta", "name": "Malta", "role": "minor", "color": "#ae7899", "provinces": 4, "urban": 1,
+      "capital": { "point": [14.515, 35.895], "feature": "malta" }, "capitalName": "Valletta" },
+    { "id": "apulian-coast", "name": "Apulian Coast", "role": "minor", "color": "#7e9aaf", "provinces": 5, "urban": 2,
+      "capital": { "point": [18.164, 40.351] }, "capitalName": "Lecce" }
+  ]
+}

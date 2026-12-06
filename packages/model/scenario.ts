@@ -1,0 +1,41 @@
+import { z } from 'zod';
+import { idSchema, pointSchema } from './geography.js';
+
+const label = z.string().min(1);
+const quota = z.int().positive().max(4096);
+const odd = z.int().min(1).max(9).refine(n => n % 2 === 1, 'Expected odd footprint width');
+const location = z.strictObject({
+  point: pointSchema, feature: idSchema.optional(), snapDistance: z.number().nonnegative().optional(),
+});
+export const scenarioSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  id: idSchema,
+  name: label,
+  coordinates: z.enum(['map', 'longitude-latitude']).default('map'),
+  partition: z.enum(['uniform', 'landscape', 'balanced']).default('balanced'),
+  provinceFootprint: odd.default(3),
+  allowAutoIslandClaims: z.boolean().default(false),
+  maxCountrySnapDistance: z.number().nonnegative().default(30),
+  additionalSeaLinks: z.int().nonnegative().max(50).default(3),
+  countries: z.array(z.strictObject({
+    id: idSchema, name: label, role: idSchema,
+    color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    provinces: quota,
+    urban: z.int().nonnegative(),
+    capital: location,
+    capitalName: label.optional(),
+    footholds: z.array(location).default([]),
+  })).min(1),
+}).superRefine(({ countries }, ctx) => {
+  const ids = new Set<string>();
+  for (const [i, country] of countries.entries()) {
+    if (ids.has(country.id) || country.urban > country.provinces || country.footholds.length >= country.provinces) {
+      ctx.addIssue({ code: 'custom', path: ['countries', i], message: 'Country IDs and territory/city quotas must be feasible and unique' });
+    }
+    ids.add(country.id);
+  }
+  if (countries.reduce((sum, country) => sum + country.provinces, 0) > 4096) {
+    ctx.addIssue({ code: 'custom', path: ['countries'], message: 'Scenario exceeds 4,096 provinces' });
+  }
+});
+export type Scenario = z.infer<typeof scenarioSchema>;

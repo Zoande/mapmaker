@@ -82,7 +82,7 @@ function segmentDistance(grid: Grid, p: Point, a: Point, b: Point) {
   return Math.hypot(x - dx * t, y - dy * t);
 }
 
-export function verifyChannels(grid: Grid, land: ArrayLike<number>, geography: NormalizedGeography, width: number) {
+export function verifyChannels(grid: Grid, land: ArrayLike<number>, geography: Pick<NormalizedGeography, 'waterways'>, width: number) {
   const water = (cell: number) => !land[cell];
   const reports = [];
   for (const feature of geography.waterways ?? []) {

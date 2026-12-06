@@ -55,6 +55,15 @@ export class Grid {
     if (cell + columns < this.size) visit(cell + columns);
   }
 
+  diagonals(index: number, visit: (next: number, horizontal: number, vertical: number) => void): void {
+    const x = index % this.spec.columns;
+    const y = Math.floor(index / this.spec.columns);
+    for (const dx of [-1, 1]) for (const dy of [-1, 1]) {
+      const next = this.cell(x + dx, y + dy);
+      if (next >= 0) visit(next, this.cell(x + dx, y), this.cell(x, y + dy));
+    }
+  }
+
   atBoundary(cell: number): boolean {
     const { columns, wrapX } = this.spec;
     return cell < columns || cell >= this.size - columns

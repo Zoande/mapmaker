@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "eld-strait-campaign",
+  "name": "Eld Strait",
+  "allowAutoIslandClaims": true,
+  "additionalSeaLinks": 4,
+  "countries": [
+    { "id": "westmere", "name": "Westmere", "role": "major", "color": "#73917a", "provinces": 16, "urban": 5,
+      "capital": { "point": [616, 732], "feature": "eld-mainland" }, "capitalName": "Westmere" },
+    { "id": "redmarsh", "name": "Redmarsh", "role": "major", "color": "#c89962", "provinces": 14, "urban": 5,
+      "capital": { "point": [1541, 610], "feature": "eld-mainland" }, "capitalName": "Redmarsh" },
+    { "id": "serrin", "name": "Serrin", "role": "major", "color": "#aa7e9a", "provinces": 12, "urban": 5,
+      "capital": { "point": [2515, 1510], "feature": "serrin" }, "capitalName": "Serrin Port" },
+    { "id": "greyhaven", "name": "Greyhaven", "role": "minor", "color": "#7f99b0", "provinces": 4, "urban": 1,
+      "capital": { "point": [765, 1593], "feature": "greyhaven" }, "capitalName": "Greyhaven" },
+    { "id": "cairn", "name": "Cairn", "role": "minor", "color": "#c17163", "provinces": 2, "urban": 1,
+      "capital": { "point": [1665, 1764], "feature": "cairn" }, "capitalName": "Cairn" }
+  ]
+}

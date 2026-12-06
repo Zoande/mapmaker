@@ -11,6 +11,7 @@ import { methodology, summarizeReport } from '../../packages/ironfronts/referenc
 import type { ReferenceReport } from '../../packages/ironfronts/reference-report.js';
 import { prepareEarth, reviewGeography } from './geography.js';
 import { writeNewDirectory } from './files.js';
+import { campaignCommands, runCampaignCommand } from './campaign.js';
 
 const version = '0.1.0';
 const usage = `Mapmaker ${version}
@@ -18,6 +19,12 @@ const usage = `Mapmaker ${version}
   mapmaker validate-fixture <path>
   mapmaker prepare-earth --config <path> --cache <dir> --out <new-dir> [--offline]
   mapmaker generalize --geography <path> --policy <path> --out <new-dir>
+  mapmaker generate --geography <path> --policy <path> --preset <path>
+                    --seed <integer> --out <new-dir>
+  mapmaker validate <world.json|dir> [--strict]
+  mapmaker evaluate <world.json|dir>
+  mapmaker preview <world.json|dir> --out <new-dir>
+  mapmaker export <world.json|dir> --format ironfronts --out <new-dir>
   mapmaker analyze-reference --material <path> --out <new-dir>
                              [--compiled <world-package-dir>]
                              [--topology bounded|periodic-x]
@@ -83,6 +90,10 @@ async function main(args: string[]) {
     } });
     if (!values.geography || !values.policy || !values.out) throw new Error('generalize requires --geography, --policy and --out');
     process.stdout.write(canonicalJson(await reviewGeography(values.geography, values.policy, values.out)));
+    return;
+  }
+  if (campaignCommands.has(command)) {
+    process.stdout.write(canonicalJson(await runCampaignCommand(command, argv)));
     return;
   }
   if (command !== 'analyze-reference') throw new Error('Unknown command ' + command + '. Run mapmaker --help.');

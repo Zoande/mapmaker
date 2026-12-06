@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { test } from 'node:test';
+import { normalizedGeographySchema } from '../packages/model/geography.js';
+import { scenarioSchema } from '../packages/model/scenario.js';
+import { worldSchema } from '../packages/model/world.js';
+import { canonicalJson, sha256 } from '../packages/model/serialization.js';
+import { islandPolicySchema } from '../packages/core/islands.js';
+import { generateWorld } from '../packages/core/world.js';
+import { paintWorld, validateWorld, worldGrid } from '../packages/core/world-validation.js';
+import { exportIronfronts } from '../packages/exporters/ironfronts.js';
+import { evaluateWorld } from '../packages/analysis/world-review.js';
+
+const json = async (path: string) => JSON.parse(await readFile(path, 'utf8'));
+const geography = normalizedGeographySchema.parse(await json('fixtures/eld-strait.json'));
+const policy = islandPolicySchema.parse(await json('presets/eld-strait-islands.json'));
+const scenario = scenarioSchema.parse(await json('presets/eld-strait-scenario.json'));
+const generated = generateWorld(geography, policy, scenario, 24);
+
+test('connected generation preserves country quotas, the lake, and independent island access', () => {
+  const { world, validation, diagnostics } = generated;
+  assert.equal(validation.provinceCount, 48);
+  assert.equal(validation.combinedComponents, 1);
+  assert.equal(validation.routeCounts.road, validation.adjacencyPairs);
+  assert.ok(validation.routeCounts.sea >= 6);
+  const grid = worldGrid(world);
+  assert.equal(paintWorld(world, grid)[grid.at([950, 510])], 0);
+  const serrin = evaluateWorld(world).countryAccess.find(country => country.id === 'serrin')!;
+  assert.equal(serrin.foreignLandFronts, 0);
+  assert.ok(serrin.ports >= 2 && serrin.nearestForeignCityCost && serrin.nearestForeignCityCost > 0);
+  assert.ok(diagnostics.provinceRepair.at(-1)! < diagnostics.provinceRepair[0]);
+});
+
+test('same pinned inputs reproduce and multiple seeds change the generated layout', () => {
+  const original = canonicalJson(generated.world);
+  assert.equal(canonicalJson(generateWorld(geography, policy, scenario, 24).world), original);
+  const alternate = generateWorld(geography, policy, scenario, 61);
+  assert.notDeepEqual(alternate.world.provinces.map(p => p.anchor), generated.world.provinces.map(p => p.anchor));
+  assert.equal(alternate.world.inputs.landMask, generated.world.inputs.landMask);
+});
+
+test('validation rejects infeasible quotas, tampered shared arcs, and false routes', () => {
+  const impossible = structuredClone(scenario);
+  impossible.countries[3].provinces = 990;
+  assert.throws(() => generateWorld(geography, policy, impossible, 24), /cannot fit|Unable to place/);
+  const arc = structuredClone(generated.world);
+  arc.arcs[0].points[0][0] += 1;
+  assert.throws(() => validateWorld(arc), /Saved shared arcs/);
+  const changed = structuredClone(generated.world);
+  const route = changed.routes.find(item => item.type === 'sea')!;
+  route.points.splice(1, 0, [700, 500]);
+  assert.throws(() => validateWorld(changed), /Route length differs/);
+});
+
+test('Ironfronts export produces all ten source files, explicit holes, and versioned sidecars', () => {
+  const result = exportIronfronts(worldSchema.parse(generated.world));
+  assert.equal(result.raster.anchors, 48);
+  assert.equal(Object.keys(result.output).length, 13);
+  const manifest = JSON.parse(result.output['mapmaker-manifest.json']);
+  for (const [file, hash] of Object.entries(manifest.files)) assert.equal(sha256(result.output[file]), hash);
+  const movement = JSON.parse(result.output['movement/connection_segments.json']).segments;
+  assert.ok(movement.some((edge: { edge_kind: string }) => edge.edge_kind === 'port-transition'));
+  const geometry = JSON.parse(result.output['geometry/province_polygons_decoded.json']);
+  assert.ok(geometry.provinces.every((province: { polygons: Array<{ holes: unknown[] }> }) =>
+    province.polygons.every(p => Array.isArray(p.holes))));
+});
+
+test('periodic generation emits playable seam fragments without connecting bounded edge copies', () => {
+  const rect = (x1: number, x2: number, y1: number, y2: number) => ({
+    outer: [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], holes: [],
+  });
+  const seam = normalizedGeographySchema.parse({
+    manifest: { ...geography.manifest, extent: { width: 100, height: 60 },
+      resolution: { width: 100, height: 60 }, topology: 'periodic-x' },
+    land: [
+      { id: 'west-east', polygons: [rect(0, 20, 10, 38), rect(82, 100, 10, 38)] },
+      { id: 'central', polygons: [rect(37, 61, 10, 38)] },
+    ], constraints: [],
+  });
+  const profile = scenarioSchema.parse({
+    schemaVersion: 1, id: 'seam-fixture', name: 'Seam Fixture', maxCountrySnapDistance: 1,
+    countries: [{ id: 'outer', name: 'Outer', role: 'minor', color: '#728d62', provinces: 1, urban: 1, capital: { point: [8, 24] } },
+      { id: 'middle', name: 'Middle', role: 'minor', color: '#b98565', provinces: 1, urban: 1, capital: { point: [49, 24] } }],
+  });
+  const island = islandPolicySchema.parse({ ordinaryIslandArea: 200 });
+  const result = generateWorld(seam, island, profile, 2);
+  assert.equal(result.world.provinces[0].geometry.length, 2);
+  assert.equal(result.validation.combinedComponents, 1);
+  assert.throws(() => exportIronfronts(result.world), /accepts bounded/);
+  const bounded = structuredClone(seam);
+  bounded.manifest.topology = 'bounded';
+  assert.throws(() => generateWorld(bounded, island, profile, 2), /Unclaimed land/);
+});
+
+test('a lake enclosed by one province exports as an explicit inner ring', () => {
+  const local = structuredClone(geography);
+  local.land = [{
+    id: 'lake-mainland',
+    polygons: [{ outer: [[30, 30], [2600, 30], [2600, 1770], [30, 1770]],
+      holes: [[[750, 660], [1250, 660], [1250, 1100], [750, 1100]]] }],
+  }];
+  local.constraints = [];
+  local.waterways = [];
+  const profile = structuredClone(scenario);
+  profile.countries = [profile.countries[0]];
+  profile.countries[0].role = 'minor';
+  profile.countries[0].urban = 1;
+  profile.countries[0].provinces = 1;
+  profile.countries[0].capital = { point: [530, 530] };
+  const output = exportIronfronts(generateWorld(local, policy, profile, 3).world, 512).output;
+  const geometry = JSON.parse(output['geometry/province_polygons_decoded.json']);
+  assert.equal(geometry.provinces[0].polygons[0].holes.length, 1);
+});

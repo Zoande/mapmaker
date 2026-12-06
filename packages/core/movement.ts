@@ -1,0 +1,211 @@
+import type { Point } from '../model/geometry.js';
+import type { Crossing } from './boundaries.js';
+import type { generalize } from './islands.js';
+import type { partition as partitionMap } from './partition.js';
+import type { Grid } from './grid.js';
+import { distanceSteps } from './grid.js';
+import { shortestPaths, tracePath } from './search.js';
+
+export interface Route {
+  id: string;
+  type: 'road' | 'sea' | 'port';
+  from: string;
+  to: string;
+  points: Point[];
+  length: number;
+  // Port approaches are land up to this point. Only the next one-cell
+  // segment is an authorized land-to-water transition.
+  shoreIndex?: number;
+}
+export interface Port {
+  id: string;
+  province: string;
+  component: string;
+  land: Point;
+  water: Point;
+}
+
+function stepLength(grid: Grid, a: number, b: number) {
+  if (Math.floor(a / grid.spec.columns) === Math.floor(b / grid.spec.columns)) return grid.dx;
+  return a % grid.spec.columns === b % grid.spec.columns ? grid.dy : Math.hypot(grid.dx, grid.dy);
+}
+
+export function lineSamples(grid: Grid, a: Point, b: Point, consume: (point: Point) => boolean, interval = 0.19) {
+  const count = Math.max(1, Math.ceil(grid.distance(a, b) / (Math.min(grid.dx, grid.dy) * interval)));
+  const dx = grid.deltaX(a[0], b[0]);
+  for (let i = 0; i <= count; i++) {
+    const t = i / count;
+    if (!consume([a[0] + dx * t, a[1] + (b[1] - a[1]) * t])) return false;
+  }
+  return true;
+}
+
+function shorten(grid: Grid, path: readonly number[], legal: (cell: number) => boolean, margin = 0) {
+  if (path.length <= 1) return path.map(cell => grid.point(cell));
+  const result = [grid.point(path[0])];
+  for (let from = 0; from < path.length - 1;) {
+    let end = from + 1;
+    const a = grid.point(path[from]);
+    // Bound look-ahead. Failed shortcuts leave the original legal cell path.
+    for (let to = Math.min(path.length - 1, from + 55); to > end; to--) {
+      const b = grid.point(path[to]);
+      const safe = lineSamples(grid, a, b, point => {
+        if (!legal(grid.at(point))) return false;
+        if (!margin) return true;
+        const [x, y] = point;
+        return legal(grid.at([x + grid.dx * margin, y])) && legal(grid.at([x - grid.dx * margin, y]))
+          && legal(grid.at([x, y + grid.dy * margin])) && legal(grid.at([x, y - grid.dy * margin]));
+      });
+      if (safe) { end = to; break; }
+    }
+    result.push(grid.point(path[end]));
+    from = end;
+  }
+  return result;
+}
+
+function length(grid: Grid, points: readonly Point[]) {
+  return points.slice(1).reduce((sum, point, i) => sum + grid.distance(points[i], point), 0);
+}
+
+interface Approach { cell: number; water: number; sea: number; depth: number }
+
+export function routeMap(
+  geography: ReturnType<typeof generalize>,
+  partition: ReturnType<typeof partitionMap>,
+  adjacency: readonly Crossing[],
+  seaLinks: number,
+) {
+  const { grid, land, retained, finalWater } = geography;
+  const { labels, fields, provinces } = partition;
+  const provinceAt = (cell: number) => provinces[labels[cell] - 1];
+  const landPaths = shortestPaths(grid, provinces.map(province => province.anchor),
+    (a, b) => labels[a] !== labels[b] ? Infinity : stepLength(grid, a, b) * (fields.resistance[a] + fields.resistance[b]) / 2, undefined, true);
+  const routes: Route[] = [];
+  for (const pair of adjacency) {
+    const [a, b] = [provinces[pair.first - 1], provinces[pair.second - 1]];
+    let winner: [number, number] | undefined;
+    let score = Infinity;
+    for (const [left, right] of pair.cells) {
+      const distance = landPaths.scores[left] + landPaths.scores[right]
+        + stepLength(grid, left, right) * (fields.resistance[left] + fields.resistance[right]);
+      if (distance < score) { score = distance; winner = [left, right]; }
+    }
+    if (!winner) throw new Error('No land crossing for ' + a.id + ' / ' + b.id);
+    const [left, right] = winner;
+    const points = [
+      ...shorten(grid, tracePath(landPaths.previous, left), cell => labels[cell] === pair.first, 0.23),
+      ...shorten(grid, tracePath(landPaths.previous, right), cell => labels[cell] === pair.second, 0.23).reverse(),
+    ];
+    routes.push({ id: 'road-' + a.id + '-' + b.id, type: 'road', from: a.id, to: b.id, points, length: length(grid, points) });
+  }
+
+  const ocean = (cell: number) => cell >= 0 && !land[cell] && finalWater.ocean.has(finalWater.labels[cell]);
+  const landSeeds = retained.flatMap(component => component.cells);
+  const depth = distanceSteps(grid, landSeeds);
+  const nav = new Uint8Array(grid.size);
+  const approaches = new Int32Array(grid.size).fill(-1);
+  const queue: number[] = [];
+  const waterFootprint = geography.report.policy.minNavigableChannelWidth;
+  for (let cell = 0; cell < grid.size; cell++) {
+    if (!ocean(cell) || !grid.fits(cell, waterFootprint, ocean)) continue;
+    nav[cell] = 1;
+    approaches[cell] = cell;
+    queue.push(cell);
+  }
+  let current = 0;
+  const backfill = (cell: number) => {
+    if (!ocean(cell) || approaches[cell] >= 0) return;
+    approaches[cell] = current;
+    queue.push(cell);
+  };
+  for (let i = 0; i < queue.length; i++) {
+    current = queue[i];
+    grid.neighbors(current, backfill);
+  }
+
+  const chosen: (Approach & { component: typeof retained[number]; cost: number })[] = [];
+  for (const component of retained) {
+    const byCountry = new Map<string, typeof chosen[number]>();
+    for (const cell of component.cells) {
+      const p = provinceAt(cell);
+      grid.neighbors(cell, water => {
+        if (!ocean(water) || approaches[water] < 0) return;
+        let sea = water, approach = 0;
+        while (approaches[sea] !== sea && approach < 12) { sea = approaches[sea]; approach++; }
+        if (!nav[sea]) return;
+        const cost = landPaths.scores[cell] + approach * Math.min(grid.dx, grid.dy) * 2.2
+          + (p.urban ? 0 : 2.2 * Math.min(grid.dx, grid.dy));
+        if (cost < (byCountry.get(p.country)?.cost ?? Infinity)) {
+          byCountry.set(p.country, { cell, water, sea, depth: approach, component, cost });
+        }
+      });
+    }
+    if (!byCountry.size && component.shore.size) throw new Error('No navigable port for ' + component.id);
+    chosen.push(...[...byCountry.values()].sort((a, b) => a.cost - b.cost || a.cell - b.cell));
+  }
+  const ports: Port[] = [];
+  for (const [i, approach] of chosen.entries()) {
+    const { cell, water, sea, component } = approach;
+    const id = 'port-' + String(i + 1).padStart(3, '0');
+    const p = provinceAt(cell);
+    const points = shorten(grid, tracePath(landPaths.previous, cell), next => labels[next] === p.label, 0.23);
+    const shoreIndex = points.length - 1;
+    let next = water;
+    const waterPath = [next];
+    while (next !== sea) { next = approaches[next]; waterPath.push(next); }
+    points.push(...shorten(grid, waterPath, water => ocean(water), 0.17));
+    ports.push({ id, province: p.id, component: component.id, land: grid.point(cell), water: grid.point(sea) });
+    routes.push({ id: 'approach-' + id, type: 'port', from: p.id, to: id, points, length: length(grid, points), shoreIndex });
+  }
+
+  const seaEdges: { from: number; to: number; score: number; path: number[] }[] = [];
+  for (let from = 0; from < ports.length - 1; from++) {
+    const targets = new Set(chosen.slice(from + 1).map(approach => approach.sea));
+    const { scores, previous } = shortestPaths(grid, [chosen[from].sea], (a, b) => {
+      if (!nav[b]) return Infinity;
+      return stepLength(grid, a, b) * (1 + 3 / Math.max(1, depth[b]));
+    }, cell => { targets.delete(cell); return targets.size === 0; }, true);
+    for (let to = from + 1; to < ports.length; to++) {
+      const cell = chosen[to].sea;
+      if (Number.isFinite(scores[cell])) seaEdges.push({ from, to, score: scores[cell], path: tracePath(previous, cell) });
+    }
+  }
+  seaEdges.sort((a, b) => a.score - b.score || a.from - b.from || a.to - b.to);
+  const linked = ports.map((_, i) => i);
+  const find = (i: number) => {
+    while (linked[i] !== i) { linked[i] = linked[linked[i]]; i = linked[i]; }
+    return i;
+  };
+  const skipped: typeof seaEdges = [];
+  const nearestSeaLinks = ports.map(() => [] as { to: number; length: number }[]);
+  const add = ({ from, to, path, score }: typeof seaEdges[number]) => {
+    const points = shorten(grid, path, cell => nav[cell] === 1, 0.12);
+    if (points.length < 2) throw new Error('Two ports reuse one sea anchor');
+    routes.push({ id: 'sea-' + ports[from].id + '-' + ports[to].id, type: 'sea',
+      from: ports[from].id, to: ports[to].id, points, length: length(grid, points) });
+    nearestSeaLinks[from].push({ to, length: score });
+    nearestSeaLinks[to].push({ to: from, length: score });
+  };
+  for (const edge of seaEdges) {
+    if (find(edge.from) === find(edge.to)) { skipped.push(edge); continue; }
+    linked[find(edge.from)] = find(edge.to);
+    add(edge);
+  }
+  const traveled = (from: number, to: number) => {
+    const distances = new Float64Array(ports.length).fill(Infinity);
+    distances[from] = 0;
+    for (let i = 0; i < ports.length - 1; i++) {
+      for (const [id, neighbors] of nearestSeaLinks.entries()) {
+        for (const link of neighbors) distances[link.to] = Math.min(distances[link.to], distances[id] + link.length);
+      }
+    }
+    return distances[to];
+  };
+  let extra = 0;
+  for (const edge of skipped) {
+    if (extra >= seaLinks) break;
+    if (traveled(edge.from, edge.to) > edge.score * 1.32) { add(edge); extra++; }
+  }
+  return { routes, ports, availableSeaPaths: seaEdges.length, alternateRoutes: extra };
+}
