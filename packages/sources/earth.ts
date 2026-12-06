@@ -6,7 +6,7 @@ import type { GeographySource, NormalizedGeography } from '../model/geography.js
 import { ringContains, ringMeasurements, samePoint } from '../model/geometry.js';
 import type { Point } from '../model/geometry.js';
 import { sha256 } from '../model/serialization.js';
-import { geographicProjection } from '../model/projection.js';
+import { affineChart, geographicProjection, pointInChart } from '../model/projection.js';
 
 export const earthVersion = '5.1.2';
 export const earthLayers = {
@@ -63,6 +63,13 @@ export const earthConfigSchema = z.strictObject({
   }
   if (projection && (!mapHeight || wrapX)) {
     ctx.addIssue({ code: 'custom', path: ['projection'], message: 'A regional azimuthal view needs a bounded map with explicit height.' });
+  }
+  if (projection?.inset) {
+    const { sourceBounds, mapBounds } = projection.inset;
+    if (sourceBounds.some(p => !pointInChart(p, [[west, south], [east, north]]))
+        || mapBounds.some(([x, y]) => x < 0 || y < 0 || y > (mapHeight ?? 0))) {
+      ctx.addIssue({ code: 'custom', path: ['projection', 'inset'], message: 'Inset bounds must lie inside the Earth crop and map view.' });
+    }
   }
   for (const [i, patch] of (shorelinePatches ?? []).entries()) {
     const b = patch.bounds;
@@ -183,6 +190,16 @@ function segmentCrop(a: Point, b: Point, bounds: Bounds): [XY, XY] | undefined {
 const rectangle = ({ west, south, east, north }: Bounds): Geom =>
   [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
 
+const box = ([[west, south], [east, north]]: readonly [Point, Point]): Bounds => ({ west, south, east, north });
+
+function outsideBox(full: Bounds, hole: Bounds): Bounds[] {
+  return [
+    { ...full, east: hole.west }, { ...full, west: hole.east },
+    { ...full, west: hole.west, east: hole.east, north: hole.south },
+    { ...full, west: hole.west, east: hole.east, south: hole.north },
+  ].filter(box => box.west < box.east && box.south < box.north);
+}
+
 function denseProject(points: XY[], project: (point: Point) => XY): XY[] {
   const projected = [project(points[0])];
   for (let i = 1; i < points.length; i++) {
@@ -248,7 +265,18 @@ export const naturalEarth: GeographySource<EarthInput> = {
     const projectedView = config.projection ? geographicProjection(config.projection, config.mapWidth) : undefined;
     const project = projectedView?.forward ?? cylindrical.project;
     const viewport = projectedView ? { west: 0, south: 0, east: config.mapWidth, north: height } : undefined;
-    const inView = (point: Point) => !viewport || contains(viewport, point);
+    const inset = config.projection?.inset;
+    const insetSource = inset && box(inset.sourceBounds);
+    const insetView = inset && box(inset.mapBounds);
+    if (insetView && insetView.east > config.mapWidth) throw new Error('Regional inset extends beyond map width');
+    const mainProjection = config.projection && inset
+      ? geographicProjection({ ...config.projection, inset: undefined }, config.mapWidth).forward : project;
+    const insetProjection = inset && affineChart(inset.origin, inset.matrix).forward;
+    const inView = (point: Point) => {
+      const position = project(point);
+      if (viewport && !contains(viewport, position)) return false;
+      return !inset || pointInChart(point, inset.sourceBounds) === pointInChart(position, inset.mapBounds);
+    };
     if (config.relief && (!relief || sha256(Buffer.from(relief)) !== config.relief.sha256)) {
       throw new Error('Missing or unpinned relief source');
     }
@@ -276,8 +304,16 @@ export const naturalEarth: GeographySource<EarthInput> = {
     }
     const lakes = polygons(features.get('lakes')!, config.bounds);
     const geographicLand = lakes.length ? clipping.difference(landWithIslets, lakes) : landWithIslets;
-    const clipped = viewport ? geographicLand.flatMap(rings =>
-      clipping.intersection(rings.map(ring => denseProject(ring, project)), rectangle(viewport))) : geographicLand;
+    const projectedPolygons = (land: clipping.MultiPolygon, projection: (point: Point) => XY, bounds: Bounds) =>
+      land.flatMap(rings => clipping.intersection(rings.map(ring => denseProject(ring, projection)), rectangle(bounds)));
+    let clipped = geographicLand;
+    if (viewport && insetSource && insetView && insetProjection) {
+      const sourceWindow = rectangle(insetSource), mapWindow = rectangle(insetView);
+      const mainLand = geographicLand.flatMap(rings => clipping.difference(rings, sourceWindow));
+      const projectedMain = projectedPolygons(mainLand, mainProjection, viewport).flatMap(rings => clipping.difference(rings, mapWindow));
+      const insetLand = geographicLand.flatMap(rings => clipping.intersection(rings, sourceWindow));
+      clipped = [...projectedMain, ...projectedPolygons(insetLand, insetProjection, insetView)];
+    } else if (viewport) clipped = projectedPolygons(geographicLand, project, viewport);
     const land: NormalizedGeography['land'] = [];
     for (const rings of clipped) {
       const [outer, ...holes] = rings.map(points => {
@@ -293,7 +329,7 @@ export const naturalEarth: GeographySource<EarthInput> = {
     const constraints: NormalizedGeography['constraints'] = [];
     for (const landmark of config.landmarks) {
       const lonLat = unwrap(landmark.location);
-      if (!contains(config.bounds, lonLat) || !inView(project(lonLat))) throw new Error('Landmark is outside the crop: ' + landmark.id);
+      if (!contains(config.bounds, lonLat) || !inView(lonLat)) throw new Error('Landmark is outside the crop: ' + landmark.id);
       const point = project(lonLat);
       const feature = land.find(({ polygons }) => polygons.some(p =>
         ringContains(p.outer, point) && !p.holes.some(hole => ringContains(hole, point))));
@@ -309,20 +345,28 @@ export const naturalEarth: GeographySource<EarthInput> = {
     for (const { geometry, properties } of features.get('places')!) {
       if (geometry.type !== 'Point') continue;
       const location = unwrap(geometry.coordinates);
-      if (!contains(config.bounds, location) || !inView(project(location))) continue;
+      if (!contains(config.bounds, location) || !inView(location)) continue;
       const { NE_ID, NAME, POP_MAX } = properties;
       if (typeof NE_ID !== 'number' || typeof NAME !== 'string' || !NAME || typeof POP_MAX !== 'number') continue;
       settlements.push({ id: 'ne-' + NE_ID, name: NAME, point: project(location),
         importance: Math.min(1, Math.log10(Math.max(1, POP_MAX)) / 7) });
     }
+    const linearFeature = (key: 'coastline' | 'rivers', kind: 'coastline' | 'river') => {
+      const lines = features.get(key)!;
+      if (!viewport || !insetSource || !insetView || !insetProjection) return cropLines(lines, config.bounds, kind, project, viewport);
+      const main = outsideBox(config.bounds, insetSource).flatMap(source =>
+        outsideBox(viewport, insetView).flatMap(view => cropLines(lines, source, kind, mainProjection, view)));
+      return [...main, ...cropLines(lines, insetSource, kind, insetProjection, insetView)]
+        .map((feature, i) => ({ ...feature, id: kind + '-ne-' + i }));
+    };
     const waterways = [
-      ...cropLines(features.get('coastline')!, config.bounds, 'coastline', project, viewport),
-      ...cropLines(features.get('rivers')!, config.bounds, 'river', project, viewport),
+      ...linearFeature('coastline', 'coastline'),
+      ...linearFeature('rivers', 'river'),
       ...config.protectedWaterways.map(waterway => ({
         id: waterway.id, name: waterway.name, kind: waterway.kind, protected: true,
         points: waterway.coordinates.map(point => {
           const location = unwrap(point);
-          if (!contains(config.bounds, location) || !inView(project(location))) throw new Error('Waterway point lies outside crop: ' + waterway.id);
+          if (!contains(config.bounds, location) || !inView(location)) throw new Error('Waterway point lies outside crop: ' + waterway.id);
           return project(location);
         }),
       })),
@@ -348,7 +392,7 @@ export const naturalEarth: GeographySource<EarthInput> = {
       land, settlements, waterways, constraints, ...(reliefField ? { reliefField } : {}),
       ...(config.navigableWater?.length ? { navigableWater: config.navigableWater.map(point => {
         const location = unwrap(point);
-        if (!contains(config.bounds, location) || !inView(project(location))) throw new Error('Navigable water body anchor lies outside crop: ' + point.join(', '));
+        if (!contains(config.bounds, location) || !inView(location)) throw new Error('Navigable water body anchor lies outside crop: ' + point.join(', '));
         return project(location);
       }) } : {}),
     });

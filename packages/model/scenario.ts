@@ -35,6 +35,9 @@ export const scenarioSchema = z.strictObject({
     capitalName: label.optional(),
     footholds: z.array(foothold).default([]),
     influencePoints: z.array(pointSchema).max(64).optional(),
+    urbanSites: z.array(z.strictObject({ name: label, point: pointSchema,
+      snapDistance: z.number().positive().optional(), required: z.literal(true).optional() }))
+      .max(63).optional(),
   })).min(1),
 }).superRefine(({ countries, strategicPorts }, ctx) => {
   const ids = new Set<string>();
@@ -42,6 +45,10 @@ export const scenarioSchema = z.strictObject({
     const requiredTerritory = country.footholds.reduce((sum, item) => sum + (item.provinces ?? 1), 1);
     if (ids.has(country.id) || country.urban > country.provinces || requiredTerritory > country.provinces) {
       ctx.addIssue({ code: 'custom', path: ['countries', i], message: 'Country IDs and territory/city quotas must be feasible and unique' });
+    }
+    if (country.urbanSites && (country.urbanSites.length >= country.urban
+      || new Set(country.urbanSites.map(site => site.name)).size !== country.urbanSites.length)) {
+      ctx.addIssue({ code: 'custom', path: ['countries', i, 'urbanSites'], message: 'Urban sites must fit the non-capital city quota and have unique names' });
     }
     ids.add(country.id);
   }

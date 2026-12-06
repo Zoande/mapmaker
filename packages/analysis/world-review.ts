@@ -97,7 +97,8 @@ export function previewWorld(world: World, mode: 'political' | 'terrain' = 'poli
       + esc(p.name) + '</text>';
   }).join('');
   const legendY = top + scale * height + 27;
-  const legendColumns = world.countries.length > 6 ? 7 : 6;
+  const longestCountryName = Math.max(...world.countries.map(country => country.name.length));
+  const legendColumns = Math.max(1, Math.min(7, Math.floor(1128 / Math.max(150, 30 + 7.6 * longestCountryName))));
   const legendRows = mode === 'political' ? Math.ceil(world.countries.length / legendColumns) : 1;
   const keyY = legendY + 20 * legendRows;
   const legend = mode === 'political' ? world.countries.map((country, i) => ({

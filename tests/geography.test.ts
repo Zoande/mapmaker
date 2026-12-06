@@ -21,6 +21,13 @@ test('regional azimuthal views invert beyond the orthographic horizon and conser
     assert.ok(distance(view.inverse(projected), point) < 1e-8);
     assert.ok(Math.abs(view.areaAt(projected) - plain.areaAt(plain.forward(point))) < 1e-8);
   }
+  const scaled = geographicProjection({ ...transform, inset: { sourceBounds: [[-95, 19], [-55, 59]],
+    mapBounds: [[0, 0], [2400, 4500]], origin: [5200, 6500], matrix: [[54, -15], [0, -115]],
+  } }, 5935);
+  const site = [-82, 42] as const;
+  const projected = scaled.forward(site);
+  assert.ok(distance(scaled.inverse(projected), site) < 1e-8);
+  assert.ok(scaled.areaAt(projected) > 0);
 });
 
 test('loads original geography, including a hole, and checks its pinned checksum', () => {

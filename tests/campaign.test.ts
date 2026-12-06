@@ -155,6 +155,20 @@ test('declared enclaves reserve their own quotas on a shared landmass', () => {
     countries: [{ ...campaign.countries[0], provinces: 2, urban: 1 }] }), /must be feasible/);
 });
 
+test('named urban sites resolve against the final territorial footprint', () => {
+  const campaign = structuredClone(scenario);
+  const desired = generated.world.provinces.find(province => province.owner === 'westmere' && !province.urban)!;
+  campaign.countries[0].urbanSites = [
+    { name: 'Westmere Market', point: [...desired.anchor], snapDistance: 150, required: true },
+    { name: 'Off-map Site', point: [-50, -50], snapDistance: 1 },
+  ];
+  const work = generalize(geography, policy);
+  const result = partition(geography, campaign, work, 24);
+  assert.ok(result.provinces.some(province => province.country === 'westmere' && province.urban && province.name === 'Westmere Market'));
+  assert.deepEqual(result.unplacedUrbanSites, [{ owner: 'westmere', name: 'Off-map Site' }]);
+  assert.equal(result.provinces.filter(province => province.country === 'westmere' && province.urban).length, 5);
+});
+
 test('route verification sees a crossed cell even when a segment only grazes a corner', () => {
   const grid = new Grid({ width: 10, height: 10, columns: 10, rows: 10, wrapX: false });
   const allowed = (point: readonly [number, number]) => grid.at(point) !== grid.cell(1, 0);

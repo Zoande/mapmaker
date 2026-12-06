@@ -79,6 +79,7 @@ export function generateWorld(g: NormalizedGeography, policy: IslandPolicy, scen
     world, islands: geo.report, validation: result,
     diagnostics: {
       method: scenario.partition, boundaryFallback: vector.fallback, countryRepair, provinceRepair,
+      ...(design.unplacedUrbanSites.length ? { unplacedUrbanSites: design.unplacedUrbanSites } : {}),
       targetCells: targets.slice(1), availableSeaPaths: movement.availableSeaPaths, alternateRoutes: movement.alternateRoutes,
     },
   };

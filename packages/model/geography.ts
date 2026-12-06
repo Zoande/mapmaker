@@ -35,15 +35,22 @@ export const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) 
   }
 });
 
+const chartBounds = z.tuple([pointSchema, pointSchema]).refine(([min, max]) =>
+  min[0] < max[0] && min[1] < max[1], 'Chart bounds must increase on both axes');
+const chartMatrix = z.tuple([pointSchema, pointSchema]).refine(([[a,b],[c,d]]) => a * d - b * c < -1e-6,
+  'Projection matrix must be invertible and flip north into map Y');
+
 export const azimuthalProjectionSchema = z.strictObject({
   kind: z.literal('azimuthal-compromise'),
   center: z.tuple([z.number().gte(-180).lte(180), z.number().gt(-90).lt(90)]),
   origin: pointSchema,
-  matrix: z.tuple([pointSchema, pointSchema]).refine(([[a,b],[c,d]]) => a * d - b * c < -1e-6,
-    'Projection matrix must be invertible and flip north into map Y'),
+  matrix: chartMatrix,
   orthographicWeight: z.number().min(0).max(0.5),
   northingOffsets: z.array(pointSchema).min(2).max(16)
     .refine(stops => stops.every(([x], i) => i === 0 || x > stops[i - 1][0]), 'Northing stops must increase in X').optional(),
+  inset: z.strictObject({
+    sourceBounds: chartBounds, mapBounds: chartBounds, origin: pointSchema, matrix: chartMatrix,
+  }).optional(),
 });
 
 export const manifestSchema = z.strictObject({

@@ -26,6 +26,7 @@ export const islandPolicySchema = z.strictObject({
   minNavigableChannelWidth: oddWidth.default(1),
   channelSubsamples: z.int().min(3).max(25).optional(),
   maxChannelLandCellsPerLeg: z.int().min(1).max(100).optional(),
+  omitNarrowLandFragments: z.literal(true).optional(),
   allowDecorativeIslands: z.literal(false).default(false),
 }).superRefine((policy, ctx) => {
   const regions = new Set<string>();
@@ -320,6 +321,15 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     }
   }
   const provisional = Int32Array.from(sourceOrdinals);
+  // Bits smaller than the protected footprint will never be retained as
+  // independent land. They can otherwise block enlargement of a nearby
+  // required island on a different alignment of the same working grid.
+  const unusable = new Set(candidates.filter(candidate => !requiredComponents.has(candidate.ordinal)
+    && !candidate.boundary && candidate.anchor < 0 && candidate.sourceCells < policy.minPlayableFootprint ** 2
+    && componentArea.get(candidate.ordinal)! < policy.ordinaryIslandArea).map(candidate => candidate.ordinal));
+  for (const candidate of candidates) if (unusable.has(candidate.ordinal)) {
+    for (const cell of candidate.cells) provisional[cell] = 0;
+  }
   const optional: Candidate[] = [];
   for (const candidate of candidates) {
     const isRequired = requiredComponents.has(candidate.ordinal);
@@ -341,7 +351,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       continue;
     }
     if (isRequired && candidate.anchor < 0) {
-      if (!enlarge(grid, candidate, provisional, sourceOrdinals, policy)) {
+      if (!enlarge(grid, candidate, provisional, sourceOrdinals, unusable, policy)) {
         throw new Error('Required island ' + candidate.id + ' cannot fit ' + policy.minPlayableFootprint + '×'
           + policy.minPlayableFootprint + ' cells within the enlargement limit');
       }
@@ -349,10 +359,10 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     }
     if (isRequired || ordinary) {
       if (candidate.anchor < 0) {
-        if (sourceArea >= policy.ordinaryIslandArea) {
+        if (sourceArea >= policy.ordinaryIslandArea && !policy.omitNarrowLandFragments) {
           throw new Error('Ordinary landmass lacks a playable footprint: ' + candidate.id);
         }
-        candidate.reason = 'Crop-edge fragment below minimum interior footprint';
+        candidate.reason = 'Land fragment below minimum interior footprint';
         continue;
       }
       candidate.policy = isRequired ? 'required' : 'ordinary-land';
@@ -446,7 +456,9 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
   return { grid, source, sourceOrdinals, land, retained, finalWater, report, componentArea };
 }
 
-function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, source: Int32Array, policy: IslandPolicy) {
+function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, source: Int32Array,
+  unusable: ReadonlySet<number>, policy: IslandPolicy,
+) {
   const limit = Math.floor(candidate.cells.length * (policy.maxEnlargementRatio - 1));
   if (limit < 1) return false;
   const width = policy.minPlayableFootprint;
@@ -469,7 +481,8 @@ function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, sour
       if (provisional[cell] || grid.atBoundary(cell)) return false;
       let touchesAnother = false;
       grid.neighbors(cell, next => {
-        if (source[next] && source[next] !== candidate.ordinal || provisional[next] && provisional[next] !== candidate.ordinal) touchesAnother = true;
+        if (source[next] && source[next] !== candidate.ordinal && !unusable.has(source[next])
+          || provisional[next] && provisional[next] !== candidate.ordinal) touchesAnother = true;
       });
       if (touchesAnother) return false;
       additions.push(cell);

@@ -5,8 +5,35 @@ import type { manifestSchema } from './geography.js';
 export const radians = Math.PI / 180;
 export const authalicRadiusKm = 6371.0072;
 type Transform = NonNullable<z.infer<typeof manifestSchema>['coordinateReference']['geographicTransform']>;
+interface Projection {
+  forward(point: Point): [number, number];
+  inverse(point: Point): [number, number];
+  areaAt(point: Point): number;
+}
 
-export function geographicProjection(transform: Transform, width: number) {
+export const pointInChart = (p: Point, [min, max]: readonly [Point, Point]) =>
+  p[0] >= min[0] && p[0] <= max[0] && p[1] >= min[1] && p[1] <= max[1];
+
+export function affineChart([x0, y0]: Point, [[a, b], [c, d]]: readonly [Point, Point]) {
+  const det = a * d - b * c;
+  const inverse = ([x, y]: Point): [number, number] =>
+    [(d * (x - x0) - b * (y - y0)) / det, (a * (y - y0) - c * (x - x0)) / det];
+  return {
+    forward: ([lon, lat]: Point): [number, number] => [x0 + a * lon + b * lat, y0 + c * lon + d * lat],
+    inverse,
+    areaAt: (point: Point) => (authalicRadiusKm * radians) ** 2 * Math.cos(inverse(point)[1] * radians) / Math.abs(det),
+  };
+}
+
+function interpolateStops(stops: readonly Point[], value: number) {
+  const right = stops.findIndex(([stop]) => stop >= value);
+  if (right <= 0) return stops[right === 0 ? 0 : stops.length - 1][1];
+  const [[first, low], [last, high]] = [stops[right - 1], stops[right]];
+  const t = (value - first) / (last - first);
+  return low + (high - low) * t * t * (3 - 2 * t);
+}
+
+export function geographicProjection(transform: Transform, width: number): Projection {
   if (transform.kind === 'cylindrical-equal-area') {
     const parallel = Math.cos(transform.standardParallel * radians);
     const longitudeScale = authalicRadiusKm * radians * parallel / transform.kmPerMapUnit;
@@ -25,20 +52,23 @@ export function geographicProjection(transform: Transform, width: number) {
       areaAt: () => transform.kmPerMapUnit ** 2 / (transform.heightScale ?? 1),
     };
   }
+  if (transform.inset) {
+    const { inset } = transform;
+    const main = geographicProjection({ ...transform, inset: undefined }, width);
+    const chart = affineChart(inset.origin, inset.matrix);
+    return {
+      forward: (point: Point) => (pointInChart(point, inset.sourceBounds) ? chart : main).forward(point),
+      inverse: (point: Point) => (pointInChart(point, inset.mapBounds) ? chart : main).inverse(point),
+      areaAt: (point: Point) => (pointInChart(point, inset.mapBounds) ? chart : main).areaAt(point),
+    };
+  }
   const { center: [longitude, latitude], origin: [x0, y0], matrix: [[a, b], [c, d]], orthographicWeight: weight } = transform;
   const poleSin = Math.sin(latitude * radians), poleCos = Math.cos(latitude * radians);
   const determinant = a * d - b * c;
   const radius = (angle: number) => weight * Math.sin(angle) + (1 - weight) * angle;
   const stops = transform.northingOffsets;
   // A northing offset by easting is invertible and has unit area determinant.
-  const northingOffset = (x: number) => {
-    if (!stops) return 0;
-    const right = stops.findIndex(([stop]) => stop >= x);
-    if (right <= 0) return stops[right === 0 ? 0 : stops.length - 1][1];
-    const [[first, low], [last, high]] = [stops[right - 1], stops[right]];
-    const t = (x - first) / (last - first);
-    return low + (high - low) * t * t * (3 - 2 * t);
-  };
+  const northingOffset = (x: number) => stops ? interpolateStops(stops, x) : 0;
   const radialDistance = ([x, y]: Point) => {
     const relativeY = y - y0 - northingOffset(x);
     const east = (d * (x - x0) - b * relativeY) / determinant;
@@ -64,7 +94,8 @@ export function geographicProjection(transform: Transform, width: number) {
       const along = Math.hypot(eastward, northward);
       const scale = along > 1e-12 ? radius(Math.atan2(along, poleSin * sin + poleCos * cos * Math.cos(delta))) / along : 1;
       const x = x0 + scale * (a * eastward + b * northward);
-      return [x, y0 + scale * (c * eastward + d * northward) + northingOffset(x)];
+      const y = y0 + scale * (c * eastward + d * northward) + northingOffset(x);
+      return [x, y];
     },
     inverse: (point: Point): [number, number] => {
       const { east, north, distance } = radialDistance(point);
