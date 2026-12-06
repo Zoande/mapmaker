@@ -44,6 +44,18 @@ test('enlargement is bounded, preserves access, and required/excluded conflicts 
   assert.throws(() => generalize(g, { ...policy, maxEnlargementRatio: 9 }), /vanishes/);
 });
 
+test('a tiny required island can enlarge away from nearby source land', () => {
+  const g = structuredClone(original);
+  g.land = [box('outpost', 74, 34, 76, 35), box('north-rock', 76, 32, 77, 33), box('south-rock', 74, 36, 75, 37)];
+  g.constraints = [{ featureId: 'outpost', policy: 'require', strength: 'hard', reason: 'Inhabited outpost' }];
+  const { grid, land, report } = generalize(g, { ...policy, maxEnlargementRatio: 5 });
+  const outpost = report.components.find(component => component.features.includes('outpost'))!;
+  assert.equal(outpost.sourceArea, 2);
+  assert.equal(outpost.playableArea, 10);
+  assert.equal(land[grid.at([76.5, 32.5])], 0);
+  assert.equal(land[grid.at([74.5, 36.5])], 0);
+});
+
 test('water-path cluster caps prevent archipelago saturation and do not link through a mainland barrier', () => {
   const g = structuredClone(original);
   g.land = [box('barrier', 48, 0, 52, 60)];

@@ -451,7 +451,16 @@ function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, sour
   if (limit < 1) return false;
   const width = policy.minPlayableFootprint;
   const origin = centerOf(grid, candidate.cells);
-  const centers = [...candidate.cells].sort((a, b) => grid.distance(grid.point(a), origin) - grid.distance(grid.point(b), origin) || a - b);
+  const radius = (width - 1) / 2;
+  const possibleCenters = new Set(candidate.cells);
+  for (const cell of candidate.cells) {
+    const column = cell % grid.spec.columns, row = Math.floor(cell / grid.spec.columns);
+    for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+      const next = grid.cell(column + dx, row + dy);
+      if (next >= 0 && !provisional[next]) possibleCenters.add(next);
+    }
+  }
+  const centers = [...possibleCenters].sort((a, b) => grid.distance(grid.point(a), origin) - grid.distance(grid.point(b), origin) || a - b);
   let best: { center: number; added: number[] } | undefined;
   for (const center of centers) {
     const additions: number[] = [];

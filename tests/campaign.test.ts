@@ -5,7 +5,8 @@ import { normalizedGeographySchema } from '../packages/model/geography.js';
 import { scenarioSchema } from '../packages/model/scenario.js';
 import { worldSchema } from '../packages/model/world.js';
 import { canonicalJson, sha256 } from '../packages/model/serialization.js';
-import { islandPolicySchema } from '../packages/core/islands.js';
+import { generalize, islandPolicySchema } from '../packages/core/islands.js';
+import { partition } from '../packages/core/partition.js';
 import { generateWorld } from '../packages/core/world.js';
 import { paintWorld, validateWorld, worldGrid } from '../packages/core/world-validation.js';
 import { exportIronfronts } from '../packages/exporters/ironfronts.js';
@@ -138,6 +139,20 @@ test('frontier sea routing retains a connected maritime campaign with economic c
       .reduce((sum, province) => sum + province.population, 0);
     assert.ok(Math.abs(population - 2_250_000) < country.provinceQuota);
   }
+});
+
+test('declared enclaves reserve their own quotas on a shared landmass', () => {
+  const campaign = structuredClone(scenario);
+  const island = { ...policy, optionalSmallIslandBudget: 0 };
+  campaign.countries[0].footholds = [{ point: [1310, 435], feature: 'eld-mainland', snapDistance: 120, enclave: true, provinces: 2 }];
+  const { territories, provinces } = partition(geography, campaign, generalize(geography, island), 24);
+  const owned = territories.filter(territory => territory.country.id === 'westmere');
+  const enclave = owned.find(territory => !territory.primary && territory.reservedQuota === 2)!;
+  assert.equal(enclave.component, owned.find(territory => territory.primary)!.component);
+  assert.equal(provinces.filter(province => province.territory === enclave.label).length, 2);
+  assert.equal(provinces.filter(province => province.country === 'westmere').length, 16);
+  assert.throws(() => scenarioSchema.parse({ ...campaign,
+    countries: [{ ...campaign.countries[0], provinces: 2, urban: 1 }] }), /must be feasible/);
 });
 
 test('route verification sees a crossed cell even when a segment only grazes a corner', () => {

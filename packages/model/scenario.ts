@@ -7,7 +7,7 @@ const odd = z.int().min(1).max(9).refine(n => n % 2 === 1, 'Expected odd footpri
 const location = z.strictObject({
   point: pointSchema, feature: idSchema.optional(), snapDistance: z.number().nonnegative().optional(),
 });
-const foothold = location.extend({ enclave: z.literal(true).optional() });
+const foothold = location.extend({ enclave: z.literal(true).optional(), provinces: quota.optional() });
 export const scenarioSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: idSchema,
@@ -39,7 +39,8 @@ export const scenarioSchema = z.strictObject({
 }).superRefine(({ countries, strategicPorts }, ctx) => {
   const ids = new Set<string>();
   for (const [i, country] of countries.entries()) {
-    if (ids.has(country.id) || country.urban > country.provinces || country.footholds.length >= country.provinces) {
+    const requiredTerritory = country.footholds.reduce((sum, item) => sum + (item.provinces ?? 1), 1);
+    if (ids.has(country.id) || country.urban > country.provinces || requiredTerritory > country.provinces) {
       ctx.addIssue({ code: 'custom', path: ['countries', i], message: 'Country IDs and territory/city quotas must be feasible and unique' });
     }
     ids.add(country.id);

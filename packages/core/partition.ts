@@ -125,6 +125,7 @@ interface Territory {
   seed: number;
   primary: boolean;
   quota: number;
+  reservedQuota?: number;
   cells: number[];
 }
 
@@ -155,18 +156,18 @@ function allocateQuotas(territories: Territory[], geography: Geography, smallFoo
     const automatic = new Set(geography.retained.filter(component =>
       component.policy === 'optional' || component.policy === 'archipelago-representative'
       || smallFootholdArea !== undefined && geography.componentArea.get(component.ordinal)! <= smallFootholdArea).map(component => component.ordinal));
-    const sizes = pieces.map(piece => automatic.has(piece.component) && !piece.primary ? 0
+    const sizes = pieces.map(piece => piece.reservedQuota || automatic.has(piece.component) && !piece.primary ? 0
       : Math.sqrt(cellCount.get(piece.component)! / perComponent.get(piece.component)!));
     const total = sizes.reduce((sum, size) => sum + size, 0);
-    const left = country.provinces - pieces.length;
+    const left = country.provinces - pieces.reduce((sum, piece) => sum + (piece.reservedQuota ?? 1), 0);
     if (left < 0) throw new Error('Country ' + country.id + ' has more connected territories than its province quota');
     const allocated = sizes.map(size => total > 0 ? left * size / total : 0);
     let used = 0;
     for (const [i, piece] of pieces.entries()) {
-      piece.quota = 1 + Math.floor(allocated[i]);
+      piece.quota = (piece.reservedQuota ?? 1) + Math.floor(allocated[i]);
       used += piece.quota;
     }
-    const remainderOrder = pieces.map((piece, i) => ({ piece, rank: allocated[i] % 1, size: sizes[i] }))
+    const remainderOrder = pieces.map((piece, i) => ({ piece, rank: allocated[i] % 1, size: sizes[i] })).filter(({ piece }) => !piece.reservedQuota)
       .sort((a, b) => b.rank - a.rank || b.size - a.size || a.piece.label - b.piece.label);
     for (let i = 0; i < country.provinces - used; i++) remainderOrder[i].piece.quota++;
   }
@@ -180,6 +181,7 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
   const countryClaims = new Map<string, number>();
   for (const country of scenario.countries) {
     for (const [i, location] of [country.capital, ...country.footholds].entries()) {
+      const foothold = i > 0 ? country.footholds[i - 1] : undefined;
       const wanted = resolvePoint(g, scenario, location.point);
       const direct = land[grid.at(wanted)];
       const feature = location.feature;
@@ -192,11 +194,12 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
       const seed = findAnchor(grid, wanted, location.snapDistance ?? scenario.maxCountrySnapDistance, fit, candidates);
       if (seed < 0) throw new Error('No safe core for ' + country.id + ' near ' + location.point.join(', '));
       const component = land[seed];
-      if (!('enclave' in location && location.enclave) && territories.some(t => t.country.id === country.id && t.component === component)) {
+      if (!foothold?.enclave && territories.some(t => t.country.id === country.id && t.component === component)) {
         throw new Error('Duplicate country core on the same connected land: ' + country.id);
       }
-      territories.push({ label: territories.length + 1, country, component, seed, primary: i === 0, quota: 0, cells: [] });
-      countryClaims.set(country.id, (countryClaims.get(country.id) ?? 0) + 1);
+      const reservedQuota = foothold?.provinces;
+      territories.push({ label: territories.length + 1, country, component, seed, primary: i === 0, quota: 0, reservedQuota, cells: [] });
+      countryClaims.set(country.id, (countryClaims.get(country.id) ?? 0) + (reservedQuota ?? 1));
       claims.add(component);
       grid.fits(seed, size, cell => { used[cell] = 1; return true; });
     }
