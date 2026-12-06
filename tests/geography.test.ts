@@ -6,6 +6,7 @@ import { azimuthalProjectionSchema, syntheticSource } from '../packages/model/ge
 import { geographicProjection } from '../packages/model/projection.js';
 import { canonicalJson, sha256 } from '../packages/model/serialization.js';
 import { classifyRaster } from '../packages/ironfronts/reference-raster.js';
+import { nearestControlIndex } from '../packages/core/nearest-control.js';
 
 const fixture = syntheticSource.normalize(JSON.parse(await readFile('fixtures/island-theatre.json', 'utf8')));
 
@@ -37,6 +38,22 @@ test('loads original geography, including a hole, and checks its pinned checksum
   const periodic = structuredClone(fixture);
   periodic.manifest.topology = 'periodic-x';
   assert.equal(syntheticSource.normalize(periodic).manifest.topology, 'periodic-x');
+});
+
+test('equidistant world coordinates wrap longitude and report geographic area by latitude', () => {
+  const projection = geographicProjection({ kind: 'cylindrical-equidistant', west: -165, north: 87,
+    longitudeSpan: 360, unitsPerDegreeY: 50 }, 14400);
+  assert.deepEqual(projection.forward([-170, 45]), projection.forward([190, 45]));
+  assert.deepEqual(projection.inverse(projection.forward([190, 45])), [190, 45]);
+  assert.ok(projection.areaAt(projection.forward([0, 75])) < projection.areaAt(projection.forward([0, 30])));
+});
+
+test('indexed periodic territories resolve near the seam and use authored order for exact ties', () => {
+  const nearest = nearestControlIndex([{ point: [98, 12], label: 1 }, { point: [4, 12], label: 2 },
+    { point: [51, 12], label: 3 }], 100);
+  assert.deepEqual(nearest([0, 12]), { label: 1, distance: 2 });
+  assert.deepEqual(nearest([1, 12]), { label: 1, distance: 3 });
+  assert.deepEqual(nearest([49, 12]), { label: 3, distance: 2 });
 });
 
 test('rejects unsupported version, extent, malformed rings, invalid holes and hard constraint conflicts', () => {

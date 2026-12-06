@@ -7,6 +7,7 @@ import type { Grid } from './grid.js';
 import { elevationSampler } from './elevation.js';
 import { distanceSteps, modulo } from './grid.js';
 import { geographicProjection } from '../model/projection.js';
+import { nearestControlIndex } from './nearest-control.js';
 
 type Geography = ReturnType<typeof generalize>;
 type Country = Scenario['countries'][number];
@@ -187,11 +188,14 @@ function territoryCores(g: NormalizedGeography, scenario: Scenario, work: Geogra
       const feature = location.feature;
       const possible = feature ? retained.filter(component => component.features.includes(feature))
         : direct ? retained.filter(component => component.ordinal === direct) : retained;
-      const candidates = possible.flatMap(component => component.cells);
+      const candidates = possible.length === 1 ? possible[0].cells : possible.flatMap(component => component.cells);
       const size = scenario.provinceFootprint;
       const fit = (cell: number) => Boolean(land[cell]) && (!feature || possible.some(component => component.ordinal === land[cell]))
         && grid.fits(cell, size, next => land[cell] === land[next] && !used[next]);
-      const seed = findAnchor(grid, wanted, location.snapDistance ?? scenario.maxCountrySnapDistance, fit, candidates);
+      const snapDistance = location.snapDistance ?? scenario.maxCountrySnapDistance;
+      const reserved = possible.length === 1 ? possible[0].reservedCenters?.[0] : undefined;
+      const seed = reserved !== undefined && fit(reserved) && grid.distance(wanted, grid.point(reserved)) <= snapDistance
+        ? reserved : findAnchor(grid, wanted, snapDistance, fit, candidates);
       if (seed < 0) throw new Error('No safe core for ' + country.id + ' near ' + location.point.join(', '));
       const component = land[seed];
       if (!foothold?.enclave && territories.some(t => t.country.id === country.id && t.component === component)) {
@@ -245,7 +249,7 @@ function territorialInfluence(g: NormalizedGeography, scenario: Scenario, work: 
   const missing: string[] = [];
   for (const country of scenario.countries) {
     const components = retained.filter(part => claimed.has(country.id + ':' + part.ordinal));
-    const cells = components.flatMap(part => part.cells);
+    const cells = components.length === 1 ? components[0].cells : components.flatMap(part => part.cells);
     const points = [...(country.influencePoints ?? []).map(point => ({ point, required: true })),
       ...(country.urbanSites ?? [])];
     for (const { point: location, required } of points) {
@@ -276,8 +280,15 @@ function territorialInfluence(g: NormalizedGeography, scenario: Scenario, work: 
   for (const part of retained) {
     const local = byComponent.get(part.ordinal)!;
     if (local.every(control => control.label === local[0].label)) continue;
+    const indexed = local.length > 512 ? nearestControlIndex(local, grid.spec.wrapX ? grid.spec.width : undefined) : undefined;
     for (const cell of part.cells) {
       const point = grid.point(cell);
+      if (indexed) {
+        const result = indexed(point);
+        classification[cell] = result.label;
+        nearest[cell] = result.distance;
+        continue;
+      }
       let distance = Infinity;
       for (const control of local) {
         const candidate = grid.distance(point, control.point);
@@ -371,6 +382,7 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
   const locked = new Uint8Array(grid.size);
   const unplacedUrbanSites: { owner: string; name: string }[] = [];
   const provinceStream = stream(seed, 'province-seeds');
+  const landByOrdinal = new Map(work.retained.map(component => [component.ordinal, component]));
   for (const country of scenario.countries) {
     const pieces = territories.filter(t => t.country.id === country.id).sort((a, b) => Number(b.primary) - Number(a.primary) || b.quota - a.quota);
     const pinned = pinnedUrbanSeats(g, scenario, grid, country, pieces, countries.labels, unplacedUrbanSites);
@@ -385,6 +397,7 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
       const urbanHere = Math.min(urbanLeft - remainingPinned, piece.quota);
       urbanLeft -= urbanHere;
       const selections: number[] = [];
+      const reserved = landByOrdinal.get(piece.component)?.reservedCenters;
       const names = new Set<string>();
       const siteCells = new Map<number, { name: string; importance: number }>();
       const fits = (cell: number) => grid.fits(cell, scenario.provinceFootprint,
@@ -401,7 +414,7 @@ export function partition(g: NormalizedGeography, scenario: Scenario, work: Geog
       for (let i = 0; i < piece.quota; i++) {
         const urban = i < urbanHere;
         const seat = seats[i - Number(piece.primary)];
-        let cell = seat?.cell ?? (i === 0 ? piece.seed : -1);
+        let cell = seat?.cell ?? (i === 0 ? piece.seed : reserved?.[i] ?? -1);
         if (cell < 0 || !fits(cell)) {
           let best = -Infinity;
           for (const [ci, candidate] of eligible.entries()) {

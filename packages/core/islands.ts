@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { idSchema, pointSchema } from '../model/geography.js';
 import type { NormalizedGeography } from '../model/geography.js';
+import { ringContains } from '../model/geometry.js';
 import type { Point } from '../model/geometry.js';
 import { distribution, histogram } from '../analysis/statistics.js';
 import { components, distanceSteps, Grid } from './grid.js';
@@ -21,8 +22,11 @@ export const islandPolicySchema = z.strictObject({
     id: idSchema, min: pointSchema, max: pointSchema, budget: count,
   })).default([]),
   requiredFeatures: z.array(idSchema).default([]),
+  requiredFeatureFootprints: z.record(idSchema, oddWidth).optional(),
+  requiredFeatureProvinceCounts: z.record(idSchema, z.int().min(2).max(8)).optional(),
+  preserveSubcellRequiredIslands: z.literal(true).optional(),
   excludedFeatures: z.array(idSchema).default([]),
-  maxEnlargementRatio: z.number().min(1).max(25).default(1),
+  maxEnlargementRatio: z.number().min(1).max(100).default(1),
   minNavigableChannelWidth: oddWidth.default(1),
   channelSubsamples: z.int().min(3).max(25).optional(),
   maxChannelLandCellsPerLeg: z.int().min(1).max(100).optional(),
@@ -141,6 +145,7 @@ interface Candidate {
   boundary: boolean;
   waterBodies: Set<number>;
   anchor: number;
+  reservedCenters?: number[];
   extent: [number, number];
   score: number;
   settlementCount: number;
@@ -210,6 +215,23 @@ function centerOf(grid: Grid, cells: readonly number[]) {
 export function generalize(geography: NormalizedGeography, policy: IslandPolicy) {
   const grid = geographyGrid(geography);
   const source = paintSource(geography, grid);
+  const required = new Set([...policy.requiredFeatures, ...geography.constraints
+    .filter(rule => rule.strength === 'hard' && rule.policy === 'require').map(rule => rule.featureId)]);
+  const subcellRepresentations: string[] = [];
+  if (policy.preserveSubcellRequiredIslands) {
+    const sampled = new Set(source);
+    for (const [index, feature] of geography.land.entries()) {
+      const { landmark, id } = feature;
+      if (!required.has(id) || sampled.has(index + 1) || !landmark || !feature.polygons.some(polygon =>
+        ringContains(polygon.outer, landmark) && !polygon.holes.some(hole => ringContains(hole, landmark)))) continue;
+      const cell = grid.at(landmark);
+      if (cell < 0 || grid.atBoundary(cell) || !grid.fits(cell, 3, next => !source[next])) {
+        throw new Error('Required subcell island cannot be represented separately from nearby land: ' + id);
+      }
+      source[cell] = index + 1;
+      subcellRepresentations.push(id);
+    }
+  }
   const channelCorrections = resolveSubcellChannels(grid, source, geography, policy.channelSubsamples ?? 0,
     policy.maxChannelLandCellsPerLeg ?? 12);
   const water = hydrography(grid, source, geography.navigableWater);
@@ -217,14 +239,12 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
   const land = new Int32Array(grid.size);
   const transform = geography.manifest.coordinateReference.geographicTransform;
   const projection = transform ? geographicProjection(transform, grid.spec.width) : undefined;
-  const variableArea = transform?.kind === 'azimuthal-compromise';
+  const variableArea = transform && transform.kind !== 'cylindrical-equal-area';
   const cellArea = transform?.kind === 'cylindrical-equal-area'
     ? grid.dx * grid.dy * transform.kmPerMapUnit ** 2 / (transform.heightScale ?? 1) : grid.dx * grid.dy;
   const areaAt = (cell: number) => variableArea ? cellArea * projection!.areaAt(grid.point(cell)) : cellArea;
   const areaUnit = transform ? 'km² (projection-adjusted cell estimate)' : 'map units²';
   const componentArea = new Map<number, number>();
-  const required = new Set([...policy.requiredFeatures, ...geography.constraints
-    .filter(rule => rule.strength === 'hard' && rule.policy === 'require').map(rule => rule.featureId)]);
   const excluded = new Set([...policy.excludedFeatures, ...geography.constraints
     .filter(rule => rule.strength === 'hard' && rule.policy === 'exclude').map(rule => rule.featureId)]);
   const known = new Set(geography.land.map(feature => feature.id));
@@ -308,12 +328,19 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     }
     return nearest ?? direct;
   };
-  const requiredComponents = new Set<number>();
+  const requiredComponents = new Map<number, number>();
+  const requiredSlots = new Map<number, number>();
+  for (const id of [...Object.keys(policy.requiredFeatureFootprints ?? {}), ...Object.keys(policy.requiredFeatureProvinceCounts ?? {})]) {
+    if (!required.has(id)) throw new Error('An island footprint override requires a required feature: ' + id);
+  }
   for (const id of required) {
     const feature = geography.land.find(item => item.id === id)!;
     const preferred = preferredPiece(id, feature.landmark);
     if (!preferred) throw new Error('Required land feature ' + id + ' vanishes or lacks matching land near its landmark at the working resolution');
-    requiredComponents.add(preferred.ordinal);
+    const footprint = policy.requiredFeatureFootprints?.[id] ?? policy.minPlayableFootprint;
+    requiredComponents.set(preferred.ordinal, Math.max(requiredComponents.get(preferred.ordinal) ?? policy.minPlayableFootprint, footprint));
+    const count = policy.requiredFeatureProvinceCounts?.[id];
+    if (count) requiredSlots.set(preferred.ordinal, Math.max(count, requiredSlots.get(preferred.ordinal) ?? 0));
   }
   for (const feature of geography.land.filter(item => item.landmark)) {
     const preferred = preferredPiece(feature.id, feature.landmark)?.ordinal;
@@ -356,12 +383,19 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
       candidate.reason = 'Island lies in enclosed water';
       continue;
     }
-    if (isRequired && candidate.anchor < 0) {
-      if (!enlarge(grid, candidate, provisional, sourceOrdinals, unusable, policy)) {
-        throw new Error('Required island ' + candidate.id + ' cannot fit ' + policy.minPlayableFootprint + '×'
-          + policy.minPlayableFootprint + ' cells within the enlargement limit');
+    if (isRequired) {
+      const width = requiredComponents.get(candidate.ordinal)!;
+      const slots = requiredSlots.get(candidate.ordinal) ?? 1;
+      if (width > policy.minPlayableFootprint) {
+        candidate.anchor = candidate.cells.find(cell => grid.fits(cell, width, next => provisional[next] === candidate.ordinal)) ?? -1;
       }
-      verifyChannels(grid, provisional, geography, policy.minNavigableChannelWidth);
+      if (candidate.anchor < 0 || slots > 1) {
+        if (!enlarge(grid, candidate, provisional, sourceOrdinals, unusable, policy, width, slots)) {
+          throw new Error('Required island ' + candidate.id + ' cannot fit ' + width + '×' + width + ' cells'
+            + (slots > 1 ? ' for ' + slots + ' provinces' : '') + ' within the enlargement limit');
+        }
+        verifyChannels(grid, provisional, geography, policy.minNavigableChannelWidth);
+      }
     }
     if (isRequired || ordinary) {
       if (candidate.anchor < 0) {
@@ -446,6 +480,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     optionalBudgetUsed: used, absentFeatures: unrepresented,
     protectedWaterways: { source: before, playable: after },
     ...(channelCorrections.length ? { channelCorrections } : {}),
+    ...(subcellRepresentations.length ? { subcellRepresentations } : {}),
     sourceArea: candidates.reduce((sum, c) => sum + componentArea.get(c.ordinal)!, 0),
     playableArea: retained.reduce((sum, c) => sum + playableArea(c), 0),
     retainedAreas: distribution(retained.map(playableArea)),
@@ -463,45 +498,55 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
 }
 
 function enlarge(grid: Grid, candidate: Candidate, provisional: Int32Array, source: Int32Array,
-  unusable: ReadonlySet<number>, policy: IslandPolicy,
+  unusable: ReadonlySet<number>, policy: IslandPolicy, width: number, slots: number,
 ) {
-  const limit = Math.floor(candidate.cells.length * (policy.maxEnlargementRatio - 1));
-  if (limit < 1) return false;
-  const width = policy.minPlayableFootprint;
+  let limit = Math.floor(candidate.cells.length * (policy.maxEnlargementRatio - 1));
+  if (limit < 1 && slots === 1) return false;
   const origin = centerOf(grid, candidate.cells);
-  const radius = (width - 1) / 2;
-  const possibleCenters = new Set(candidate.cells);
-  for (const cell of candidate.cells) {
-    const column = cell % grid.spec.columns, row = Math.floor(cell / grid.spec.columns);
-    for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
-      const next = grid.cell(column + dx, row + dy);
-      if (next >= 0 && !provisional[next]) possibleCenters.add(next);
+  const reserved = new Set<number>();
+  const booked: number[] = [];
+  for (let slot = 0; slot < slots; slot++) {
+    const radius = (width - 1) / 2 + Number(slot > 0);
+    const possibleCenters = new Set(candidate.cells);
+    for (const cell of candidate.cells) {
+      const column = cell % grid.spec.columns, row = Math.floor(cell / grid.spec.columns);
+      for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+        const next = grid.cell(column + dx, row + dy);
+        if (next >= 0 && !provisional[next]) possibleCenters.add(next);
+      }
     }
-  }
-  const centers = [...possibleCenters].sort((a, b) => grid.distance(grid.point(a), origin) - grid.distance(grid.point(b), origin) || a - b);
-  let best: { center: number; added: number[] } | undefined;
-  for (const center of centers) {
-    const additions: number[] = [];
-    const valid = grid.fits(center, width, cell => {
-      if (provisional[cell] === candidate.ordinal) return true;
-      if (provisional[cell] || grid.atBoundary(cell)) return false;
-      let touchesAnother = false;
-      grid.neighbors(cell, next => {
-        if (source[next] && source[next] !== candidate.ordinal && !unusable.has(source[next])
-          || provisional[next] && provisional[next] !== candidate.ordinal) touchesAnother = true;
+    const centers = [...possibleCenters].sort((a, b) => grid.distance(grid.point(a), origin) - grid.distance(grid.point(b), origin) || a - b);
+    let best: { center: number; added: number[] } | undefined;
+    for (const center of centers) {
+      const additions: number[] = [];
+      let touchesLand = false;
+      const valid = grid.fits(center, width, cell => {
+        if (reserved.has(cell)) return false;
+        if (provisional[cell] === candidate.ordinal) { touchesLand = true; return true; }
+        if (provisional[cell] || grid.atBoundary(cell)) return false;
+        let touchesAnother = false;
+        grid.neighbors(cell, next => {
+          if (provisional[next] === candidate.ordinal) touchesLand = true;
+          if (source[next] && source[next] !== candidate.ordinal && !unusable.has(source[next])
+            || provisional[next] && provisional[next] !== candidate.ordinal) touchesAnother = true;
+        });
+        if (touchesAnother) return false;
+        additions.push(cell);
+        return additions.length <= limit;
       });
-      if (touchesAnother) return false;
-      additions.push(cell);
-      return additions.length <= limit;
-    });
-    if (valid && (!best || additions.length < best.added.length)) best = { center, added: additions };
+      if (valid && touchesLand && (!best || additions.length < best.added.length)) best = { center, added: additions };
+    }
+    if (!best) return false;
+    for (const cell of best.added) {
+      provisional[cell] = candidate.ordinal;
+      candidate.cells.push(cell);
+    }
+    limit -= best.added.length;
+    booked.push(best.center);
+    grid.fits(best.center, width, cell => { reserved.add(cell); return true; });
   }
-  if (!best) return false;
-  for (const cell of best.added) {
-    provisional[cell] = candidate.ordinal;
-    candidate.cells.push(cell);
-  }
-  candidate.anchor = best.center;
-  candidate.footprint = 1;
+  candidate.anchor = booked[0];
+  candidate.footprint = slots;
+  if (slots > 1) candidate.reservedCenters = booked;
   return true;
 }

@@ -34,6 +34,20 @@ function interpolateStops(stops: readonly Point[], value: number) {
 }
 
 export function geographicProjection(transform: Transform, width: number): Projection {
+  if (transform.kind === 'cylindrical-equidistant') {
+    const { west, north, longitudeSpan, unitsPerDegreeY } = transform;
+    const longitudeScale = width / longitudeSpan;
+    const middle = west + longitudeSpan / 2;
+    return {
+      forward: ([lon, lat]) => [
+        (lon + 360 * Math.round((middle - lon) / 360) - west) * longitudeScale,
+        (north - lat) * unitsPerDegreeY,
+      ],
+      inverse: ([x, y]) => [west + x / longitudeScale, north - y / unitsPerDegreeY],
+      areaAt: ([, y]) => (authalicRadiusKm * radians) ** 2
+        * Math.cos((north - y / unitsPerDegreeY) * radians) / (longitudeScale * unitsPerDegreeY),
+    };
+  }
   if (transform.kind === 'cylindrical-equal-area') {
     const parallel = Math.cos(transform.standardParallel * radians);
     const longitudeScale = authalicRadiusKm * radians * parallel / transform.kmPerMapUnit;

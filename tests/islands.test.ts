@@ -56,6 +56,18 @@ test('unplayable nearby fragments allow a required island to fit its minimum foo
   assert.equal(land[grid.at([74.5, 36.5])], 0);
 });
 
+test('a pinned subcell landfall can reserve a wider bounded gameplay footprint', () => {
+  const geography = structuredClone(original);
+  geography.land = [box('main', 0, 0, 30, 30), { ...box('tiny', 74, 34, 74.2, 34.2), landmark: [74.1, 34.1] }];
+  geography.constraints = [{ featureId: 'tiny', policy: 'require', strength: 'hard', reason: 'Inhabited landfall' }];
+  const policyWithLandfall = { ...policy, preserveSubcellRequiredIslands: true as const,
+    requiredFeatureFootprints: { tiny: 5 }, maxEnlargementRatio: 25 };
+  const result = generalize(geography, policyWithLandfall);
+  assert.deepEqual(result.report.subcellRepresentations, ['tiny']);
+  assert.equal(result.retained.find(part => part.features.includes('tiny'))?.cells.length, 25);
+  assert.throws(() => generalize(geography, { ...policyWithLandfall, maxEnlargementRatio: 24 }), /cannot fit 5×5/);
+});
+
 test('a configured crop cut removes small edge remnants and preserves required islands', () => {
   const g = structuredClone(original);
   g.land = [box('main', 0, 0, 30, 30), box('sliver', 0, 42, 4, 46), box('outpost', 96, 42, 100, 46)];

@@ -67,6 +67,9 @@ export const manifestSchema = z.strictObject({
       west: z.number(), north: z.number(), standardParallel: z.number(),
       kmPerMapUnit: z.number().positive(),
       heightScale: z.number().positive().optional(),
+    }), z.strictObject({
+      kind: z.literal('cylindrical-equidistant'), west: z.number(), north: z.number(),
+      longitudeSpan: z.number().positive().max(360), unitsPerDegreeY: z.number().positive(),
     }), azimuthalProjectionSchema]).optional(),
   }),
   extent: z.strictObject({ width: z.number().positive(), height: z.number().positive() }),

@@ -10,8 +10,15 @@ export function elevationSampler(geography: NormalizedGeography, grid: Grid) {
   if (!source || !transform) return undefined;
   const geographic = transform.kind === 'cylindrical-equal-area' ? undefined
     : geographicProjection(transform, geography.manifest.extent.width);
+  const longitudeEnd = source.west + (source.columns - 1) * source.stepX;
+  const wholeEarth = longitudeEnd - source.west >= 359.999;
+  const sourceColumn = (lon: number) => {
+    const longitude = wholeEarth && (lon < source.west || lon > longitudeEnd)
+      ? source.west + ((lon - source.west) % 360 + 360) % 360 : lon;
+    return Math.max(0, Math.min(source.columns - 1, (longitude - source.west) / source.stepX));
+  };
   const sample = (lon: number, lat: number) => [
-    Math.max(0, Math.min(source.columns - 1, (lon - source.west) / source.stepX)),
+    sourceColumn(lon),
     Math.max(0, Math.min(source.rows - 1, (lat - source.south) / source.stepY)),
   ];
   const interpolate = ([cx, cy]: readonly number[]) => {
@@ -23,12 +30,19 @@ export function elevationSampler(geography: NormalizedGeography, grid: Grid) {
       + (c + (d - c) * (cx - left)) * (cy - top);
     return Math.max(0, z);
   };
-  if (transform.kind !== 'cylindrical-equal-area') return (cell: number) => interpolate(sample(...geographic!.inverse(grid.point(cell))));
+  if (transform.kind === 'azimuthal-compromise') return (cell: number) => interpolate(sample(...geographic!.inverse(grid.point(cell))));
+  if (transform.kind === 'cylindrical-equidistant') {
+    const x = Float64Array.from({ length: grid.spec.columns }, (_, column) =>
+      sourceColumn(geographic!.inverse([(column + 0.5) * grid.dx, 0])[0]));
+    const y = Float64Array.from({ length: grid.spec.rows }, (_, row) =>
+      sample(source.west, geographic!.inverse([0, (row + 0.5) * grid.dy])[1])[1]);
+    return (cell: number) => interpolate([x[cell % grid.spec.columns], y[Math.floor(cell / grid.spec.columns)]]);
+  }
   const angle = Math.PI / 180;
   const cos = Math.cos(transform.standardParallel * angle);
   const x = Float64Array.from({ length: grid.spec.columns }, (_, column) => {
     const lon = transform.west + ((column + 0.5) * grid.dx * transform.kmPerMapUnit) / (6371.0072 * angle * cos);
-    return Math.max(0, Math.min(source.columns - 1, (lon - source.west) / source.stepX));
+    return sourceColumn(lon);
   });
   const y = Float64Array.from({ length: grid.spec.rows }, (_, row) => {
     const sin = Math.sin(transform.north * angle)

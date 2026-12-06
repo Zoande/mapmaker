@@ -38,9 +38,11 @@ export const earthConfigSchema = z.strictObject({
   mapHeight: z.number().positive().optional(),
   columns: z.int().min(3).max(4096),
   wrapX: z.boolean().default(false),
+  cylindricalLatitude: z.literal('equidistant').optional(),
+  longitudeTileDegrees: z.number().min(10).max(90).optional(),
   projection: azimuthalProjectionSchema.optional(),
   shorelinePatches: z.array(z.strictObject({
-    id: idSchema, file: label, bounds: boundsSchema, uri: z.url({ protocol: /^https$/ }),
+    id: idSchema, file: label, bounds: boundsSchema.extend({ west: z.number().min(-180).max(540) }), uri: z.url({ protocol: /^https$/ }),
     sha256: sha256Schema, version: label, attribution: label, rights: label,
   })).max(16).optional(),
   includeMinorIslands: z.boolean().default(false),
@@ -57,12 +59,15 @@ export const earthConfigSchema = z.strictObject({
     id: idSchema, name: label, kind: z.enum(['strait', 'canal', 'river']),
     coordinates: z.array(pointSchema).min(2),
   })).default([]),
-}).superRefine(({ bounds: { west, east, south, north }, wrapX, projection, mapHeight, shorelinePatches }, ctx) => {
+}).superRefine(({ bounds: { west, east, south, north }, wrapX, projection, cylindricalLatitude, mapHeight, shorelinePatches }, ctx) => {
   if (east <= west || east - west > 360 || north <= south || wrapX && east - west !== 360) {
     ctx.addIssue({ code: 'custom', path: ['bounds'], message: 'Expected a positive extent. Periodic maps require 360° of longitude.' });
   }
   if (projection && (!mapHeight || wrapX)) {
     ctx.addIssue({ code: 'custom', path: ['projection'], message: 'A regional azimuthal view needs a bounded map with explicit height.' });
+  }
+  if (cylindricalLatitude && projection) {
+    ctx.addIssue({ code: 'custom', path: ['cylindricalLatitude'], message: 'Choose one projection family.' });
   }
   if (projection?.inset) {
     const { sourceBounds, mapBounds } = projection.inset;
@@ -94,7 +99,9 @@ export function earthProjection(config: EarthConfig) {
   const cosParallel = Math.cos(standardParallel * radians);
   const xKmPerDegree = authalicRadiusKm * radians * cosParallel;
   const kmPerMapUnit = (east - west) * xKmPerDegree / mapWidth;
-  const mapsY = (lat: number) => authalicRadiusKm * (Math.sin(north * radians) - Math.sin(lat * radians)) / cosParallel / kmPerMapUnit;
+  const equidistant = config.cylindricalLatitude === 'equidistant';
+  const mapsY = equidistant ? (lat: number) => (north - lat) * mapWidth / (east - west)
+    : (lat: number) => authalicRadiusKm * (Math.sin(north * radians) - Math.sin(lat * radians)) / cosParallel / kmPerMapUnit;
   const height = config.mapHeight ?? mapsY(south);
   const heightScale = height / mapsY(south);
   const project = ([longitude, latitude]: Point): [number, number] => [
@@ -107,7 +114,9 @@ export function earthProjection(config: EarthConfig) {
   };
   return {
     height, project, unwrap, kmPerMapUnit,
-    description: { kind: 'cylindrical-equal-area' as const, west, north, standardParallel, kmPerMapUnit,
+    description: equidistant ? { kind: 'cylindrical-equidistant' as const, west, north, longitudeSpan: east - west,
+      unitsPerDegreeY: height / (north - south) }
+      : { kind: 'cylindrical-equal-area' as const, west, north, standardParallel, kmPerMapUnit,
       ...(config.mapHeight ? { heightScale } : {}) },
   };
 }
@@ -189,6 +198,17 @@ function segmentCrop(a: Point, b: Point, bounds: Bounds): [XY, XY] | undefined {
 
 const rectangle = ({ west, south, east, north }: Bounds): Geom =>
   [[[west, south], [east, south], [east, north], [west, north], [west, south]]];
+
+const intersectsBounds = (a: Bounds, b: Bounds) =>
+  a.west < b.east && a.east > b.west && a.south < b.north && a.north > b.south;
+
+function tiles(full: Bounds, degrees?: number): Bounds[] {
+  if (!degrees) return [full];
+  return Array.from({ length: Math.ceil((full.east - full.west) / degrees) }, (_, index) => {
+    const west = full.west + index * degrees;
+    return { ...full, west, east: Math.min(full.east, west + degrees) };
+  });
+}
 
 const box = ([[west, south], [east, north]]: readonly [Point, Point]): Bounds => ({ west, south, east, north });
 
@@ -289,21 +309,28 @@ export const naturalEarth: GeographySource<EarthInput> = {
       features.set(key, featureCollection.parse(JSON.parse(Buffer.from(bytes).toString('utf8'))).features);
     }
 
-    const crop = rectangle(config.bounds);
-    const main = clipping.intersection(polygons(features.get('land')!, config.bounds), crop);
-    const minor = features.get('minor-islands');
-    let landWithIslets = minor ? clipping.union(main, clipping.intersection(polygons(minor, config.bounds), crop)) : main;
-    for (const patch of config.shorelinePatches ?? []) {
+    const patches = (config.shorelinePatches ?? []).map(patch => {
       const bytes = shoreline?.[patch.id];
       if (!bytes || sha256(Buffer.from(bytes)) !== patch.sha256) throw new Error('Missing or unpinned shoreline patch ' + patch.id);
       const collection = featureCollection.parse(JSON.parse(Buffer.from(bytes).toString('utf8')));
       const window = rectangle(patch.bounds);
       const replacement = clipping.intersection(polygons(collection.features, patch.bounds), window);
       if (!replacement.length) throw new Error('No independent land polygons for shoreline patch ' + patch.id);
-      landWithIslets = clipping.union(clipping.difference(landWithIslets, window), replacement);
-    }
-    const lakes = polygons(features.get('lakes')!, config.bounds);
-    const geographicLand = lakes.length ? clipping.difference(landWithIslets, lakes) : landWithIslets;
+      return { bounds: patch.bounds, window, replacement };
+    });
+    const geographicLand = tiles(config.bounds, config.longitudeTileDegrees).flatMap(bounds => {
+      const crop = rectangle(bounds);
+      const main = clipping.intersection(polygons(features.get('land')!, bounds), crop);
+      const minor = features.get('minor-islands');
+      let landWithIslets = minor ? clipping.union(main, clipping.intersection(polygons(minor, bounds), crop)) : main;
+      for (const patch of patches) {
+        if (!intersectsBounds(bounds, patch.bounds)) continue;
+        const replacement = config.longitudeTileDegrees ? clipping.intersection(patch.replacement, crop) : patch.replacement;
+        landWithIslets = clipping.union(clipping.difference(landWithIslets, patch.window), replacement);
+      }
+      const lakes = polygons(features.get('lakes')!, bounds);
+      return lakes.length ? clipping.difference(landWithIslets, lakes) : landWithIslets;
+    });
     const projectedPolygons = (land: clipping.MultiPolygon, projection: (point: Point) => XY, bounds: Bounds) =>
       land.flatMap(rings => clipping.intersection(rings.map(ring => denseProject(ring, projection)), rectangle(bounds)));
     let clipped = geographicLand;
@@ -323,7 +350,8 @@ export const naturalEarth: GeographySource<EarthInput> = {
       const area = ringMeasurements(outer).area - holes.reduce((sum, ring) => sum + ringMeasurements(ring).area, 0);
       if (area <= 1e-8) continue; // Degenerate boolean-operation remnants far below a cell.
       land.push({ id: 'ne-land-' + land.length, polygons: [{ outer, holes }],
-        ...(viewport ? {} : { areaKm2: area * kmPerMapUnit ** 2 / (cylindrical.description.heightScale ?? 1) }) });
+        ...(cylindrical.description.kind === 'cylindrical-equal-area' && !viewport
+          ? { areaKm2: area * kmPerMapUnit ** 2 / (cylindrical.description.heightScale ?? 1) } : {}) });
     }
 
     const constraints: NormalizedGeography['constraints'] = [];
@@ -374,7 +402,7 @@ export const naturalEarth: GeographySource<EarthInput> = {
     return normalizedGeographySchema.parse({
       manifest: {
         schemaVersion: 1, generatorVersion: '0.2.0', seed: 0, profile: config.id, title: config.name,
-        coordinateReference: { id: projectedView ? 'earth-azimuthal-compromise' : 'natural-earth-equal-area',
+        coordinateReference: { id: projectedView ? 'earth-azimuthal-compromise' : 'natural-earth-' + (config.cylindricalLatitude ?? 'equal-area'),
           axes: 'right-down', geographicTransform: description },
         extent: { width: config.mapWidth, height },
         topology: config.wrapX ? 'periodic-x' : 'bounded',
