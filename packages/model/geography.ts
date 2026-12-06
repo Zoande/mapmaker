@@ -1,0 +1,87 @@
+import { z } from 'zod';
+import { isSimpleRing, ringContains, ringsTouch } from './geometry.js';
+
+export const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/);
+export const pointSchema = z.tuple([z.number(), z.number()]);
+const nonempty = z.string().min(1);
+const idSchema = z.string().regex(/^[a-z][a-z0-9-]*$/);
+const ring = z.array(pointSchema).min(3).refine(isSimpleRing, 'Expected a simple, positive-area open ring');
+const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) }).superRefine(({ outer, holes }, ctx) => {
+  for (const [i, hole] of holes.entries()) {
+    if (!ringContains(outer, hole[0]) || ringsTouch(outer, hole)) {
+      ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Hole must be strictly inside its outer ring' });
+    }
+    if (holes.slice(0, i).some(other =>
+      ringsTouch(hole, other) || ringContains(hole, other[0]) || ringContains(other, hole[0]))) {
+      ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Holes must be disjoint' });
+    }
+  }
+});
+
+export const manifestSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  generatorVersion: nonempty,
+  seed: z.int().nonnegative(),
+  profile: idSchema,
+  coordinateReference: z.strictObject({
+    id: nonempty,
+    axes: z.literal('right-down'),
+  }),
+  extent: z.strictObject({ width: z.number().positive(), height: z.number().positive() }),
+  topology: z.enum(['bounded', 'periodic-x']),
+  resolution: z.strictObject({ width: z.int().positive(), height: z.int().positive() }),
+  sources: z.array(z.strictObject({
+    id: idSchema,
+    version: nonempty,
+    uri: nonempty,
+    sha256: sha256Schema,
+    rights: nonempty,
+    attribution: nonempty,
+  })).min(1).refine(sources => new Set(sources.map(source => source.id)).size === sources.length, 'Duplicate source ID'),
+});
+
+export const normalizedGeographySchema = z.strictObject({
+  manifest: manifestSchema,
+  land: z.array(z.strictObject({ id: idSchema, polygons: z.array(polygonSchema).min(1) })).min(1),
+  constraints: z.array(z.strictObject({
+    featureId: idSchema,
+    policy: z.enum(['require', 'exclude']),
+    strength: z.enum(['hard', 'soft']),
+    reason: nonempty,
+  })),
+}).superRefine(({ manifest, land, constraints }, ctx) => {
+  const { width, height } = manifest.extent;
+  const ids = new Set<string>();
+  for (const [i, feature] of land.entries()) {
+    if (ids.has(feature.id)) ctx.addIssue({ code: 'custom', path: ['land', i, 'id'], message: 'Duplicate feature ID' });
+    ids.add(feature.id);
+
+    for (const [j, polygon] of feature.polygons.entries()) {
+      if ([polygon.outer, ...polygon.holes].some(points => points.some(([x, y]) => x < 0 || x > width || y < 0 || y > height))) {
+        ctx.addIssue({ code: 'custom', path: ['land', i, 'polygons', j], message: 'Geometry lies outside map extent' });
+      }
+    }
+  }
+  const hardPolicies = new Map<string, 'require' | 'exclude'>();
+  for (const [i, constraint] of constraints.entries()) {
+    if (!ids.has(constraint.featureId)) {
+      ctx.addIssue({ code: 'custom', path: ['constraints', i, 'featureId'], message: 'Unknown land feature ID' });
+    }
+    if (constraint.strength !== 'hard') continue;
+    const existing = hardPolicies.get(constraint.featureId);
+    if (existing && existing !== constraint.policy) {
+      ctx.addIssue({ code: 'custom', path: ['constraints', i], message: 'Contradictory hard feature policies' });
+    }
+    hardPolicies.set(constraint.featureId, constraint.policy);
+  }
+});
+
+export type NormalizedGeography = z.infer<typeof normalizedGeographySchema>;
+
+export interface GeographySource<Input> {
+  normalize(input: Input): NormalizedGeography;
+}
+
+export const syntheticSource: GeographySource<unknown> = {
+  normalize: input => normalizedGeographySchema.parse(input),
+};

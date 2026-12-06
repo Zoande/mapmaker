@@ -1,0 +1,43 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "generatorVersion": "0.1.0",
+    "seed": 71,
+    "profile": "synthetic",
+    "coordinateReference": { "id": "fictional-grid", "axes": "right-down" },
+    "extent": { "width": 100, "height": 60 },
+    "topology": "bounded",
+    "resolution": { "width": 100, "height": 60 },
+    "sources": [{
+      "id": "island-theatre",
+      "version": "1",
+      "uri": "fixtures/island-theatre.json#land",
+      "sha256": "fd986d96ee91acbbf1a7975f010be0cfd121b8483594ccb6963f0cda30f41e87",
+      "rights": "CC0-1.0",
+      "attribution": "Original Mapmaker synthetic fixture"
+    }]
+  },
+  "land": [
+    {
+      "id": "peninsula",
+      "polygons": [{
+        "outer": [[0, 3], [38, 3], [38, 14], [52, 14], [52, 20], [31, 20], [31, 48], [0, 48]],
+        "holes": [[[10, 9], [10, 16], [20, 16], [20, 9]]]
+      }]
+    },
+    { "id": "lake-isle", "polygons": [{ "outer": [[13, 11], [17, 11], [17, 14], [13, 14]], "holes": [] }] },
+    { "id": "harbor-isle", "polygons": [{ "outer": [[53, 12], [63, 12], [63, 22], [53, 22]], "holes": [] }] },
+    { "id": "reef", "polygons": [{ "outer": [[70, 24], [71, 24], [70, 25]], "holes": [] }] },
+    {
+      "id": "seam-isle",
+      "polygons": [
+        { "outer": [[0, 51], [5, 52], [6, 56], [0, 57]], "holes": [] },
+        { "outer": [[96, 52], [100, 51], [100, 57], [95, 55]], "holes": [] }
+      ]
+    }
+  ],
+  "constraints": [
+    { "featureId": "harbor-isle", "policy": "require", "strength": "hard", "reason": "Synthetic deep-water harbor" },
+    { "featureId": "reef", "policy": "exclude", "strength": "hard", "reason": "Below playable footprint" }
+  ]
+}
