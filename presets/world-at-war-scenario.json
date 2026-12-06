@@ -11281,5 +11281,116 @@
       },
       "capitalName": "Luxembourg"
     }
-  ]
+  ],
+  "strategicPorts": [
+    {
+      "id": "aegean-passage",
+      "country": "turkey",
+      "point": [
+        26.27,
+        39.48
+      ],
+      "searchRadius": 60
+    },
+    {
+      "id": "marmara-passage",
+      "country": "turkey",
+      "point": [
+        28.0,
+        40.34
+      ],
+      "searchRadius": 45
+    },
+    {
+      "id": "black-sea-passage",
+      "country": "turkey",
+      "point": [
+        34.99,
+        42.01
+      ],
+      "searchRadius": 60
+    },
+    {
+      "id": "arctic-bering",
+      "country": "kamchatka",
+      "point": [
+        170.3,
+        69.72
+      ],
+      "searchRadius": 75
+    },
+    {
+      "id": "pacific-bering",
+      "country": "alaska",
+      "point": [
+        -165.38,
+        64.5
+      ],
+      "searchRadius": 60
+    },
+    {
+      "id": "andaman-entrance",
+      "country": "siam",
+      "point": [
+        98.36,
+        8.0
+      ],
+      "searchRadius": 75
+    },
+    {
+      "id": "singapore-entrance",
+      "country": "malaysia",
+      "point": [
+        104,
+        1.58
+      ],
+      "searchRadius": 45
+    },
+    {
+      "id": "ionian-entrance",
+      "country": "italy",
+      "point": [
+        16.65,
+        38.91
+      ],
+      "searchRadius": 55
+    },
+    {
+      "id": "tyrrhenian-entrance",
+      "country": "italy",
+      "point": [
+        15.17,
+        38.19
+      ],
+      "searchRadius": 55
+    }
+  ],
+  "seaCorridors": [
+    {
+      "waterway": "dardanelles",
+      "fromPort": "aegean-passage",
+      "toPort": "marmara-passage"
+    },
+    {
+      "waterway": "bosphorus",
+      "fromPort": "marmara-passage",
+      "toPort": "black-sea-passage"
+    },
+    {
+      "waterway": "bering",
+      "fromPort": "pacific-bering",
+      "toPort": "arctic-bering"
+    },
+    {
+      "waterway": "malacca",
+      "fromPort": "andaman-entrance",
+      "toPort": "singapore-entrance"
+    },
+    {
+      "waterway": "messina-strait",
+      "fromPort": "ionian-entrance",
+      "toPort": "tyrrhenian-entrance"
+    }
+  ],
+  "majorPopulationBalance": 0.52
 }
