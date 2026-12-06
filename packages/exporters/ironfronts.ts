@@ -21,9 +21,7 @@ interface Node {
 
 export function exportIronfronts(world: World, fieldWidth = 1024, profile?: ResourceProfile) {
   validateWorld(world);
-  if (world.manifest.topology !== 'bounded') {
-    throw new Error('The M2 Ironfronts adapter accepts bounded maps. Periodic packages need the seam integration gate.');
-  }
+  const wrapX = world.manifest.topology === 'periodic-x';
   if (!Number.isInteger(fieldWidth) || fieldWidth < 256 || fieldWidth > 2048) {
     throw new Error('Ironfronts surface width must be an integer between 256 and 2048');
   }
@@ -103,12 +101,31 @@ export function exportIronfronts(world: World, fieldWidth = 1024, profile?: Reso
         location_id: isLand ? location : -1,
         medium: isLand ? 'land' : 'sea',
         edge_kind: portLand ? 'port-approach' : transition ? 'port-transition' : route.type === 'road' ? 'road' : 'sea',
-        type: 0, x1: a.x, y1: a.y, x2: b.x, y2: b.y, length: lengthBetween(first, second),
+        type: 0, x1: a.x, y1: a.y, x2: b.x, y2: b.y, length: high.distance(first, second),
       });
     }
   }
 
-  const borderSegments = world.arcs.filter(arc => !arc.seam).flatMap(arc =>
+  const borders = world.arcs.filter(arc => !arc.seam).map(({ left, right, points }) => ({ left, right, points }));
+  if (wrapX) {
+    const { rows, columns } = high.spec;
+    // The map cut itself is never a boundary between fragments of one province.
+    // Reconcile opposite raster edges before exporting real coastline or shared borders.
+    const rowLabels = (row: number) => [highRaster[row * columns], highRaster[(row + 1) * columns - 1]];
+    for (let first = 0; first < rows;) {
+      const [east, west] = rowLabels(first);
+      let end = first + 1;
+      while (end < rows) {
+        const [nextEast, nextWest] = rowLabels(end);
+        if (east !== nextEast || west !== nextWest) break;
+        end++;
+      }
+      if (east !== west) borders.push({ left: world.provinces[east - 1]?.id ?? null,
+        right: world.provinces[west - 1]?.id ?? null, points: [[0, first * high.dy], [0, end * high.dy]] });
+      first = end;
+    }
+  }
+  const borderSegments = borders.flatMap(arc =>
     [[arc.left, arc.right, arc.points], [arc.right, arc.left, [...arc.points].reverse()]] as const).flatMap(([owner, other, coordinates]) => {
     if (!owner) return [];
     return [{
@@ -120,6 +137,11 @@ export function exportIronfronts(world: World, fieldWidth = 1024, profile?: Reso
       length: coordinates.slice(1).reduce((sum, p, i) => sum + lengthBetween(coordinates[i], p), 0),
     }];
   }).map((row, id) => ({ segment_id: id, ...row }));
+  const directedLengths = new Map<string, number>();
+  for (const border of borderSegments) {
+    const key = `${border.province_id}:${border.neighbor_province_id}`;
+    directedLengths.set(key, (directedLengths.get(key) ?? 0) + border.length);
+  }
   const commonMap = { map_id: mapId, width, height };
   const doc: Record<string, unknown> = {
     'geometry/province_polygons_decoded.json': {
@@ -157,9 +179,7 @@ export function exportIronfronts(world: World, fieldWidth = 1024, profile?: Reso
       adjacency_pair_count: world.adjacency.length,
       adjacencies: world.adjacency.map(pair => ({
         province_a_id: ids.get(pair.a), province_b_id: ids.get(pair.b),
-        summed_directed_edge_length: 2 * borderSegments.filter(border =>
-          border.province_id === ids.get(pair.a) && border.neighbor_province_id === ids.get(pair.b))
-          .reduce((sum, border) => sum + border.length, 0),
+        summed_directed_edge_length: 2 * (directedLengths.get(`${ids.get(pair.a)}:${ids.get(pair.b)}`) ?? 0),
       })),
     },
     'topology/logical_border_segments.json': { segment_count: borderSegments.length, segments: borderSegments },
@@ -181,7 +201,7 @@ export function exportIronfronts(world: World, fieldWidth = 1024, profile?: Reso
   };
   const output = Object.fromEntries(Object.entries(doc).map(([name, value]) => [name, canonicalJson(value)]));
   output['mapmaker-manifest.json'] = canonicalJson({
-    version: 1, mapId, sourceHash, seed: world.manifest.seed, width, height, wrapX: false,
+    version: 1, mapId, sourceHash, seed: world.manifest.seed, width, height, wrapX,
     provinceCount: sorted.length, idWidth, fieldWidth, sources: world.manifest.sources,
     files: Object.fromEntries(Object.entries(output).map(([name, bytes]) => [name, sha256(bytes)])),
   });

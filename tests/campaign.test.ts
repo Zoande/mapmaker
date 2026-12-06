@@ -91,10 +91,22 @@ test('periodic generation emits playable seam fragments without connecting bound
   const result = generateWorld(seam, island, profile, 2);
   assert.equal(result.world.provinces[0].geometry.length, 2);
   assert.equal(result.validation.combinedComponents, 1);
-  assert.throws(() => exportIronfronts(result.world), /accepts bounded/);
+  const exported = exportIronfronts(result.world, 256);
+  assert.equal(JSON.parse(exported.output['mapmaker-manifest.json']).wrapX, true);
+  const segments = JSON.parse(exported.output['movement/connection_segments.json']).segments;
+  assert.ok(segments.every((segment: { length: number }) => segment.length < 50));
   const bounded = structuredClone(seam);
   bounded.manifest.topology = 'bounded';
   assert.throws(() => generateWorld(bounded, island, profile, 2), /Unclaimed land/);
+
+  const sharedSeam = structuredClone(profile);
+  sharedSeam.countries.push({ ...sharedSeam.countries[0], id: 'other', name: 'Other', capital: { point: [95, 24] } });
+  const shared = exportIronfronts(generateWorld(seam, island, sharedSeam, 2).world, 256).output;
+  const borders = JSON.parse(shared['topology/logical_border_segments.json']).segments as
+    { neighbor_province_id: number | null; coordinates: readonly [number, number][] }[];
+  assert.ok(borders.some(border => border.neighbor_province_id !== null));
+  const adjacency = JSON.parse(shared['topology/province_adjacency.json']).adjacencies;
+  assert.ok(adjacency.every((pair: { summed_directed_edge_length: number }) => pair.summed_directed_edge_length > 0));
 });
 
 test('a lake enclosed by one province exports as an explicit inner ring', () => {
