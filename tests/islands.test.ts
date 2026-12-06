@@ -66,6 +66,11 @@ test('a pinned subcell landfall can reserve a wider bounded gameplay footprint',
   assert.deepEqual(result.report.subcellRepresentations, ['tiny']);
   assert.equal(result.retained.find(part => part.features.includes('tiny'))?.cells.length, 25);
   assert.throws(() => generalize(geography, { ...policyWithLandfall, maxEnlargementRatio: 24 }), /cannot fit 5×5/);
+  const grouped = generalize(geography, { ...policy, preserveSubcellRequiredIslands: true,
+    requiredFeatureProvinceCounts: { tiny: 2 }, maxEnlargementRatio: 18 });
+  const atoll = grouped.retained.find(part => part.features.includes('tiny'))!;
+  assert.equal(atoll.cells.length, 18);
+  assert.equal(atoll.reservedCenters?.length, 2);
 });
 
 test('a configured crop cut removes small edge remnants and preserves required islands', () => {

@@ -15,3 +15,18 @@ ogr2ogr -f GeoJSON -clipsrc 19.65 39.35 20.23 39.87 -lco COORDINATE_PRECISION=6 
 ```
 
 The navigation waypoints in the Earth preset were sampled along a connected water path inside the independent shoreline polygons. The engine verifies each reach at working and subcell resolution before any network routes are built.
+
+## World at War shoreline windows
+
+The world profile reuses the Turkish straits patch and pins eight additional Pacific windows. To reproduce a World window, use the same level 1 layer with `ogr2ogr -f GeoJSON output.geojson "$input" -spat west south east north -clipsrc west south east north -select id -lco COORDINATE_PRECISION=7`. Use source longitudes in the following table. The periodic preset lifts Johnston and American Samoa into its longitude interval before clipping and projection.
+
+| Window | West | South | East | North |
+| --- | ---: | ---: | ---: | ---: |
+| Johnston | −169.58 | 16.67 | −169.47 | 16.80 |
+| Chuuk | 151.51 | 7.23 | 152.02 | 7.56 |
+| Kwajalein | 166.76 | 8.52 | 167.88 | 9.43 |
+| Majuro | 170.90 | 7.00 | 171.42 | 7.22 |
+| Enewetak | 161.91 | 11.27 | 162.45 | 11.73 |
+| American Samoa | −170.87 | −14.40 | −170.53 | −14.21 |
+| Marianas | 145.48 | 14.78 | 145.86 | 15.31 |
+| Santa Isabel | 158.35 | −8.60 | 159.95 | −7.35 |

@@ -1,0 +1,1726 @@
+{
+  "id": "global-world-at-war",
+  "name": "World at War",
+  "bounds": {
+    "west": -166,
+    "east": 194,
+    "south": -59,
+    "north": 87
+  },
+  "mapWidth": 13562,
+  "mapHeight": 7000,
+  "columns": 2048,
+  "wrapX": true,
+  "longitudeTileDegrees": 30,
+  "cylindricalLatitude": "equidistant",
+  "includeMinorIslands": true,
+  "relief": {
+    "uri": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B%28-90%29%3A30%3A%2890%29%5D%5B%28-180%29%3A30%3A%28180%29%5D",
+    "sha256": "5de38ca2ac2c441508a4b2c5e57fd9bcf897dbf89e729189e873241c20b9fee5",
+    "version": "ETOPO1 ice surface, 30 arc-minute sample",
+    "attribution": "NOAA National Geophysical Data Center (Amante and Eakins, 2009), via NOAA CoastWatch ERDDAP",
+    "rights": "NOAA ERDDAP permits free use and redistribution; navigation excluded"
+  },
+  "landmarks": [
+    {
+      "id": "great-britain",
+      "name": "Great Britain",
+      "location": [
+        -1.6,
+        53.6
+      ],
+      "required": true,
+      "archipelago": "british-isles"
+    },
+    {
+      "id": "northern-ireland",
+      "name": "Ireland",
+      "location": [
+        -6.08,
+        54.69
+      ],
+      "required": true,
+      "archipelago": "british-isles"
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland",
+      "location": [
+        -19,
+        64.9
+      ],
+      "required": true,
+      "archipelago": "north-atlantic"
+    },
+    {
+      "id": "greenland",
+      "name": "Greenland",
+      "location": [
+        -44,
+        66.2
+      ],
+      "required": true,
+      "archipelago": "north-atlantic"
+    },
+    {
+      "id": "newfoundland",
+      "name": "Newfoundland",
+      "location": [
+        -57.53,
+        48.88
+      ],
+      "required": true,
+      "archipelago": "atlantic-canada"
+    },
+    {
+      "id": "cape-breton",
+      "name": "Cape Breton",
+      "location": [
+        -60.94,
+        46.05
+      ],
+      "required": true,
+      "archipelago": "atlantic-canada"
+    },
+    {
+      "id": "gotland",
+      "name": "Gotland",
+      "location": [
+        18.55,
+        57.52
+      ],
+      "required": true,
+      "archipelago": "baltic"
+    },
+    {
+      "id": "zealand",
+      "name": "Zealand",
+      "location": [
+        11.99,
+        55.59
+      ],
+      "required": true,
+      "archipelago": "danish"
+    },
+    {
+      "id": "funen",
+      "name": "Funen",
+      "location": [
+        10.33,
+        55.34
+      ],
+      "required": true,
+      "archipelago": "danish"
+    },
+    {
+      "id": "jutland",
+      "name": "Jutland",
+      "location": [
+        9.21,
+        56.18
+      ],
+      "required": true,
+      "archipelago": "danish"
+    },
+    {
+      "id": "corsica",
+      "name": "Corsica",
+      "location": [
+        9.02,
+        42.18
+      ],
+      "required": true,
+      "archipelago": "western-mediterranean"
+    },
+    {
+      "id": "sicily",
+      "name": "Sicily",
+      "location": [
+        14.1,
+        37.59
+      ],
+      "required": true,
+      "archipelago": "western-mediterranean"
+    },
+    {
+      "id": "sardinia",
+      "name": "Sardinia",
+      "location": [
+        9.12,
+        40.11
+      ],
+      "required": true,
+      "archipelago": "western-mediterranean"
+    },
+    {
+      "id": "rhodes",
+      "name": "Rhodes",
+      "location": [
+        28.155,
+        36.235
+      ],
+      "required": true,
+      "archipelago": "aegean"
+    },
+    {
+      "id": "crete",
+      "name": "Crete",
+      "location": [
+        24.9,
+        35.22
+      ],
+      "required": true,
+      "archipelago": "aegean"
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus",
+      "location": [
+        33.21,
+        35.03
+      ],
+      "required": true,
+      "archipelago": "eastern-mediterranean"
+    },
+    {
+      "id": "mallorca",
+      "name": "Mallorca",
+      "location": [
+        2.93,
+        39.61
+      ],
+      "required": true,
+      "archipelago": "balearics"
+    },
+    {
+      "id": "tenerife",
+      "name": "Tenerife",
+      "location": [
+        -16.59,
+        28.28
+      ],
+      "required": true,
+      "archipelago": "canaries"
+    },
+    {
+      "id": "gran-canaria",
+      "name": "Gran Canaria",
+      "location": [
+        -15.55,
+        27.98
+      ],
+      "required": true,
+      "archipelago": "canaries"
+    },
+    {
+      "id": "madeira",
+      "name": "Madeira",
+      "location": [
+        -16.96,
+        32.77
+      ],
+      "required": true,
+      "archipelago": "macaronesia"
+    },
+    {
+      "id": "sao-miguel",
+      "name": "São Miguel",
+      "location": [
+        -25.51,
+        37.78
+      ],
+      "required": true,
+      "archipelago": "azores"
+    },
+    {
+      "id": "malta",
+      "name": "Malta",
+      "location": [
+        14.44,
+        35.9
+      ],
+      "required": true,
+      "archipelago": "maltese"
+    },
+    {
+      "id": "saint-helena",
+      "name": "Saint Helena",
+      "location": [
+        -5.73,
+        -15.96
+      ],
+      "required": true,
+      "archipelago": "south-atlantic"
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar",
+      "location": [
+        47.04,
+        -19.11
+      ],
+      "required": true,
+      "archipelago": "western-indian-ocean"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "location": [
+        -82.447,
+        23.073
+      ],
+      "required": true,
+      "archipelago": "greater-antilles"
+    },
+    {
+      "id": "hispaniola",
+      "name": "Hispaniola",
+      "location": [
+        -71.6,
+        18.86
+      ],
+      "required": true,
+      "archipelago": "greater-antilles"
+    },
+    {
+      "id": "puerto-rico",
+      "name": "Puerto Rico",
+      "location": [
+        -66.42,
+        18.23
+      ],
+      "required": true,
+      "archipelago": "greater-antilles"
+    },
+    {
+      "id": "jamaica",
+      "name": "Jamaica",
+      "location": [
+        -77.24,
+        18.12
+      ],
+      "required": true,
+      "archipelago": "greater-antilles"
+    },
+    {
+      "id": "andros",
+      "name": "Andros",
+      "location": [
+        -78.04,
+        24.49
+      ],
+      "required": true,
+      "archipelago": "bahamas"
+    },
+    {
+      "id": "isla-de-la-juventud",
+      "name": "Isla de la Juventud",
+      "location": [
+        -82.81,
+        21.73
+      ],
+      "required": true,
+      "archipelago": "greater-antilles"
+    },
+    {
+      "id": "west-falkland",
+      "name": "West Falkland",
+      "location": [
+        -60.25,
+        -51.81
+      ],
+      "required": true,
+      "archipelago": "falklands"
+    },
+    {
+      "id": "east-falkland",
+      "name": "East Falkland",
+      "location": [
+        -58.82,
+        -51.75
+      ],
+      "required": true,
+      "archipelago": "falklands"
+    },
+    {
+      "id": "santa-cruz",
+      "name": "Santa Cruz",
+      "location": [
+        -90.34,
+        -0.65
+      ],
+      "required": true,
+      "archipelago": "galapagos"
+    },
+    {
+      "id": "isabela",
+      "name": "Isabela",
+      "location": [
+        -91.12,
+        -0.71
+      ],
+      "required": true,
+      "archipelago": "galapagos"
+    },
+    {
+      "id": "midway",
+      "name": "Midway Sand Island",
+      "location": [
+        -177.368,
+        28.21
+      ],
+      "required": true,
+      "archipelago": "north-pacific-atolls"
+    },
+    {
+      "id": "johnston",
+      "name": "Johnston Atoll",
+      "location": [
+        -169.53,
+        16.728
+      ],
+      "required": true,
+      "archipelago": "north-pacific-atolls"
+    },
+    {
+      "id": "oahu",
+      "name": "Oʻahu",
+      "location": [
+        -157.98,
+        21.48
+      ],
+      "required": true,
+      "archipelago": "hawaiian"
+    },
+    {
+      "id": "hawaii-island",
+      "name": "Hawaiʻi",
+      "location": [
+        -155.53,
+        19.58
+      ],
+      "required": true,
+      "archipelago": "hawaiian"
+    },
+    {
+      "id": "maui",
+      "name": "Maui",
+      "location": [
+        -156.3,
+        20.8
+      ],
+      "required": true,
+      "archipelago": "hawaiian"
+    },
+    {
+      "id": "kauai",
+      "name": "Kauaʻi",
+      "location": [
+        -159.52,
+        22.07
+      ],
+      "required": true,
+      "archipelago": "hawaiian"
+    },
+    {
+      "id": "tahiti",
+      "name": "Tahiti",
+      "location": [
+        -149.43,
+        -17.67
+      ],
+      "required": true,
+      "archipelago": "society"
+    },
+    {
+      "id": "palau",
+      "name": "Babeldaob",
+      "location": [
+        134.58,
+        7.53
+      ],
+      "required": true,
+      "archipelago": "carolines"
+    },
+    {
+      "id": "rota",
+      "name": "Rota",
+      "location": [
+        145.19,
+        14.15
+      ],
+      "required": true,
+      "archipelago": "marianas"
+    },
+    {
+      "id": "guam",
+      "name": "Guam",
+      "location": [
+        144.78,
+        13.43
+      ],
+      "required": true,
+      "archipelago": "marianas"
+    },
+    {
+      "id": "saipan",
+      "name": "Saipan",
+      "location": [
+        145.74,
+        15.19
+      ],
+      "required": true,
+      "archipelago": "marianas"
+    },
+    {
+      "id": "pohnpei",
+      "name": "Pohnpei",
+      "location": [
+        158.23,
+        6.89
+      ],
+      "required": true,
+      "archipelago": "carolines"
+    },
+    {
+      "id": "chuuk-udot",
+      "name": "Udot, Chuuk Lagoon",
+      "location": [
+        151.7246,
+        7.3699
+      ],
+      "required": true,
+      "archipelago": "carolines"
+    },
+    {
+      "id": "kwajalein",
+      "name": "Kwajalein",
+      "location": [
+        167.736,
+        8.72
+      ],
+      "required": true,
+      "archipelago": "marshall-islands"
+    },
+    {
+      "id": "majuro",
+      "name": "Majuro",
+      "location": [
+        171.274,
+        7.07
+      ],
+      "required": true,
+      "archipelago": "marshall-islands"
+    },
+    {
+      "id": "enewetak",
+      "name": "Enewetak",
+      "location": [
+        162.342,
+        11.346
+      ],
+      "required": true,
+      "archipelago": "marshall-islands"
+    },
+    {
+      "id": "wake",
+      "name": "Wake Island",
+      "location": [
+        166.647,
+        19.291
+      ],
+      "required": true,
+      "archipelago": "north-pacific-atolls"
+    },
+    {
+      "id": "grande-terre",
+      "name": "Grande Terre",
+      "location": [
+        165.48,
+        -21.6
+      ],
+      "required": true,
+      "archipelago": "new-caledonia"
+    },
+    {
+      "id": "lifou",
+      "name": "Lifou",
+      "location": [
+        167.22,
+        -20.88
+      ],
+      "required": true,
+      "archipelago": "loyalty-islands"
+    },
+    {
+      "id": "espiritu-santo",
+      "name": "Espiritu Santo",
+      "location": [
+        166.89,
+        -15.31
+      ],
+      "required": true,
+      "archipelago": "vanuatu"
+    },
+    {
+      "id": "efate",
+      "name": "Efate",
+      "location": [
+        168.38,
+        -17.66
+      ],
+      "required": true,
+      "archipelago": "vanuatu"
+    },
+    {
+      "id": "malakula",
+      "name": "Malakula",
+      "location": [
+        167.49,
+        -16.24
+      ],
+      "required": true,
+      "archipelago": "vanuatu"
+    },
+    {
+      "id": "viti-levu",
+      "name": "Viti Levu",
+      "location": [
+        178.02,
+        -17.79
+      ],
+      "required": true,
+      "archipelago": "fiji"
+    },
+    {
+      "id": "vanua-levu",
+      "name": "Vanua Levu",
+      "location": [
+        179.38,
+        -16.6
+      ],
+      "required": true,
+      "archipelago": "fiji"
+    },
+    {
+      "id": "savaii",
+      "name": "Savaiʻi",
+      "location": [
+        -172.41,
+        -13.62
+      ],
+      "required": true,
+      "archipelago": "samoa"
+    },
+    {
+      "id": "upolu",
+      "name": "Upolu",
+      "location": [
+        -171.76,
+        -13.91
+      ],
+      "required": true,
+      "archipelago": "samoa"
+    },
+    {
+      "id": "tutuila",
+      "name": "Tutuila",
+      "location": [
+        -170.7076777,
+        -14.3023223
+      ],
+      "required": true,
+      "archipelago": "samoa"
+    },
+    {
+      "id": "santa-isabel",
+      "name": "Santa Isabel",
+      "location": [
+        159.1215307,
+        -8.1263045
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "bougainville",
+      "name": "Bougainville",
+      "location": [
+        155.55,
+        -6.32
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "guadalcanal",
+      "name": "Guadalcanal",
+      "location": [
+        160.12,
+        -9.66
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "malaita",
+      "name": "Malaita",
+      "location": [
+        160.93,
+        -8.94
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "new-georgia",
+      "name": "New Georgia",
+      "location": [
+        157.28,
+        -8.29
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "choiseul",
+      "name": "Choiseul",
+      "location": [
+        157.04,
+        -7.07
+      ],
+      "required": true,
+      "archipelago": "solomon-islands"
+    },
+    {
+      "id": "okinawa",
+      "name": "Okinawa",
+      "location": [
+        127.93,
+        26.5
+      ],
+      "required": true,
+      "archipelago": "ryukyu"
+    },
+    {
+      "id": "amami",
+      "name": "Amami Ōshima",
+      "location": [
+        129.36,
+        28.31
+      ],
+      "required": true,
+      "archipelago": "ryukyu"
+    },
+    {
+      "id": "miyako",
+      "name": "Miyakojima",
+      "location": [
+        125.3,
+        24.78
+      ],
+      "required": true,
+      "archipelago": "ryukyu"
+    },
+    {
+      "id": "ishigaki",
+      "name": "Ishigaki",
+      "location": [
+        124.18,
+        24.43
+      ],
+      "required": true,
+      "archipelago": "ryukyu"
+    },
+    {
+      "id": "iturup",
+      "name": "Iturup",
+      "location": [
+        147.95,
+        45.1
+      ],
+      "required": true,
+      "archipelago": "kuril"
+    },
+    {
+      "id": "kunashir",
+      "name": "Kunashir",
+      "location": [
+        145.85,
+        44.05
+      ],
+      "required": true,
+      "archipelago": "kuril"
+    },
+    {
+      "id": "honshu",
+      "name": "Honshu",
+      "location": [
+        138.19,
+        36.2
+      ],
+      "required": true,
+      "archipelago": "japan"
+    },
+    {
+      "id": "hokkaido",
+      "name": "Hokkaido",
+      "location": [
+        142.51,
+        43.44
+      ],
+      "required": true,
+      "archipelago": "japan"
+    },
+    {
+      "id": "kyushu",
+      "name": "Kyushu",
+      "location": [
+        130.85,
+        32.52
+      ],
+      "required": true,
+      "archipelago": "japan"
+    },
+    {
+      "id": "shikoku",
+      "name": "Shikoku",
+      "location": [
+        133.54,
+        33.76
+      ],
+      "required": true,
+      "archipelago": "japan"
+    },
+    {
+      "id": "sakhalin",
+      "name": "Sakhalin",
+      "location": [
+        142.7,
+        50.43
+      ],
+      "required": true,
+      "archipelago": "northwest-pacific"
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan",
+      "location": [
+        120.98,
+        23.7
+      ],
+      "required": true,
+      "archipelago": "northwest-pacific"
+    },
+    {
+      "id": "hainan",
+      "name": "Hainan",
+      "location": [
+        109.73,
+        19.16
+      ],
+      "required": true,
+      "archipelago": "south-china-sea"
+    },
+    {
+      "id": "luzon",
+      "name": "Luzon",
+      "location": [
+        121.17,
+        16.22
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "mindanao",
+      "name": "Mindanao",
+      "location": [
+        124.94,
+        7.95
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "samar",
+      "name": "Samar",
+      "location": [
+        125.03,
+        11.94
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "panay",
+      "name": "Panay",
+      "location": [
+        122.42,
+        11.14
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "negros",
+      "name": "Negros",
+      "location": [
+        123.0,
+        10.17
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "mindoro",
+      "name": "Mindoro",
+      "location": [
+        121.14,
+        12.99
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "palawan",
+      "name": "Palawan",
+      "location": [
+        118.7,
+        9.85
+      ],
+      "required": true,
+      "archipelago": "philippines"
+    },
+    {
+      "id": "new-guinea",
+      "name": "New Guinea",
+      "location": [
+        140.53,
+        -5.51
+      ],
+      "required": true,
+      "archipelago": "bismarck-and-new-guinea"
+    },
+    {
+      "id": "new-britain",
+      "name": "New Britain",
+      "location": [
+        150.41,
+        -5.62
+      ],
+      "required": true,
+      "archipelago": "bismarck-and-new-guinea"
+    },
+    {
+      "id": "new-ireland",
+      "name": "New Ireland",
+      "location": [
+        151.89,
+        -3.22
+      ],
+      "required": true,
+      "archipelago": "bismarck-and-new-guinea"
+    },
+    {
+      "id": "borneo",
+      "name": "Borneo",
+      "location": [
+        114.02,
+        0.31
+      ],
+      "required": true,
+      "archipelago": "sunda"
+    },
+    {
+      "id": "sulawesi",
+      "name": "Sulawesi",
+      "location": [
+        120.12,
+        -2.16
+      ],
+      "required": true,
+      "archipelago": "sunda"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "location": [
+        110.31,
+        -7.46
+      ],
+      "required": true,
+      "archipelago": "sunda"
+    },
+    {
+      "id": "sumatra-island",
+      "name": "Sumatra",
+      "location": [
+        101.63,
+        -0.86
+      ],
+      "required": true,
+      "archipelago": "sunda"
+    },
+    {
+      "id": "lombok",
+      "name": "Lombok",
+      "location": [
+        116.29,
+        -8.6
+      ],
+      "required": true,
+      "archipelago": "lesser-sunda"
+    },
+    {
+      "id": "sumbawa",
+      "name": "Sumbawa",
+      "location": [
+        117.43,
+        -8.69
+      ],
+      "required": true,
+      "archipelago": "lesser-sunda"
+    },
+    {
+      "id": "flores",
+      "name": "Flores",
+      "location": [
+        121.34,
+        -8.63
+      ],
+      "required": true,
+      "archipelago": "lesser-sunda"
+    },
+    {
+      "id": "sumba",
+      "name": "Sumba",
+      "location": [
+        119.96,
+        -9.68
+      ],
+      "required": true,
+      "archipelago": "lesser-sunda"
+    },
+    {
+      "id": "timor",
+      "name": "Timor",
+      "location": [
+        125.67,
+        -9.02
+      ],
+      "required": true,
+      "archipelago": "lesser-sunda"
+    },
+    {
+      "id": "north-island",
+      "name": "North Island",
+      "location": [
+        175.7821964,
+        -38.7892314
+      ],
+      "required": true,
+      "archipelago": "new-zealand"
+    },
+    {
+      "id": "south-island",
+      "name": "South Island",
+      "location": [
+        170.12,
+        -43.71
+      ],
+      "required": true,
+      "archipelago": "new-zealand"
+    },
+    {
+      "id": "tasmania",
+      "name": "Tasmania",
+      "location": [
+        146.57,
+        -41.94
+      ],
+      "required": true,
+      "archipelago": "australia"
+    },
+    {
+      "id": "ceylon",
+      "name": "Ceylon",
+      "location": [
+        80.73,
+        7.02
+      ],
+      "required": true,
+      "archipelago": "indian-ocean"
+    }
+  ],
+  "protectedWaterways": [
+    {
+      "id": "dover-strait",
+      "name": "Dover Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          1.1,
+          50.76
+        ],
+        [
+          1.42,
+          50.99
+        ],
+        [
+          1.68,
+          51.1
+        ],
+        [
+          2.12,
+          51.23
+        ]
+      ]
+    },
+    {
+      "id": "messina-strait",
+      "name": "Strait of Messina",
+      "kind": "strait",
+      "coordinates": [
+        [
+          15.578,
+          38.11
+        ],
+        [
+          15.667,
+          38.3
+        ]
+      ]
+    },
+    {
+      "id": "gibraltar-strait",
+      "name": "Strait of Gibraltar",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -5.65,
+          35.96
+        ],
+        [
+          -5.41,
+          35.99
+        ]
+      ]
+    },
+    {
+      "id": "bosphorus",
+      "name": "Bosphorus",
+      "kind": "strait",
+      "coordinates": [
+        [
+          28.98,
+          40.95
+        ],
+        [
+          28.994,
+          40.98
+        ],
+        [
+          28.997,
+          41.021
+        ],
+        [
+          29.024,
+          41.038
+        ],
+        [
+          29.046,
+          41.06
+        ],
+        [
+          29.059,
+          41.091
+        ],
+        [
+          29.072,
+          41.122
+        ],
+        [
+          29.065,
+          41.159
+        ],
+        [
+          29.085,
+          41.183
+        ],
+        [
+          29.111,
+          41.201
+        ],
+        [
+          29.129,
+          41.227
+        ],
+        [
+          29.157,
+          41.243
+        ],
+        [
+          29.16,
+          41.243
+        ]
+      ]
+    },
+    {
+      "id": "dardanelles",
+      "name": "Dardanelles",
+      "kind": "strait",
+      "coordinates": [
+        [
+          26.145,
+          40.019
+        ],
+        [
+          26.185,
+          40.023
+        ],
+        [
+          26.226,
+          40.026
+        ],
+        [
+          26.26,
+          40.036
+        ],
+        [
+          26.29,
+          40.05
+        ],
+        [
+          26.316,
+          40.068
+        ],
+        [
+          26.335,
+          40.093
+        ],
+        [
+          26.356,
+          40.116
+        ],
+        [
+          26.381,
+          40.135
+        ],
+        [
+          26.381,
+          40.179
+        ],
+        [
+          26.397,
+          40.207
+        ],
+        [
+          26.435,
+          40.213
+        ],
+        [
+          26.468,
+          40.224
+        ],
+        [
+          26.495,
+          40.241
+        ],
+        [
+          26.515,
+          40.265
+        ],
+        [
+          26.542,
+          40.282
+        ],
+        [
+          26.571,
+          40.297
+        ],
+        [
+          26.6,
+          40.312
+        ],
+        [
+          26.623,
+          40.333
+        ],
+        [
+          26.644,
+          40.356
+        ],
+        [
+          26.663,
+          40.381
+        ],
+        [
+          26.688,
+          40.4
+        ],
+        [
+          26.716,
+          40.416
+        ],
+        [
+          26.743,
+          40.433
+        ],
+        [
+          26.787,
+          40.433
+        ],
+        [
+          26.79,
+          40.433
+        ]
+      ]
+    },
+    {
+      "id": "bering",
+      "name": "Bering Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -169.62,
+          65.27
+        ],
+        [
+          -169.45,
+          65.93
+        ],
+        [
+          -169.05,
+          66.45
+        ]
+      ]
+    },
+    {
+      "id": "malacca",
+      "name": "Malacca Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          99.42,
+          5.75
+        ],
+        [
+          100.75,
+          3.55
+        ],
+        [
+          101.33,
+          2.77
+        ],
+        [
+          102.38,
+          1.81
+        ],
+        [
+          103.42,
+          1.27
+        ]
+      ]
+    },
+    {
+      "id": "lombok-strait",
+      "name": "Lombok Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          115.72,
+          -9.0
+        ],
+        [
+          115.7,
+          -8.6
+        ],
+        [
+          115.72,
+          -8.26
+        ]
+      ]
+    },
+    {
+      "id": "taiwan-strait",
+      "name": "Taiwan Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          118.55,
+          22.72
+        ],
+        [
+          119.0,
+          23.98
+        ],
+        [
+          120.38,
+          25.39
+        ]
+      ]
+    },
+    {
+      "id": "korea-strait",
+      "name": "Korea Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          128.55,
+          33.68
+        ],
+        [
+          129.07,
+          34.6
+        ],
+        [
+          129.68,
+          35.0
+        ]
+      ]
+    },
+    {
+      "id": "torres",
+      "name": "Torres Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          141.71,
+          -10.51
+        ],
+        [
+          142.2,
+          -10.52
+        ],
+        [
+          142.53,
+          -10.51
+        ],
+        [
+          143.14,
+          -10.57
+        ]
+      ]
+    },
+    {
+      "id": "cook",
+      "name": "Cook Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          174.85,
+          -41.61
+        ],
+        [
+          174.53,
+          -41.39
+        ],
+        [
+          174.32,
+          -41.14
+        ]
+      ]
+    },
+    {
+      "id": "bass",
+      "name": "Bass Strait",
+      "kind": "strait",
+      "coordinates": [
+        [
+          144.1,
+          -40.12
+        ],
+        [
+          145.6,
+          -40.12
+        ],
+        [
+          146.82,
+          -40.0
+        ],
+        [
+          148.31,
+          -40.01
+        ]
+      ]
+    },
+    {
+      "id": "drake",
+      "name": "Drake Passage",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -71.6,
+          -56.68
+        ],
+        [
+          -64.4,
+          -56.68
+        ],
+        [
+          -58.0,
+          -56.68
+        ]
+      ]
+    },
+    {
+      "id": "bab-el-mandeb",
+      "name": "Bab el-Mandeb",
+      "kind": "strait",
+      "coordinates": [
+        [
+          43.08,
+          13.07
+        ],
+        [
+          43.25,
+          12.76
+        ],
+        [
+          43.44,
+          12.63
+        ],
+        [
+          43.76,
+          12.4
+        ]
+      ]
+    },
+    {
+      "id": "hormuz",
+      "name": "Strait of Hormuz",
+      "kind": "strait",
+      "coordinates": [
+        [
+          55.41,
+          26.12
+        ],
+        [
+          56.12,
+          26.63
+        ],
+        [
+          56.69,
+          26.59
+        ],
+        [
+          57.15,
+          25.97
+        ]
+      ]
+    },
+    {
+      "id": "mozambique-channel",
+      "name": "Mozambique Channel",
+      "kind": "strait",
+      "coordinates": [
+        [
+          40.51,
+          -17.09
+        ],
+        [
+          42.08,
+          -18.54
+        ],
+        [
+          42.38,
+          -21.5
+        ]
+      ]
+    },
+    {
+      "id": "yucatan-channel",
+      "name": "Yucatán Channel",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -85.95,
+          21.48
+        ],
+        [
+          -85.36,
+          21.91
+        ],
+        [
+          -85.03,
+          22.43
+        ]
+      ]
+    },
+    {
+      "id": "florida-strait",
+      "name": "Straits of Florida",
+      "kind": "strait",
+      "coordinates": [
+        [
+          -84.35,
+          24.25
+        ],
+        [
+          -82.8,
+          24.14
+        ],
+        [
+          -80.94,
+          24.24
+        ],
+        [
+          -79.87,
+          25.1
+        ]
+      ]
+    }
+  ],
+  "navigableWater": [
+    [
+      51.8,
+      42.22
+    ],
+    [
+      19.2,
+      59.6
+    ],
+    [
+      33.7,
+      43.1
+    ]
+  ],
+  "shorelinePatches": [
+    {
+      "id": "gshhg-world-johnston",
+      "file": "data/world-johnston-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 190.42,
+        "south": 16.67,
+        "east": 190.53,
+        "north": 16.8
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "38ea6c64105d9f8837d4d616a1fd36f06087988d72ee1c4b98fc68d197f4839a",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-chuuk",
+      "file": "data/world-chuuk-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 151.51,
+        "south": 7.23,
+        "east": 152.02,
+        "north": 7.56
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "ffbc0d97a46c8d36da3842ee4745919130ecc9d3c30cc18cee3707ae882b7b59",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-kwajalein",
+      "file": "data/world-kwajalein-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 166.76,
+        "south": 8.52,
+        "east": 167.88,
+        "north": 9.43
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "002885c5d41c611b8833120dbaf85010126aaef66e3f0ef3ed50c06fb7e47cb0",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-majuro",
+      "file": "data/world-majuro-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 170.9,
+        "south": 7.0,
+        "east": 171.42,
+        "north": 7.22
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "fb756bd02d061b512e229f42385c42f09bb9f65e6f685a966ef73655fda6be84",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-enewetak",
+      "file": "data/world-enewetak-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 161.91,
+        "south": 11.27,
+        "east": 162.45,
+        "north": 11.73
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "f091c5dbd69bbe8f6319d107a976afd452d31b93fa44bc47aae9a1a40785cb07",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-american-samoa",
+      "file": "data/world-american-samoa-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 189.13,
+        "south": -14.4,
+        "east": 189.47,
+        "north": -14.21
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "85e95c140b10e2f0f8a479769f6ec6650c980fa68863660666122c9f48c2c3e3",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-marianas",
+      "file": "data/world-marianas-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 145.48,
+        "south": 14.78,
+        "east": 145.86,
+        "north": 15.31
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "3fbc4d11a86b666d4afa361779efba8694efb473d4e40c9a6ef5f91905c34554",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-world-santa-isabel",
+      "file": "data/world-santa-isabel-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 158.35,
+        "south": -8.6,
+        "east": 159.95,
+        "north": -7.35
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "6f477b1768c2dcea4b02053ce6c80c0f17d1d9bff4ef8054f4563790f0890796",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    },
+    {
+      "id": "gshhg-turkish-straits",
+      "file": "data/turkish-straits-gshhg-2.3.7.geojson",
+      "bounds": {
+        "west": 26,
+        "south": 39.9,
+        "east": 29.4,
+        "north": 41.32
+      },
+      "uri": "https://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip",
+      "sha256": "4ed5c3490287e1dae72124deaa25b84bffb8bca2ff842014c227209f672196f2",
+      "version": "GSHHG 2.3.7 full resolution level 1 crop",
+      "attribution": "Paul Wessel (University of Hawaii) and Walter H. F. Smith (NOAA)",
+      "rights": "LGPL-3.0-or-later; see GSHHG notice"
+    }
+  ]
+}
