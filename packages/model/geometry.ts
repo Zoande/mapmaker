@@ -38,24 +38,56 @@ function segmentsTouch(a: Point, b: Point, c: Point, d: Point): boolean {
     || cb === 0 && withinSegment(c, d, b);
 }
 
+function segmentsCrossOrOverlap(a: Point, b: Point, c: Point, d: Point): boolean {
+  const ac = turn(a, b, c), ad = turn(a, b, d), ca = turn(c, d, a), cb = turn(c, d, b);
+  const opposite = (x: number, y: number) => x < 0 && y > 0 || x > 0 && y < 0;
+  if (opposite(ac, ad) && opposite(ca, cb)) return true;
+  if (ac !== 0 || ad !== 0 || ca !== 0 || cb !== 0) return false;
+  const axis = a[0] !== b[0] ? 0 : 1;
+  return Math.min(Math.max(a[axis], b[axis]), Math.max(c[axis], d[axis]))
+    > Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis]));
+}
+
+function ringSegments(ring: Ring, group: number) {
+  return ring.map((a, index) => {
+    const b = ring[(index + 1) % ring.length];
+    return { a, b, index, group, minX: Math.min(a[0], b[0]), maxX: Math.max(a[0], b[0]),
+      minY: Math.min(a[1], b[1]), maxY: Math.max(a[1], b[1]) };
+  });
+}
+type RingSegment = ReturnType<typeof ringSegments>[number];
+
+function intersects(segments: RingSegment[], eligible: (a: RingSegment, b: RingSegment) => boolean,
+  intersection = segmentsTouch,
+) {
+  segments.sort((a, b) => a.minX - b.minX || a.minY - b.minY || a.index - b.index);
+  let active: RingSegment[] = [];
+  for (const segment of segments) {
+    active = active.filter(previous => previous.maxX >= segment.minX);
+    for (const previous of active) {
+      if (previous.maxY >= segment.minY && segment.maxY >= previous.minY
+          && eligible(previous, segment) && intersection(previous.a, previous.b, segment.a, segment.b)) return true;
+    }
+    active.push(segment);
+  }
+  return false;
+}
+
 export function isSimpleRing(ring: Ring): boolean {
   if (ringMeasurements(ring).area === 0) return false;
-  return ring.every((a, i) => {
+  const hasFold = ring.some((a, i) => {
     const b = ring[(i + 1) % ring.length];
     const c = ring[(i + 2) % ring.length];
-    if (samePoint(a, b) || turn(a, b, c) === 0 && (withinSegment(a, b, c) || withinSegment(b, c, a))) {
-      return false;
-    }
-    for (let j = i + 2; j < ring.length; j++) {
-      if (i === 0 && j === ring.length - 1) continue;
-      if (segmentsTouch(a, b, ring[j], ring[(j + 1) % ring.length])) return false;
-    }
-    return true;
+    return samePoint(a, b) || turn(a, b, c) === 0 && (withinSegment(a, b, c) || withinSegment(b, c, a));
+  });
+  return !hasFold && !intersects(ringSegments(ring, 0), (a, b) => {
+    const offset = Math.abs(a.index - b.index);
+    return offset > 1 && offset < ring.length - 1;
   });
 }
 
-export function ringsTouch(a: Ring, b: Ring): boolean {
-  return a.some((p, i) => b.some((q, j) => segmentsTouch(p, a[(i + 1) % a.length], q, b[(j + 1) % b.length])));
+export function ringsCrossOrShareEdge(a: Ring, b: Ring): boolean {
+  return intersects([...ringSegments(a, 0), ...ringSegments(b, 1)], (x, y) => x.group !== y.group, segmentsCrossOrOverlap);
 }
 
 export function ringContains(ring: Ring, [x, y]: Point): boolean {
@@ -63,6 +95,8 @@ export function ringContains(ring: Ring, [x, y]: Point): boolean {
   for (let i = 0; i < ring.length; i++) {
     const [ax, ay] = ring[i];
     const [bx, by] = ring[(i + 1) % ring.length];
+    if (x >= Math.min(ax, bx) && x <= Math.max(ax, bx) && y >= Math.min(ay, by) && y <= Math.max(ay, by)
+        && turn(ring[i], ring[(i + 1) % ring.length], [x, y]) === 0) return false;
     if ((ay > y) !== (by > y) && x < ax + ((bx - ax) * (y - ay)) / (by - ay)) inside = !inside;
   }
   return inside;

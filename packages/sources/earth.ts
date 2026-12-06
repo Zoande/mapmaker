@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import clipping from 'polygon-clipping';
 import type { Geom } from 'polygon-clipping';
-import { idSchema, normalizedGeographySchema, pointSchema } from '../model/geography.js';
+import { idSchema, normalizedGeographySchema, pointSchema, sha256Schema } from '../model/geography.js';
 import type { GeographySource, NormalizedGeography } from '../model/geography.js';
 import { ringContains, ringMeasurements, samePoint } from '../model/geometry.js';
 import type { Point } from '../model/geometry.js';
@@ -33,9 +33,14 @@ export const earthConfigSchema = z.strictObject({
     south: z.number().min(-90).max(90), north: z.number().min(-90).max(90),
   }),
   mapWidth: z.number().positive(),
+  mapHeight: z.number().positive().optional(),
   columns: z.int().min(3).max(4096),
   wrapX: z.boolean().default(false),
   includeMinorIslands: z.boolean().default(false),
+  relief: z.strictObject({
+    uri: z.url({ protocol: /^https$/ }), sha256: sha256Schema,
+    version: label, attribution: label, rights: label,
+  }).optional(),
   landmarks: z.array(z.strictObject({
     id: idSchema, name: label, location: pointSchema, required: z.boolean().default(false),
     archipelago: idSchema.optional(),
@@ -62,10 +67,11 @@ export function earthProjection(config: EarthConfig) {
   const xKmPerDegree = authalicRadiusKm * radians * cosParallel;
   const kmPerMapUnit = (east - west) * xKmPerDegree / mapWidth;
   const mapsY = (lat: number) => authalicRadiusKm * (Math.sin(north * radians) - Math.sin(lat * radians)) / cosParallel / kmPerMapUnit;
-  const height = mapsY(south);
+  const height = config.mapHeight ?? mapsY(south);
+  const heightScale = height / mapsY(south);
   const project = ([longitude, latitude]: Point): [number, number] => [
     Math.min(mapWidth, Math.max(0, (longitude - west) * xKmPerDegree / kmPerMapUnit)),
-    Math.min(height, Math.max(0, mapsY(latitude))),
+    Math.min(height, Math.max(0, mapsY(latitude) * heightScale)),
   ];
   const unwrap = ([longitude, latitude]: Point): Point => {
     const centre = (west + east) / 2;
@@ -73,7 +79,8 @@ export function earthProjection(config: EarthConfig) {
   };
   return {
     height, project, unwrap, kmPerMapUnit,
-    description: { kind: 'cylindrical-equal-area' as const, west, north, standardParallel, kmPerMapUnit },
+    description: { kind: 'cylindrical-equal-area' as const, west, north, standardParallel, kmPerMapUnit,
+      ...(config.mapHeight ? { heightScale } : {}) },
   };
 }
 
@@ -93,7 +100,21 @@ const featureCollection = z.object({
   features: z.array(z.object({ geometry: geometries, properties: z.record(z.string(), z.unknown()) })),
 });
 type Features = z.infer<typeof featureCollection>['features'];
-type EarthInput = { config: EarthConfig; layers: Partial<Record<EarthLayer, Uint8Array>> };
+type EarthInput = { config: EarthConfig; layers: Partial<Record<EarthLayer, Uint8Array>>; relief?: Uint8Array };
+
+function parseRelief(bytes: Uint8Array): NonNullable<NormalizedGeography['reliefField']> {
+  const [header, units, ...lines] = Buffer.from(bytes).toString('utf8').trim().split(/\r?\n/);
+  if (header !== 'latitude,longitude,altitude' || units !== 'degrees_north,degrees_east,m') throw new Error('Unsupported relief CSV grid');
+  const data = lines.map(line => line.split(',').map(Number));
+  const rows = [...new Set(data.map(row => row[0]))], columns = [...new Set(data.map(row => row[1]))];
+  const south = rows[0], west = columns[0], stepX = columns[1] - west, stepY = rows[1] - south;
+  if (data.length !== rows.length * columns.length || !(stepX > 0) || !(stepY > 0)
+      || data.some(([y, x, elevation], i) => Math.abs(x - (west + i % columns.length * stepX)) > 1e-5
+        || Math.abs(y - (south + Math.floor(i / columns.length) * stepY)) > 1e-5 || !Number.isInteger(elevation))) {
+    throw new Error('Relief CSV must be a complete regular latitude/longitude grid');
+  }
+  return { west, south, stepX, stepY, columns: columns.length, rows: rows.length, elevation: data.map(row => row[2]) };
+}
 
 function range(points: readonly Point[]): Bounds {
   let west = Infinity, east = -Infinity, south = Infinity, north = -Infinity;
@@ -164,10 +185,14 @@ function cropLines(features: Features, bounds: Bounds, kind: 'river' | 'coastlin
 }
 
 export const naturalEarth: GeographySource<EarthInput> = {
-  normalize({ config: input, layers }) {
+  normalize({ config: input, layers, relief }) {
     const config = earthConfigSchema.parse(input);
     const { west, east, south, north } = config.bounds;
     const { project, unwrap, height, kmPerMapUnit, description } = earthProjection(config);
+    if (config.relief && (!relief || sha256(Buffer.from(relief)) !== config.relief.sha256)) {
+      throw new Error('Missing or unpinned relief source');
+    }
+    const reliefField = config.relief && relief ? parseRelief(relief) : undefined;
     const keys = (Object.keys(earthLayers) as EarthLayer[]).filter(layer => layer !== 'minor-islands' || config.includeMinorIslands);
     const features = new Map<EarthLayer, Features>();
     for (const key of keys) {
@@ -190,7 +215,7 @@ export const naturalEarth: GeographySource<EarthInput> = {
       });
       const area = ringMeasurements(outer).area - holes.reduce((sum, ring) => sum + ringMeasurements(ring).area, 0);
       if (area <= 1e-8) continue; // Degenerate boolean-operation remnants far below a cell.
-      land.push({ id: 'ne-land-' + land.length, polygons: [{ outer, holes }], areaKm2: area * kmPerMapUnit ** 2 });
+      land.push({ id: 'ne-land-' + land.length, polygons: [{ outer, holes }], areaKm2: area * kmPerMapUnit ** 2 / (description.heightScale ?? 1) });
     }
 
     const constraints: NormalizedGeography['constraints'] = [];
@@ -237,12 +262,15 @@ export const naturalEarth: GeographySource<EarthInput> = {
         extent: { width: config.mapWidth, height },
         topology: config.wrapX ? 'periodic-x' : 'bounded',
         resolution: { width: config.columns, height: Math.max(3, Math.round(height / config.mapWidth * config.columns)) },
-        sources: keys.map(layer => ({
-          id: 'natural-earth-' + layer, version: earthVersion, uri: earthUrl(layer), sha256: earthLayers[layer][1],
-          rights: 'Public Domain (Natural Earth terms of use)', attribution: 'Made with Natural Earth',
-        })),
+        sources: [
+          ...keys.map(layer => ({
+            id: 'natural-earth-' + layer, version: earthVersion, uri: earthUrl(layer), sha256: earthLayers[layer][1],
+            rights: 'Public Domain (Natural Earth terms of use)', attribution: 'Made with Natural Earth',
+          })),
+          ...(config.relief ? [{ id: 'earth-relief', ...config.relief }] : []),
+        ],
       },
-      land, settlements, waterways, constraints,
+      land, settlements, waterways, constraints, ...(reliefField ? { reliefField } : {}),
     });
   },
 };

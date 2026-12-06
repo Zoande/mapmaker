@@ -1,19 +1,36 @@
 import { z } from 'zod';
-import { isSimpleRing, ringContains, ringsTouch } from './geometry.js';
+import { isSimpleRing, ringContains, ringsCrossOrShareEdge } from './geometry.js';
 
 export const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/);
 export const pointSchema = z.tuple([z.number(), z.number()]);
 const nonempty = z.string().min(1);
 export const idSchema = z.string().regex(/^[a-z][a-z0-9-]*$/);
 const ring = z.array(pointSchema).min(3).refine(isSimpleRing, 'Expected a simple, positive-area open ring');
+function ringBounds(points: readonly (readonly [number, number])[]) {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const [x, y] of points) {
+    minX = Math.min(minX, x); minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+  }
+  return { minX, minY, maxX, maxY };
+}
+
 export const polygonSchema = z.strictObject({ outer: ring, holes: z.array(ring) }).superRefine(({ outer, holes }, ctx) => {
+  const limits = holes.map(ringBounds);
   for (const [i, hole] of holes.entries()) {
-    if (!ringContains(outer, hole[0]) || ringsTouch(outer, hole)) {
+    if (!hole.some(point => ringContains(outer, point)) || ringsCrossOrShareEdge(outer, hole)) {
       ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Hole must be strictly inside its outer ring' });
     }
-    if (holes.slice(0, i).some(other =>
-      ringsTouch(hole, other) || ringContains(hole, other[0]) || ringContains(other, hole[0]))) {
-      ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Holes must be disjoint' });
+    const a = limits[i];
+    for (let j = 0; j < i; j++) {
+      const b = limits[j];
+      if (a.maxX < b.minX || b.maxX < a.minX || a.maxY < b.minY || b.maxY < a.minY) continue;
+      const other = holes[j];
+      if (ringsCrossOrShareEdge(hole, other)
+          || other.some(point => ringContains(hole, point)) || hole.some(point => ringContains(other, point))) {
+        ctx.addIssue({ code: 'custom', path: ['holes', i], message: 'Holes must be disjoint' });
+        break;
+      }
     }
   }
 });
@@ -31,6 +48,7 @@ export const manifestSchema = z.strictObject({
       kind: z.literal('cylindrical-equal-area'),
       west: z.number(), north: z.number(), standardParallel: z.number(),
       kmPerMapUnit: z.number().positive(),
+      heightScale: z.number().positive().optional(),
     }).optional(),
   }),
   extent: z.strictObject({ width: z.number().positive(), height: z.number().positive() }),
@@ -64,6 +82,10 @@ export const normalizedGeographySchema = z.strictObject({
     points: z.array(pointSchema).min(2),
     protected: z.boolean(),
   })).optional(),
+  reliefField: z.strictObject({
+    west: z.number(), south: z.number(), stepX: z.number().positive(), stepY: z.number().positive(),
+    columns: z.int().min(2), rows: z.int().min(2), elevation: z.array(z.int()),
+  }).refine(field => field.columns * field.rows === field.elevation.length, 'Relief field has the wrong number of samples').optional(),
   landscape: z.array(z.strictObject({
     point: pointSchema, radius: z.number().positive(),
     relief: z.number().min(0).max(1), fertility: z.number().min(0).max(1),

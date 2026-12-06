@@ -31,7 +31,25 @@ export async function prepareEarth(configPath: string, cache: string, out: strin
     }
     return [layer, bytes];
   })));
-  const geography = naturalEarth.normalize({ config, layers });
+  let relief: Buffer | undefined;
+  if (config.relief) {
+    const file = join(cache, 'relief-' + config.relief.sha256 + '.csv');
+    try {
+      relief = await readFile(file);
+    } catch (error) {
+      if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+      if (offline) throw new Error('Offline cache is missing ' + file);
+      const response = await fetch(config.relief.uri, { signal: AbortSignal.timeout(90_000) });
+      if (!response.ok) throw new Error('Relief download returned HTTP ' + response.status);
+      relief = Buffer.from(await response.arrayBuffer());
+      if (sha256(relief) !== config.relief.sha256) throw new Error('Relief source checksum mismatch');
+      await writeFile(file, relief, { flag: 'wx' }).catch(async error => {
+        if (error.code !== 'EEXIST') throw error;
+        relief = await readFile(file);
+      });
+    }
+  }
+  const geography = naturalEarth.normalize({ config, layers, relief });
   await writeNewDirectory(out, { 'geography.json': canonicalJson(geography) });
   return { output: out, landFeatures: geography.land.length, settlements: geography.settlements?.length ?? 0 };
 }

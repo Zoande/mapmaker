@@ -4,6 +4,7 @@ import type { NormalizedGeography } from '../model/geography.js';
 import type { Point } from '../model/geometry.js';
 import { distribution, histogram } from '../analysis/statistics.js';
 import { components, distanceSteps, Grid } from './grid.js';
+import { resolveSubcellChannels } from './channel-resolution.js';
 import { scanPolygon } from './scanline.js';
 
 const count = z.int().nonnegative();
@@ -22,6 +23,8 @@ export const islandPolicySchema = z.strictObject({
   excludedFeatures: z.array(idSchema).default([]),
   maxEnlargementRatio: z.number().min(1).max(25).default(1),
   minNavigableChannelWidth: oddWidth.default(1),
+  channelSubsamples: z.int().min(3).max(9).optional(),
+  maxChannelLandCellsPerLeg: z.int().min(1).max(100).optional(),
   allowDecorativeIslands: z.literal(false).default(false),
 }).superRefine((policy, ctx) => {
   const regions = new Set<string>();
@@ -199,10 +202,13 @@ function centerOf(grid: Grid, cells: readonly number[]) {
 export function generalize(geography: NormalizedGeography, policy: IslandPolicy) {
   const grid = geographyGrid(geography);
   const source = paintSource(geography, grid);
+  const channelCorrections = resolveSubcellChannels(grid, source, geography, policy.channelSubsamples ?? 0,
+    policy.maxChannelLandCellsPerLeg ?? 12);
   const water = hydrography(grid, source);
   const before = verifyChannels(grid, source, geography, policy.minNavigableChannelWidth);
   const land = new Int32Array(grid.size);
-  const cellArea = grid.dx * grid.dy * (geography.manifest.coordinateReference.geographicTransform?.kmPerMapUnit ?? 1) ** 2;
+  const transform = geography.manifest.coordinateReference.geographicTransform;
+  const cellArea = grid.dx * grid.dy * (transform?.kmPerMapUnit ?? 1) ** 2 / (transform?.heightScale ?? 1);
   const areaUnit = geography.manifest.coordinateReference.geographicTransform ? 'km² (equal-area cell estimate)' : 'map units²';
   const required = new Set([...policy.requiredFeatures, ...geography.constraints
     .filter(rule => rule.strength === 'hard' && rule.policy === 'require').map(rule => rule.featureId)]);
@@ -272,21 +278,29 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     });
   }
 
+  const preferredPiece = (id: string, landmark?: Point) => {
+    const matches = candidates.filter(candidate => candidate.features.includes(id));
+    if (!matches.length) return undefined;
+    if (!landmark) return matches.reduce((best, item) => item.sourceCells > best.sourceCells ? item : best);
+    const exact = sourceOrdinals[grid.at(landmark)];
+    const direct = matches.find(item => item.ordinal === exact);
+    if (direct) return direct;
+    let nearest: Candidate | undefined, distance = Math.hypot(grid.dx, grid.dy) * 1.5;
+    for (const candidate of matches) for (const cell of candidate.cells) {
+      const current = grid.distance(grid.point(cell), landmark);
+      if (current < distance) { distance = current; nearest = candidate; }
+    }
+    return nearest;
+  };
   const requiredComponents = new Set<number>();
   for (const id of required) {
     const feature = geography.land.find(item => item.id === id)!;
-    const matches = candidates.filter(candidate => candidate.features.includes(id));
-    if (!matches.length) throw new Error('Required land feature ' + id + ' vanishes at the working resolution');
-    const preferred = feature.landmark
-      ? sourceOrdinals[grid.at(feature.landmark)]
-      : matches.reduce((best, item) => item.sourceCells > best.sourceCells ? item : best).ordinal;
-    if (!matches.some(item => item.ordinal === preferred)) {
-      throw new Error('Required landmark ' + id + ' has no matching working-grid land at its location');
-    }
-    requiredComponents.add(preferred);
+    const preferred = preferredPiece(id, feature.landmark);
+    if (!preferred) throw new Error('Required land feature ' + id + ' vanishes or lacks matching land near its landmark at the working resolution');
+    requiredComponents.add(preferred.ordinal);
   }
   for (const feature of geography.land.filter(item => item.landmark)) {
-    const preferred = sourceOrdinals[grid.at(feature.landmark!)];
+    const preferred = preferredPiece(feature.id, feature.landmark)?.ordinal;
     for (const candidate of candidates) {
       if (candidate.features.includes(feature.id) && candidate.ordinal !== preferred && candidate.name === feature.name) candidate.name = null;
     }
@@ -396,6 +410,7 @@ export function generalize(geography: NormalizedGeography, policy: IslandPolicy)
     sourceComponents: candidates.length, retainedComponents: retained.length, dispositionCounts: histogram(candidates.map(c => c.policy)),
     optionalBudgetUsed: used, absentFeatures: unrepresented,
     protectedWaterways: { source: before, playable: after },
+    ...(channelCorrections.length ? { channelCorrections } : {}),
     sourceArea: candidates.reduce((sum, c) => sum + c.sourceCells * cellArea, 0),
     playableArea: retained.reduce((sum, c) => sum + c.cells.length * cellArea, 0),
     retainedAreas: distribution(retained.map(c => c.cells.length * cellArea)),
