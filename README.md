@@ -34,6 +34,8 @@ Run `prepare-earth` to produce a normalized Earth crop from pinned Natural Earth
 
 The [Europe at War refinement](docs/europe-at-war-refinement.md) covers the replacement candidate, original faction roster, evaluation and isolated Ironfronts build.
 
+The [World at War review](docs/world-at-war-review.md) covers the periodic world candidate, Pacific landfalls, route verification, and the isolated global campaign build.
+
 ## Generate a playable theatre
 
 ```sh

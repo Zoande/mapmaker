@@ -31,3 +31,7 @@ See [ADR 0001](adr/0001-raster-partition-and-independent-inputs.md) for the init
 The Earth adapter stores the cylindrical equal-area transform and pinned source provenance. The source and playable coast stay distinct. The core grades optional islands by footprint, geography, settlement evidence and navigable access before any province allocation. The [geography review](geography-review.md) records the first visual checks and the clipping comparison.
 
 Campaign generation adds bounded connected region growth, shared border extraction, typed movement and strict validation. Game-specific export rules live in `packages/exporters/ironfronts.ts`. See [ADR 0002](adr/0002-connected-campaigns.md) and the [M2 review](campaign-review.md).
+
+## Global maps
+
+The Earth adapter clips periodic inputs in longitude tiles and carries the projection and relief registration as explicit metadata. The core reconnects land across the cut, uses a periodic nearest-control index for large territorial queries, and routes verified passages with the same water graph as normal sea travel. Scenario data supplies the faction quotas, ports, and protected landfalls. Resource calibration is part of the exporter profile. See [ADR 0002](adr/0002-connected-campaigns.md) and the [World at War review](world-at-war-review.md).

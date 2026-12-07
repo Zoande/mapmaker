@@ -1,0 +1,6278 @@
+{
+  "version": 1,
+  "packageId": "mapmaker-world-at-war-review-re07a91bb-2489d1368746",
+  "referenceProvenance": {
+    "commit": "ee907b6a21a6e6f8eee30da6dec770aec3f2353f",
+    "files": {
+      "geometry/province_polygons_decoded.json": "7059f888a4d389683a1c77bfa973ef162be10507821e2be8916208c05da1c3f3",
+      "geometry/terrain_marker_positions.json": "a839ee8294d813b63d6ea415c626a1aeb3af2cad1125c6a0b955344eca9e5d00",
+      "metadata/countries.json": "ac318ae99ed7f6d5bb58f055ff9c12528b0e24a210cae5ae944f5b9fd017e367",
+      "metadata/initial_ownership.json": "cac2281376b25e1bc9a93b571f0f03295d9d5f08457546012410190c5b262479",
+      "metadata/map_metadata.json": "8b5ebdd86377e7ba842fd48483ae861bc978a00876348da79b70ace351a81438",
+      "metadata/provinces.json": "1e1fb8c30d970fee957c37088ea8567de1693b14cfaa25fbefe0e6bbed617c95",
+      "movement/connection_segments.json": "4ebbb162406562f6d5400c03a70673be28a1578a42cf3d90e98c2d1388e0c779",
+      "movement/network_nodes.json": "c024c01f4e4b3a12b869e846bce4b713026d69895d1fd1c73df35a961652161a",
+      "topology/logical_border_segments.json": "75683b612cb443c5601cae82e1f998ac3b33bbec84ad876f698d0e6ecad018d1",
+      "topology/province_adjacency.json": "3109383ba2ad1c46ecc37ded03d8adba992cd42960a62d76cc71326cebe14baf"
+    },
+    "sha256": "86e6d868222c7cdecf0c5544de27d0305e1457b4a312823381f08b8c43f61bc7",
+    "verification": "git-tree"
+  },
+  "referenceProvinceMetrics": {
+    "area": {
+      "count": 3303,
+      "max": 438232.5,
+      "mean": 9461.932788374204,
+      "min": 167.5,
+      "p10": 1217.7,
+      "p50": 7279,
+      "p90": 18000.500000000007
+    },
+    "coastalAnchorClearanceSteps": {
+      "count": 1159,
+      "max": 31,
+      "mean": 4.519413287316652,
+      "min": 1,
+      "p10": 1,
+      "p50": 3,
+      "p90": 9
+    },
+    "coastalProvinces": 1163,
+    "compactness": {
+      "count": 3303,
+      "max": 0.9689944060746208,
+      "mean": 0.6353281274748048,
+      "min": 0.04082027058628956,
+      "p10": 0.46983477723813494,
+      "p50": 0.6347494600748392,
+      "p90": 0.8327963030262331
+    },
+    "degree": {
+      "count": 3303,
+      "max": 10,
+      "mean": 4.726006660611565,
+      "min": 0,
+      "p10": 2,
+      "p50": 5,
+      "p90": 7
+    },
+    "incidentCenterDistances": {
+      "count": 15610,
+      "max": 579.2797251760154,
+      "mean": 110.76470154416073,
+      "min": 15.524174696260024,
+      "p10": 56.435804238089844,
+      "p50": 101.11874208078342,
+      "p90": 175.90054007876154
+    },
+    "mainRingVertices": {
+      "count": 3303,
+      "max": 153,
+      "mean": 36.89312745988495,
+      "min": 7,
+      "p10": 18,
+      "p50": 37,
+      "p90": 53
+    },
+    "population": {
+      "count": 3298,
+      "max": 805885,
+      "mean": 87693.20588235294,
+      "min": 2756,
+      "p10": 34568.2,
+      "p50": 54928,
+      "p90": 237965.00000000012
+    },
+    "provinces": 3303,
+    "provincesWithoutPopulation": 5
+  },
+  "selectedSeed19482": {
+    "worldSha256": "2489d13687466d62020ecde8adfc093f43b7bc09a3209ff023bb124dd23da1c2",
+    "provinceCount": 3303,
+    "countryCount": 200,
+    "coastalProvinces": 1147,
+    "zeroLandDegree": 101,
+    "adjacencyPairs": 8126,
+    "portCount": 284,
+    "routeCounts": {
+      "port": 284,
+      "road": 8126,
+      "sea": 397
+    },
+    "area": {
+      "count": 3303,
+      "max": 1187614.1786743053,
+      "mean": 8298.079316836118,
+      "min": 356.1007346854188,
+      "p10": 2271.2245193501703,
+      "p50": 5954.6007088162205,
+      "p90": 13814.252638658936
+    },
+    "compactness": {
+      "count": 3303,
+      "max": 0.9284466425222786,
+      "mean": 0.6325703308123013,
+      "min": 0.0444132396372011,
+      "p10": 0.449844446183427,
+      "p50": 0.6576215794478041,
+      "p90": 0.7758021307361468
+    },
+    "mainRingVertices": {
+      "count": 3303,
+      "max": 1956,
+      "mean": 49.30881017257039,
+      "min": 4,
+      "p10": 26,
+      "p50": 44,
+      "p90": 73
+    },
+    "adjacentCenterDistance": {
+      "count": 8126,
+      "max": 781.994294311003,
+      "mean": 101.20592206538399,
+      "min": 19.8662109375,
+      "p10": 50.43505614542878,
+      "p50": 92.95141752948693,
+      "p90": 154.59868155151253
+    },
+    "roadLength": {
+      "count": 8126,
+      "max": 1466.1633907496482,
+      "mean": 104.73996348756323,
+      "min": 19.8662109375,
+      "p10": 52.9765625,
+      "p50": 95.85181029176945,
+      "p90": 159.4970056256439
+    },
+    "seaLength": {
+      "count": 397,
+      "max": 1925.9387704120081,
+      "mean": 366.0824241327858,
+      "min": 33.111779559952474,
+      "p10": 95.36775007638256,
+      "p50": 312.6095501239626,
+      "p90": 714.3951020523997
+    },
+    "unplacedUrbanSites": [
+      {
+        "name": "Skagway",
+        "owner": "british-columbia"
+      },
+      {
+        "name": "Kansas City",
+        "owner": "kentucky"
+      },
+      {
+        "name": "Monterey",
+        "owner": "north-mexico"
+      },
+      {
+        "name": "Mérida",
+        "owner": "south-mexico"
+      },
+      {
+        "name": "Nicosia",
+        "owner": "syria"
+      },
+      {
+        "name": "Rawalpindi",
+        "owner": "pakistan"
+      },
+      {
+        "name": "Naga",
+        "owner": "philippines"
+      },
+      {
+        "name": "Naryan-Mar",
+        "owner": "arkhangelsk"
+      },
+      {
+        "name": "Kirov",
+        "owner": "volga-nzhny"
+      },
+      {
+        "name": "Fort Shevchenko",
+        "owner": "kazakhstan"
+      }
+    ],
+    "boundaryRepair": "Non-simple province boundary for province 1; resolved 614 diagonal junctions",
+    "requiredSeaCorridors": 5
+  },
+  "alternateSeed40217": {
+    "worldSha256": "803d210135fcbf02e4da1368a1c467f4decdfa798aaaad789788cc66ce29ebc5",
+    "provinceCount": 3303,
+    "countryCount": 200,
+    "coastalProvinces": 1151,
+    "zeroLandDegree": 101,
+    "adjacencyPairs": 8128,
+    "portCount": 284,
+    "routeCounts": {
+      "port": 284,
+      "road": 8128,
+      "sea": 397
+    },
+    "area": {
+      "count": 3303,
+      "max": 1187614.1786743053,
+      "mean": 8298.121080491985,
+      "min": 356.1007346854188,
+      "p10": 2270.8000051738422,
+      "p50": 5920.393987996695,
+      "p90": 13825.830298013252
+    },
+    "compactness": {
+      "count": 3303,
+      "max": 0.9284466425222786,
+      "mean": 0.6330003641934756,
+      "min": 0.05214360002731366,
+      "p10": 0.44638044619802647,
+      "p50": 0.6594829887906929,
+      "p90": 0.7767509799776803
+    },
+    "mainRingVertices": {
+      "count": 3303,
+      "max": 1956,
+      "mean": 49.808658795034816,
+      "min": 8,
+      "p10": 26,
+      "p50": 44,
+      "p90": 73
+    },
+    "adjacentCenterDistance": {
+      "count": 8128,
+      "max": 833.698147482856,
+      "mean": 101.18780524265328,
+      "min": 19.8662109375,
+      "p10": 50.43505614542949,
+      "p50": 92.94521778651313,
+      "p90": 154.4595468320213
+    },
+    "roadLength": {
+      "count": 8128,
+      "max": 1489.5428057918245,
+      "mean": 104.61600735447351,
+      "min": 19.8662109375,
+      "p10": 53.44906865441592,
+      "p50": 95.85181029176945,
+      "p90": 159.49806322530512
+    },
+    "seaLength": {
+      "count": 397,
+      "max": 1925.9387704120081,
+      "mean": 382.0774081419037,
+      "min": 20.940966132239573,
+      "p10": 96.24354458989912,
+      "p50": 307.399981890227,
+      "p90": 781.5496572751446
+    },
+    "unplacedUrbanSites": [
+      {
+        "name": "Budapest",
+        "owner": "romania"
+      },
+      {
+        "name": "Skagway",
+        "owner": "british-columbia"
+      },
+      {
+        "name": "Monterey",
+        "owner": "north-mexico"
+      },
+      {
+        "name": "Mérida",
+        "owner": "south-mexico"
+      },
+      {
+        "name": "Nicosia",
+        "owner": "syria"
+      },
+      {
+        "name": "Rawalpindi",
+        "owner": "pakistan"
+      },
+      {
+        "name": "Naga",
+        "owner": "philippines"
+      },
+      {
+        "name": "Naryan-Mar",
+        "owner": "arkhangelsk"
+      },
+      {
+        "name": "Kirov",
+        "owner": "volga-nzhny"
+      },
+      {
+        "name": "Fort Shevchenko",
+        "owner": "kazakhstan"
+      }
+    ],
+    "boundaryRepair": "Non-simple province boundary for province 1; resolved 609 diagonal junctions",
+    "requiredSeaCorridors": 5
+  },
+  "worldWraps": true,
+  "projectionCalibration": {
+    "matchedIndependentCapitalNames": 162,
+    "medianVerticalError": {
+      "equalArea": 215,
+      "equidistant": 151,
+      "miller": 117
+    },
+    "medianHorizontalError": 174,
+    "notes": "The fitted Miller chart omitted high Arctic land. The comparisons use fixed west -166 degrees for the horizontal axis."
+  },
+  "indexBenchmark": {
+    "controls": 1304,
+    "queries": 29208,
+    "indexMs": 97.51065999999992,
+    "linearMs": 789.8666959999996,
+    "differentLabels": 0,
+    "maxDistanceError": 1.1368683772161603e-13
+  },
+  "islandSelection": {
+    "sourceComponents": 1353,
+    "retainedComponents": 152,
+    "dispositionCounts": {
+      "archipelago-representative": 12,
+      "omitted": 1201,
+      "optional": 22,
+      "ordinary-land": 16,
+      "required": 102
+    },
+    "protectedWaterways": {
+      "playable": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 10,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 2,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 1,
+          "widthCells": 1
+        },
+        {
+          "id": "bosphorus",
+          "pathSteps": 3,
+          "widthCells": 1
+        },
+        {
+          "id": "dardanelles",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "bering",
+          "pathSteps": 12,
+          "widthCells": 1
+        },
+        {
+          "id": "malacca",
+          "pathSteps": 55,
+          "widthCells": 1
+        },
+        {
+          "id": "lombok-strait",
+          "pathSteps": 8,
+          "widthCells": 1
+        },
+        {
+          "id": "taiwan-strait",
+          "pathSteps": 30,
+          "widthCells": 1
+        },
+        {
+          "id": "korea-strait",
+          "pathSteps": 17,
+          "widthCells": 1
+        },
+        {
+          "id": "torres",
+          "pathSteps": 11,
+          "widthCells": 1
+        },
+        {
+          "id": "cook",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "bass",
+          "pathSteps": 25,
+          "widthCells": 1
+        },
+        {
+          "id": "drake",
+          "pathSteps": 77,
+          "widthCells": 1
+        },
+        {
+          "id": "bab-el-mandeb",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "hormuz",
+          "pathSteps": 17,
+          "widthCells": 1
+        },
+        {
+          "id": "mozambique-channel",
+          "pathSteps": 43,
+          "widthCells": 1
+        },
+        {
+          "id": "yucatan-channel",
+          "pathSteps": 12,
+          "widthCells": 1
+        },
+        {
+          "id": "florida-strait",
+          "pathSteps": 33,
+          "widthCells": 1
+        }
+      ],
+      "source": [
+        {
+          "id": "dover-strait",
+          "pathSteps": 10,
+          "widthCells": 1
+        },
+        {
+          "id": "messina-strait",
+          "pathSteps": 2,
+          "widthCells": 1
+        },
+        {
+          "id": "gibraltar-strait",
+          "pathSteps": 1,
+          "widthCells": 1
+        },
+        {
+          "id": "bosphorus",
+          "pathSteps": 3,
+          "widthCells": 1
+        },
+        {
+          "id": "dardanelles",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "bering",
+          "pathSteps": 12,
+          "widthCells": 1
+        },
+        {
+          "id": "malacca",
+          "pathSteps": 55,
+          "widthCells": 1
+        },
+        {
+          "id": "lombok-strait",
+          "pathSteps": 8,
+          "widthCells": 1
+        },
+        {
+          "id": "taiwan-strait",
+          "pathSteps": 30,
+          "widthCells": 1
+        },
+        {
+          "id": "korea-strait",
+          "pathSteps": 17,
+          "widthCells": 1
+        },
+        {
+          "id": "torres",
+          "pathSteps": 11,
+          "widthCells": 1
+        },
+        {
+          "id": "cook",
+          "pathSteps": 7,
+          "widthCells": 1
+        },
+        {
+          "id": "bass",
+          "pathSteps": 29,
+          "widthCells": 1
+        },
+        {
+          "id": "drake",
+          "pathSteps": 77,
+          "widthCells": 1
+        },
+        {
+          "id": "bab-el-mandeb",
+          "pathSteps": 9,
+          "widthCells": 1
+        },
+        {
+          "id": "hormuz",
+          "pathSteps": 17,
+          "widthCells": 1
+        },
+        {
+          "id": "mozambique-channel",
+          "pathSteps": 43,
+          "widthCells": 1
+        },
+        {
+          "id": "yucatan-channel",
+          "pathSteps": 12,
+          "widthCells": 1
+        },
+        {
+          "id": "florida-strait",
+          "pathSteps": 33,
+          "widthCells": 1
+        }
+      ]
+    },
+    "subcellRepresentations": [
+      "palau",
+      "enewetak",
+      "wake",
+      "kwajalein",
+      "majuro",
+      "midway",
+      "johnston"
+    ],
+    "channelCorrections": [
+      {
+        "clearedCells": 2,
+        "id": "messina-strait",
+        "leg": 1,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 2,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 7,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "bosphorus",
+        "leg": 10,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 1,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 4,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 5,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 9,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 13,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 18,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 20,
+        "sourceSampling": 21
+      },
+      {
+        "clearedCells": 1,
+        "id": "dardanelles",
+        "leg": 26,
+        "sourceSampling": 21
+      }
+    ]
+  },
+  "smallIslandReview": {
+    "landfalls": [
+      {
+        "id": "midway",
+        "name": "Midway Sand Island",
+        "estimatedGameplayCells": 18,
+        "estimatedGameplayMapArea": 789.4,
+        "projectedGameplayAreaKm2": 4761.112529172737,
+        "shorelineGridSourceAreaKm2": 264.5067640403741,
+        "interiorCells": 2,
+        "accesses": 18,
+        "seaLegsFromPorts": 3,
+        "portProvinces": [
+          "Midway District 2"
+        ],
+        "localProvinces": 2
+      },
+      {
+        "id": "wake",
+        "name": "Wake Island",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2550.8157454899165,
+        "shorelineGridSourceAreaKm2": 283.42452078947423,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 4,
+        "portProvinces": [
+          "Micronesia District 7"
+        ],
+        "localProvinces": 1
+      },
+      {
+        "id": "johnston",
+        "name": "Johnston Atoll",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2587.054348094043,
+        "shorelineGridSourceAreaKm2": 287.45103999036706,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 3,
+        "portProvinces": [
+          "Johnston Atoll"
+        ],
+        "localProvinces": 1
+      },
+      {
+        "id": "enewetak",
+        "name": "Enewetak",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2648.7837821635285,
+        "shorelineGridSourceAreaKm2": 294.30987928547614,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 5,
+        "portProvinces": [
+          "Micronesia District 6"
+        ],
+        "localProvinces": 1
+      },
+      {
+        "id": "kwajalein",
+        "name": "Kwajalein",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2670.406993167839,
+        "shorelineGridSourceAreaKm2": 296.71246294039605,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 4,
+        "portProvinces": [
+          "Micronesia District 4"
+        ],
+        "localProvinces": 1
+      },
+      {
+        "id": "palau",
+        "name": "Babeldaob",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2678.696739170148,
+        "shorelineGridSourceAreaKm2": 297.6335476139265,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 5,
+        "portProvinces": [
+          "Palau"
+        ],
+        "localProvinces": 1
+      },
+      {
+        "id": "majuro",
+        "name": "Majuro",
+        "estimatedGameplayCells": 9,
+        "estimatedGameplayMapArea": 394.7,
+        "projectedGameplayAreaKm2": 2681.1799496802164,
+        "shorelineGridSourceAreaKm2": 297.9094604273392,
+        "interiorCells": 1,
+        "accesses": 12,
+        "seaLegsFromPorts": 1,
+        "portProvinces": [
+          "Micronesia District 5"
+        ],
+        "localProvinces": 1
+      }
+    ],
+    "expandedComponents": 51,
+    "grossAddedFractionOfPlayableLand": 0.0006965390322002403,
+    "workingCellDimensionsMapUnits": [
+      6.6220703125,
+      6.622516556291391
+    ]
+  },
+  "openingEconomyCalibration": {
+    "trialCount": 50,
+    "bestTrial": {
+      "scales": {
+        "food": 0.583677695512306,
+        "stone": 0.7118953101523221,
+        "metal": 1.0261157640907914,
+        "oil": 0.7594750025775283
+      },
+      "bg": 0.030497210738249122,
+      "populationBalance": 0.52,
+      "med": {
+        "funds": 430.5911583090617,
+        "manpower": 98.45461665973193,
+        "food": 85.55746197193318,
+        "stone": 58.96769131517881,
+        "metal": 63.04207724583277,
+        "oil": 43.942025584826055
+      },
+      "error": 1.2614007639743536
+    },
+    "initialCompiledIncome": {
+      "funds": {
+        "count": 102,
+        "p10": 356.6603533368095,
+        "p50": 400.03850595718984,
+        "p90": 429.8071549819407
+      },
+      "manpower": {
+        "count": 102,
+        "p10": 78.47438666765987,
+        "p50": 89.72528741633995,
+        "p90": 97.37347285198311
+      },
+      "food": {
+        "count": 102,
+        "p10": 27.9265517981991,
+        "p50": 168.26664479234609,
+        "p90": 796.9084759223687
+      },
+      "stone": {
+        "count": 102,
+        "p10": 14,
+        "p50": 69.42959649857889,
+        "p90": 314.1586346524499
+      },
+      "metal": {
+        "count": 102,
+        "p10": 12.267618094034896,
+        "p50": 44.82005359195078,
+        "p90": 332.50160425474905
+      },
+      "oil": {
+        "count": 102,
+        "p10": 12.17624342835724,
+        "p50": 58.02235612207821,
+        "p90": 530.9121545867606
+      }
+    }
+  },
+  "referenceSourceRoster": [
+    {
+      "country": "Afghanistan",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Alaska",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Albania",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Alberta",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Algeria",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Angola",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Arizona",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Arkhangelsk",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Austria",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Baja California Mexico",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Bangladesh",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Bechuanaland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Belarus",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Belgian Congo",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Belgium",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bhutan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Bolivia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Borneo",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "British Columbia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "British Odisha",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Brunei",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bulgaria",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Burma",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "California",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Cameroon",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Caribbean",
+      "provinces": 20,
+      "cities": 5
+    },
+    {
+      "country": "Carolina",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Caucasus",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Central America",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Central Australia",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Central Russia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ceylon",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Chile",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Colombia",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Colorado",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Communist China",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Czechoslovakia",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Denmark",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "East Amazonas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "East Brazil",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "East Siberia",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "East Yakutia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ecuador",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Egypt",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "Equatorial Chad",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Equatorial Gabon",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Eritrea",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Ethiopia",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Falkland",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Fiji",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Finland",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "France",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "French Niger",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "French Sudan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Galápagos",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Georgia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Germany",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Goiás",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Greece",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Greenland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Guyana",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Hainan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Hawaii",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Hejaz",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Iceland",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Illinois",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Indochina",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Iraq",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Ireland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Italy",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Japan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Johnston Atoll",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Kamchatka",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "Kansas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Kashmir",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Kathiawar",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Kazakhstan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Kentucky",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Kenya",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Khabarovsk",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Komi Republic",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Korea",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Kuril",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Liberia",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Libya",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Lithuania",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Luxembourg",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Ma-Clique",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Madagascar",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Malaysia",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Malta",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Manchukuo",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Manitoba",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Maranhão",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Mariana",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mato Grosso",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mauritania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Mengjiang",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Micronesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Midway",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Mongolia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Montana",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Morocco",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Mozambique",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Mukden",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nationalist China",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Nepal",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Netherlands",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "New Brunswick",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "New Caledonia",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "New England",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "New Foundland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "New South Wales",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "New Zealand",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Nigeria",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Argentina",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "North Brazil",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "North Goiás",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "North India",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Mexico",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Ural",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North USA",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Northern Rhodesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Northwest USA",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Norway",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nusa Tenggara",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Okinawa",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Oklahoma",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Oman",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Ontario",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Pakistan",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Palau",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Panama",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Papua New Guinea",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Paraguay",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Pernambuco",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Persia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Peru",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Philippines",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Poland",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Portugal",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Portuguese Guinea",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Qatar",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Quebec",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Queensland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Río de Oro",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Romania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Saint Helena",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Sakhalin",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Samoa",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "São Paulo",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Saskatchewan",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Saudi Arabia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Siam",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Siberia",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Sichuan",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Solomon",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Somalia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "South Africa",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Argentina",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "South Brazil",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "South China",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "South India",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Mexico",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South Ural",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "South USA",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South West Africa",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Spain",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Sumatra",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Sweden",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Switzerland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Syria",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Tahiti",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Taiwan",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Tanganyika",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tannu Tuva",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Tasmania",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Texas",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Tibet",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tunisia",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Turkestan",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Turkey",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ukraine",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "United Kingdom",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Upper Volta",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Uruguay",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Vanuatu",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Venezuela",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Virginia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Volga Nzhny",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Volga Perm",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "West Amazonas",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "West Yakutia",
+      "provinces": 30,
+      "cities": 5
+    },
+    {
+      "country": "Western Australia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Xinjiang",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Yugoslavia",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Yukon",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Yunnan",
+      "provinces": 7,
+      "cities": 1
+    }
+  ],
+  "referenceRuntimeRoster": [
+    {
+      "country": "Afghanistan",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Alaska",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Albania",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Alberta",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Algeria",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Angola",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Arizona",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Arkhangelsk",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Austria",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Baja California Mexico",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Bangladesh",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Bechuanaland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Belarus",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Belgian Congo",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Belgium",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bhutan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Bolivia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Borneo",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "British Columbia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "British Odisha",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Brunei",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bulgaria",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Burma",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "California",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Cameroon",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Caribbean",
+      "provinces": 20,
+      "cities": 5
+    },
+    {
+      "country": "Carolina",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Caucasus",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Central America",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Central Australia",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Central Russia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ceylon",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Chile",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Colombia",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Colorado",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Communist China",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Czechoslovakia",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Denmark",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "East Amazonas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "East Brazil",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "East Siberia",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "East Yakutia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ecuador",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Egypt",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "Equatorial Chad",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Equatorial Gabon",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Eritrea",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Ethiopia",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Falkland",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Fiji",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Finland",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "France",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "French Niger",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "French Sudan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Galápagos",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Georgia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Germany",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Goiás",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Greece",
+      "provinces": 23,
+      "cities": 6
+    },
+    {
+      "country": "Greenland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Guyana",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Hainan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Hawaii",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Hejaz",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Iceland",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Illinois",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Indochina",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Iraq",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Ireland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Italy",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Japan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Johnston Atoll",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Kamchatka",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "Kansas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Kashmir",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Kathiawar",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Kazakhstan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Kentucky",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Kenya",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Khabarovsk",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Komi Republic",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Korea",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Kuril",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Liberia",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Libya",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Lithuania",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Luxembourg",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Ma-Clique",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Madagascar",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Malaysia",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Malta",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Manchukuo",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Manitoba",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Maranhão",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Mariana",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mato Grosso",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mauritania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Mengjiang",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Micronesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Midway",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Mongolia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Montana",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Morocco",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Mozambique",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Mukden",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nationalist China",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Nepal",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Netherlands",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "New Brunswick",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "New Caledonia",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "New England",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "New Foundland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "New South Wales",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "New Zealand",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Nigeria",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Argentina",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "North Brazil",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "North Goiás",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "North India",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Mexico",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Ural",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North USA",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Northern Rhodesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Northwest USA",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Norway",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nusa Tenggara",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Okinawa",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Oklahoma",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Oman",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Ontario",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Pakistan",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Palau",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Panama",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Papua New Guinea",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Paraguay",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Pernambuco",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Persia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Peru",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Philippines",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Poland",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Portugal",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Portuguese Guinea",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Qatar",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Quebec",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Queensland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Río de Oro",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Romania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Saint Helena",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Sakhalin",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Samoa",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "São Paulo",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Saskatchewan",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Saudi Arabia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Siam",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Siberia",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Sichuan",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Solomon",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Somalia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "South Africa",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Argentina",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "South Brazil",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "South China",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "South India",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Mexico",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South Ural",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "South USA",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South West Africa",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Spain",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Sumatra",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Sweden",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Switzerland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Syria",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Tahiti",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Taiwan",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Tanganyika",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tannu Tuva",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Tasmania",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Texas",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Tibet",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tunisia",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Turkestan",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Turkey",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ukraine",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "United Kingdom",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Upper Volta",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Uruguay",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Vanuatu",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Venezuela",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Virginia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Volga Nzhny",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Volga Perm",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "West Amazonas",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "West Yakutia",
+      "provinces": 30,
+      "cities": 5
+    },
+    {
+      "country": "Western Australia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Xinjiang",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Yugoslavia",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Yukon",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Yunnan",
+      "provinces": 7,
+      "cities": 1
+    }
+  ],
+  "candidateRuntimeRoster": [
+    {
+      "country": "Afghanistan",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Alaska",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Albania",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Alberta",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Algeria",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Angola",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Arizona",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Arkhangelsk",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Austria",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Baja California Mexico",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Bangladesh",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Bechuanaland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Belarus",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Belgian Congo",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Belgium",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bhutan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Bolivia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Borneo",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "British Columbia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "British Odisha",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Brunei",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Bulgaria",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Burma",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "California",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Cameroon",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Caribbean",
+      "provinces": 20,
+      "cities": 5
+    },
+    {
+      "country": "Carolina",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Caucasus",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Central America",
+      "provinces": 8,
+      "cities": 1
+    },
+    {
+      "country": "Central Australia",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Central Russia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ceylon",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Chile",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Colombia",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Colorado",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Communist China",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Czechoslovakia",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Denmark",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "East Amazonas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "East Brazil",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "East Siberia",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "East Yakutia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ecuador",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Egypt",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "Equatorial Chad",
+      "provinces": 12,
+      "cities": 1
+    },
+    {
+      "country": "Equatorial Gabon",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Eritrea",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Ethiopia",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Falkland",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Fiji",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Finland",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "France",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "French Niger",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "French Sudan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Galápagos",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Georgia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Germany",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Goiás",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Greece",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Greenland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Guyana",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Hainan",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Hawaii",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Hejaz",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Iceland",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Illinois",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Indochina",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Iraq",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Ireland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Italy",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Japan",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Johnston Atoll",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Kamchatka",
+      "provinces": 16,
+      "cities": 1
+    },
+    {
+      "country": "Kansas",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Kashmir",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Kathiawar",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Kazakhstan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Kentucky",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Kenya",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Khabarovsk",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Komi Republic",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Korea",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Kuril",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Liberia",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Libya",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Lithuania",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "Luxembourg",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Ma-Clique",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Madagascar",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Malaysia",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Malta",
+      "provinces": 2,
+      "cities": 1
+    },
+    {
+      "country": "Manchukuo",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Manitoba",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Maranhão",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Mariana",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mato Grosso",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Mauritania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Mengjiang",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Micronesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Midway",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Mongolia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Montana",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Morocco",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Mozambique",
+      "provinces": 9,
+      "cities": 1
+    },
+    {
+      "country": "Mukden",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nationalist China",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Nepal",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Netherlands",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "New Brunswick",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "New Caledonia",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "New England",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "New Foundland",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "New South Wales",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "New Zealand",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Nigeria",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Argentina",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "North Brazil",
+      "provinces": 32,
+      "cities": 5
+    },
+    {
+      "country": "North Goiás",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "North India",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North Mexico",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "North Ural",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "North USA",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Northern Rhodesia",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Northwest USA",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Norway",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Nusa Tenggara",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Okinawa",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Oklahoma",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Oman",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Ontario",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Pakistan",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Palau",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Panama",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Papua New Guinea",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Paraguay",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Pernambuco",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Persia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Peru",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Philippines",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Poland",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Portugal",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Portuguese Guinea",
+      "provinces": 1,
+      "cities": 1
+    },
+    {
+      "country": "Qatar",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Quebec",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Queensland",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Río de Oro",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Romania",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Saint Helena",
+      "provinces": 1,
+      "cities": 0
+    },
+    {
+      "country": "Sakhalin",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Samoa",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "São Paulo",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Saskatchewan",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Saudi Arabia",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Siam",
+      "provinces": 10,
+      "cities": 1
+    },
+    {
+      "country": "Siberia",
+      "provinces": 31,
+      "cities": 5
+    },
+    {
+      "country": "Sichuan",
+      "provinces": 25,
+      "cities": 5
+    },
+    {
+      "country": "Solomon",
+      "provinces": 7,
+      "cities": 1
+    },
+    {
+      "country": "Somalia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "South Africa",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Argentina",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "South Brazil",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "South China",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "South India",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Mexico",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "South Sudan",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South Ural",
+      "provinces": 14,
+      "cities": 1
+    },
+    {
+      "country": "South USA",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "South West Africa",
+      "provinces": 22,
+      "cities": 5
+    },
+    {
+      "country": "Spain",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Sumatra",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Sweden",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "Switzerland",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Syria",
+      "provinces": 23,
+      "cities": 5
+    },
+    {
+      "country": "Tahiti",
+      "provinces": 2,
+      "cities": 0
+    },
+    {
+      "country": "Taiwan",
+      "provinces": 4,
+      "cities": 1
+    },
+    {
+      "country": "Tanganyika",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tannu Tuva",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Tasmania",
+      "provinces": 3,
+      "cities": 1
+    },
+    {
+      "country": "Texas",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Tibet",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Tunisia",
+      "provinces": 6,
+      "cities": 1
+    },
+    {
+      "country": "Turkestan",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Turkey",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Ukraine",
+      "provinces": 21,
+      "cities": 5
+    },
+    {
+      "country": "United Kingdom",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Upper Volta",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "Uruguay",
+      "provinces": 5,
+      "cities": 1
+    },
+    {
+      "country": "Vanuatu",
+      "provinces": 3,
+      "cities": 0
+    },
+    {
+      "country": "Venezuela",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Virginia",
+      "provinces": 11,
+      "cities": 1
+    },
+    {
+      "country": "Volga Nzhny",
+      "provinces": 28,
+      "cities": 5
+    },
+    {
+      "country": "Volga Perm",
+      "provinces": 29,
+      "cities": 5
+    },
+    {
+      "country": "West Amazonas",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "West Yakutia",
+      "provinces": 30,
+      "cities": 5
+    },
+    {
+      "country": "Western Australia",
+      "provinces": 26,
+      "cities": 5
+    },
+    {
+      "country": "Xinjiang",
+      "provinces": 27,
+      "cities": 5
+    },
+    {
+      "country": "Yugoslavia",
+      "provinces": 24,
+      "cities": 5
+    },
+    {
+      "country": "Yukon",
+      "provinces": 13,
+      "cities": 1
+    },
+    {
+      "country": "Yunnan",
+      "provinces": 7,
+      "cities": 1
+    }
+  ],
+  "territories": {
+    "cellSize": 9,
+    "landIntersectionOverUnion": 0.5764162368439395,
+    "matchingOwnershipShareOfLand": 0.2570702934411375,
+    "countryAreas": [
+      {
+        "country": "Finland",
+        "areaRatio": 0.8762482168330956,
+        "overlap": 0.4790553837503514
+      },
+      {
+        "country": "Norway",
+        "areaRatio": 0.8702570379436965,
+        "overlap": 0.3304309969525468
+      },
+      {
+        "country": "Belarus",
+        "areaRatio": 0.6829268292682927,
+        "overlap": 0.2802734375
+      },
+      {
+        "country": "Lithuania",
+        "areaRatio": 0.9606299212598425,
+        "overlap": 0.6490066225165563
+      },
+      {
+        "country": "Poland",
+        "areaRatio": 0.5397631133671743,
+        "overlap": 0.17723156532988357
+      },
+      {
+        "country": "Ukraine",
+        "areaRatio": 1.0632140137090633,
+        "overlap": 0.2863247863247863
+      },
+      {
+        "country": "Romania",
+        "areaRatio": 0.5869289340101523,
+        "overlap": 0.07987910189982729
+      },
+      {
+        "country": "Bulgaria",
+        "areaRatio": 0.7980535279805353,
+        "overlap": 0
+      },
+      {
+        "country": "Turkey",
+        "areaRatio": 0.4955921809122269,
+        "overlap": 0.0005128205128205128
+      },
+      {
+        "country": "Greece",
+        "areaRatio": 0.49700598802395207,
+        "overlap": 0
+      },
+      {
+        "country": "Albania",
+        "areaRatio": 1.032258064516129,
+        "overlap": 0
+      },
+      {
+        "country": "Czechoslovakia",
+        "areaRatio": 0.4942857142857143,
+        "overlap": 0
+      },
+      {
+        "country": "Austria",
+        "areaRatio": 0.7923627684964201,
+        "overlap": 0
+      },
+      {
+        "country": "Switzerland",
+        "areaRatio": 1.6536796536796536,
+        "overlap": 0
+      },
+      {
+        "country": "Germany",
+        "areaRatio": 0.316146029356417,
+        "overlap": 0.1862279511533243
+      },
+      {
+        "country": "Italy",
+        "areaRatio": 0.421875,
+        "overlap": 0.026464208242950107
+      },
+      {
+        "country": "Yugoslavia",
+        "areaRatio": 0.4895251396648045,
+        "overlap": 0
+      },
+      {
+        "country": "France",
+        "areaRatio": 0.41594454072790293,
+        "overlap": 0.16348618627171746
+      },
+      {
+        "country": "Belgium",
+        "areaRatio": 0.9470198675496688,
+        "overlap": 0
+      },
+      {
+        "country": "Netherlands",
+        "areaRatio": 0.989010989010989,
+        "overlap": 0.05539358600583091
+      },
+      {
+        "country": "United Kingdom",
+        "areaRatio": 0.35358024691358025,
+        "overlap": 0.059528411287205256
+      },
+      {
+        "country": "Ireland",
+        "areaRatio": 0.4,
+        "overlap": 0
+      },
+      {
+        "country": "Iceland",
+        "areaRatio": 0.9071729957805907,
+        "overlap": 0.14285714285714285
+      },
+      {
+        "country": "Spain",
+        "areaRatio": 0.42902208201892744,
+        "overlap": 0.006666666666666667
+      },
+      {
+        "country": "Portugal",
+        "areaRatio": 0.42045454545454547,
+        "overlap": 0
+      },
+      {
+        "country": "Alaska",
+        "areaRatio": 0.9096919851636833,
+        "overlap": 0.2302098483274465
+      },
+      {
+        "country": "Midway",
+        "areaRatio": 1.1111111111111112,
+        "overlap": 0
+      },
+      {
+        "country": "Hawaii",
+        "areaRatio": 0.5074626865671642,
+        "overlap": 0
+      },
+      {
+        "country": "Johnston Atoll",
+        "areaRatio": 0.6666666666666666,
+        "overlap": 0
+      },
+      {
+        "country": "British Columbia",
+        "areaRatio": 1.4243973703433164,
+        "overlap": 0.07637425004053836
+      },
+      {
+        "country": "Northwest USA",
+        "areaRatio": 0.5331829896907216,
+        "overlap": 0.08331436376052812
+      },
+      {
+        "country": "California",
+        "areaRatio": 0.6052821997105644,
+        "overlap": 0.060215053763440864
+      },
+      {
+        "country": "Baja California Mexico",
+        "areaRatio": 0.6511627906976745,
+        "overlap": 0
+      },
+      {
+        "country": "Alberta",
+        "areaRatio": 1.63013698630137,
+        "overlap": 0.12262465486438201
+      },
+      {
+        "country": "Saskatchewan",
+        "areaRatio": 1.1354933726067746,
+        "overlap": 0.12752721617418353
+      },
+      {
+        "country": "Manitoba",
+        "areaRatio": 0.7118878698736806,
+        "overlap": 0.2815596865081935
+      },
+      {
+        "country": "Ontario",
+        "areaRatio": 0.536374269005848,
+        "overlap": 0.007671064743786438
+      },
+      {
+        "country": "Quebec",
+        "areaRatio": 1.1826684202835014,
+        "overlap": 0.1768970136317075
+      },
+      {
+        "country": "New Foundland",
+        "areaRatio": 0.5488565488565489,
+        "overlap": 0
+      },
+      {
+        "country": "New Brunswick",
+        "areaRatio": 0.45508100147275404,
+        "overlap": 0
+      },
+      {
+        "country": "New England",
+        "areaRatio": 0.36807200378967314,
+        "overlap": 0.0684424713281539
+      },
+      {
+        "country": "Illinois",
+        "areaRatio": 0.43005855562784645,
+        "overlap": 0.16512059369202226
+      },
+      {
+        "country": "North USA",
+        "areaRatio": 0.6294599018003273,
+        "overlap": 0.04998945370175069
+      },
+      {
+        "country": "Montana",
+        "areaRatio": 0.475482912332838,
+        "overlap": 0
+      },
+      {
+        "country": "Colorado",
+        "areaRatio": 0.6214689265536724,
+        "overlap": 0.20842105263157895
+      },
+      {
+        "country": "Kansas",
+        "areaRatio": 0.5512605042016807,
+        "overlap": 0.2208994708994709
+      },
+      {
+        "country": "Virginia",
+        "areaRatio": 0.5925394548063128,
+        "overlap": 0.02682701202590194
+      },
+      {
+        "country": "Carolina",
+        "areaRatio": 0.6318471337579618,
+        "overlap": 0.01586042823156225
+      },
+      {
+        "country": "South USA",
+        "areaRatio": 0.5626159554730983,
+        "overlap": 0.21143473570658036
+      },
+      {
+        "country": "Kentucky",
+        "areaRatio": 0.5425321463897131,
+        "overlap": 0.20891472868217054
+      },
+      {
+        "country": "Oklahoma",
+        "areaRatio": 1.1020114942528736,
+        "overlap": 0.2833333333333333
+      },
+      {
+        "country": "Texas",
+        "areaRatio": 0.6248875562218891,
+        "overlap": 0.3578050613881233
+      },
+      {
+        "country": "Arizona",
+        "areaRatio": 0.9165797705943691,
+        "overlap": 0
+      },
+      {
+        "country": "North Mexico",
+        "areaRatio": 0.4369259032455603,
+        "overlap": 0.3279569892473118
+      },
+      {
+        "country": "South Mexico",
+        "areaRatio": 0.4976979742173112,
+        "overlap": 0.23453510436432637
+      },
+      {
+        "country": "Central America",
+        "areaRatio": 1.260047281323877,
+        "overlap": 0.04767123287671233
+      },
+      {
+        "country": "Panama",
+        "areaRatio": 1.941747572815534,
+        "overlap": 0
+      },
+      {
+        "country": "Caribbean",
+        "areaRatio": 0.8655097613882863,
+        "overlap": 0.03489771359807461
+      },
+      {
+        "country": "Venezuela",
+        "areaRatio": 0.8969594594594594,
+        "overlap": 0.48741721854304637
+      },
+      {
+        "country": "Colombia",
+        "areaRatio": 0.7932544897065265,
+        "overlap": 0.293522906793049
+      },
+      {
+        "country": "Ecuador",
+        "areaRatio": 1.2130013831258644,
+        "overlap": 0.09965635738831616
+      },
+      {
+        "country": "Peru",
+        "areaRatio": 0.8752834467120182,
+        "overlap": 0.23359188544152745
+      },
+      {
+        "country": "West Amazonas",
+        "areaRatio": 0.759075907590759,
+        "overlap": 0.3465263157894737
+      },
+      {
+        "country": "East Amazonas",
+        "areaRatio": 1.4092446448703495,
+        "overlap": 0.4279986635482793
+      },
+      {
+        "country": "North Brazil",
+        "areaRatio": 0.6228264306038571,
+        "overlap": 0.5258620689655172
+      },
+      {
+        "country": "Guyana",
+        "areaRatio": 1.0309988518943742,
+        "overlap": 0.6486486486486487
+      },
+      {
+        "country": "North Goiás",
+        "areaRatio": 1.5207100591715976,
+        "overlap": 0.4589041095890411
+      },
+      {
+        "country": "East Brazil",
+        "areaRatio": 1.1341666666666668,
+        "overlap": 0.6188369152970923
+      },
+      {
+        "country": "Pernambuco",
+        "areaRatio": 0.583547557840617,
+        "overlap": 0.3936651583710407
+      },
+      {
+        "country": "Maranhão",
+        "areaRatio": 0.7551219512195122,
+        "overlap": 0.6185335132703553
+      },
+      {
+        "country": "Goiás",
+        "areaRatio": 1.2794975325257962,
+        "overlap": 0.4913413560316994
+      },
+      {
+        "country": "Mato Grosso",
+        "areaRatio": 1.1218487394957983,
+        "overlap": 0.032719836400818
+      },
+      {
+        "country": "São Paulo",
+        "areaRatio": 0.8587081891580162,
+        "overlap": 0.330169211721007
+      },
+      {
+        "country": "Paraguay",
+        "areaRatio": 1.7442244224422443,
+        "overlap": 0.1453168044077135
+      },
+      {
+        "country": "South Brazil",
+        "areaRatio": 1.4316239316239316,
+        "overlap": 0.2637423653525819
+      },
+      {
+        "country": "Uruguay",
+        "areaRatio": 0.8805555555555555,
+        "overlap": 0
+      },
+      {
+        "country": "North Argentina",
+        "areaRatio": 0.8234270803131343,
+        "overlap": 0.24880857823669578
+      },
+      {
+        "country": "South Argentina",
+        "areaRatio": 1.5041279669762642,
+        "overlap": 0.19004413928396272
+      },
+      {
+        "country": "Chile",
+        "areaRatio": 0.7788595271210014,
+        "overlap": 0.03478964401294499
+      },
+      {
+        "country": "Falkland",
+        "areaRatio": 0.5538461538461539,
+        "overlap": 0
+      },
+      {
+        "country": "Galápagos",
+        "areaRatio": 1.2142857142857142,
+        "overlap": 0.03333333333333333
+      },
+      {
+        "country": "Morocco",
+        "areaRatio": 1.0997830802603037,
+        "overlap": 0
+      },
+      {
+        "country": "Río de Oro",
+        "areaRatio": 1.5857740585774058,
+        "overlap": 0
+      },
+      {
+        "country": "Algeria",
+        "areaRatio": 0.665282392026578,
+        "overlap": 0.09592784913910904
+      },
+      {
+        "country": "Tunisia",
+        "areaRatio": 0.711943793911007,
+        "overlap": 0
+      },
+      {
+        "country": "Mauritania",
+        "areaRatio": 0.9301435406698565,
+        "overlap": 0.18961958124447065
+      },
+      {
+        "country": "Portuguese Guinea",
+        "areaRatio": 3.9615384615384617,
+        "overlap": 0
+      },
+      {
+        "country": "French Sudan",
+        "areaRatio": 0.7445776255707762,
+        "overlap": 0.24247967479674798
+      },
+      {
+        "country": "Liberia",
+        "areaRatio": 1.4806451612903226,
+        "overlap": 0
+      },
+      {
+        "country": "Upper Volta",
+        "areaRatio": 0.6013759611493322,
+        "overlap": 0.09794672586015539
+      },
+      {
+        "country": "Nigeria",
+        "areaRatio": 0.8394736842105263,
+        "overlap": 0.06263301915475829
+      },
+      {
+        "country": "French Niger",
+        "areaRatio": 1.361317254174397,
+        "overlap": 0.06976255515864678
+      },
+      {
+        "country": "Libya",
+        "areaRatio": 1.0339597757995385,
+        "overlap": 0.04470787468247248
+      },
+      {
+        "country": "Cameroon",
+        "areaRatio": 0.7424111014744146,
+        "overlap": 0.06408898305084745
+      },
+      {
+        "country": "Equatorial Gabon",
+        "areaRatio": 0.698928703361655,
+        "overlap": 0.14946263434141466
+      },
+      {
+        "country": "Equatorial Chad",
+        "areaRatio": 1.1886200716845878,
+        "overlap": 0.2930121757543674
+      },
+      {
+        "country": "Egypt",
+        "areaRatio": 0.830225711481845,
+        "overlap": 0.030766396462785558
+      },
+      {
+        "country": "North Sudan",
+        "areaRatio": 0.9881639722863741,
+        "overlap": 0.09386912325285895
+      },
+      {
+        "country": "South Sudan",
+        "areaRatio": 1.2123404255319148,
+        "overlap": 0.28054187192118224
+      },
+      {
+        "country": "Belgian Congo",
+        "areaRatio": 0.7488789237668162,
+        "overlap": 0.23461132606401688
+      },
+      {
+        "country": "Angola",
+        "areaRatio": 1.1973051010587104,
+        "overlap": 0.2472002185195302
+      },
+      {
+        "country": "South West Africa",
+        "areaRatio": 1.3731863029599536,
+        "overlap": 0.359375
+      },
+      {
+        "country": "Saint Helena",
+        "areaRatio": 1.2,
+        "overlap": 0
+      },
+      {
+        "country": "Bechuanaland",
+        "areaRatio": 0.842192006592501,
+        "overlap": 0.24540389972144847
+      },
+      {
+        "country": "South Africa",
+        "areaRatio": 1.2386720502467474,
+        "overlap": 0.4737152982870644
+      },
+      {
+        "country": "Mozambique",
+        "areaRatio": 0.6751373626373627,
+        "overlap": 0.030418250950570342
+      },
+      {
+        "country": "Northern Rhodesia",
+        "areaRatio": 0.535472972972973,
+        "overlap": 0.1599319438536793
+      },
+      {
+        "country": "Madagascar",
+        "areaRatio": 0.9303079416531604,
+        "overlap": 0.09769585253456221
+      },
+      {
+        "country": "Tanganyika",
+        "areaRatio": 1.193746510329425,
+        "overlap": 0.19495133819951338
+      },
+      {
+        "country": "Kenya",
+        "areaRatio": 0.7567567567567568,
+        "overlap": 0.013761467889908258
+      },
+      {
+        "country": "Ethiopia",
+        "areaRatio": 0.8941935483870967,
+        "overlap": 0.06919155134741442
+      },
+      {
+        "country": "Somalia",
+        "areaRatio": 1.0421052631578946,
+        "overlap": 0
+      },
+      {
+        "country": "Eritrea",
+        "areaRatio": 2.2116402116402116,
+        "overlap": 0
+      },
+      {
+        "country": "Hejaz",
+        "areaRatio": 1.365661861074705,
+        "overlap": 0.42014162077104644
+      },
+      {
+        "country": "Syria",
+        "areaRatio": 0.8428063943161634,
+        "overlap": 0
+      },
+      {
+        "country": "Iraq",
+        "areaRatio": 1.4525316455696202,
+        "overlap": 0.07303565247490482
+      },
+      {
+        "country": "Saudi Arabia",
+        "areaRatio": 0.3712121212121212,
+        "overlap": 0.05110336817653891
+      },
+      {
+        "country": "Qatar",
+        "areaRatio": 4.074380165289257,
+        "overlap": 0.016556291390728478
+      },
+      {
+        "country": "Oman",
+        "areaRatio": 1.1384742951907132,
+        "overlap": 0
+      },
+      {
+        "country": "Persia",
+        "areaRatio": 0.8920920391430839,
+        "overlap": 0.17548471902727572
+      },
+      {
+        "country": "Afghanistan",
+        "areaRatio": 0.8218352310783658,
+        "overlap": 0.008902077151335312
+      },
+      {
+        "country": "Pakistan",
+        "areaRatio": 1.005893909626719,
+        "overlap": 0.013399503722084368
+      },
+      {
+        "country": "North India",
+        "areaRatio": 1.0614446529080674,
+        "overlap": 0
+      },
+      {
+        "country": "British Odisha",
+        "areaRatio": 0.8971428571428571,
+        "overlap": 0
+      },
+      {
+        "country": "South India",
+        "areaRatio": 0.7359550561797753,
+        "overlap": 0
+      },
+      {
+        "country": "Kathiawar",
+        "areaRatio": 1.2489795918367348,
+        "overlap": 0
+      },
+      {
+        "country": "Nepal",
+        "areaRatio": 2.1254125412541254,
+        "overlap": 0
+      },
+      {
+        "country": "Bhutan",
+        "areaRatio": 3.507936507936508,
+        "overlap": 0
+      },
+      {
+        "country": "Bangladesh",
+        "areaRatio": 2.142857142857143,
+        "overlap": 0
+      },
+      {
+        "country": "Mongolia",
+        "areaRatio": 0.5252343186733959,
+        "overlap": 0.4354537743850721
+      },
+      {
+        "country": "Kashmir",
+        "areaRatio": 2.4224137931034484,
+        "overlap": 0
+      },
+      {
+        "country": "Tibet",
+        "areaRatio": 0.6328600405679513,
+        "overlap": 0.3640214628635979
+      },
+      {
+        "country": "Siam",
+        "areaRatio": 1.1081382385730212,
+        "overlap": 0
+      },
+      {
+        "country": "Burma",
+        "areaRatio": 0.7167175905718027,
+        "overlap": 0
+      },
+      {
+        "country": "Indochina",
+        "areaRatio": 0.5649779735682819,
+        "overlap": 0
+      },
+      {
+        "country": "Yunnan",
+        "areaRatio": 1.4163498098859315,
+        "overlap": 0
+      },
+      {
+        "country": "Nationalist China",
+        "areaRatio": 0.572902646926873,
+        "overlap": 0
+      },
+      {
+        "country": "Communist China",
+        "areaRatio": 1.0923581809657759,
+        "overlap": 0.01802007299270073
+      },
+      {
+        "country": "South China",
+        "areaRatio": 1.1797931583134447,
+        "overlap": 0
+      },
+      {
+        "country": "Mukden",
+        "areaRatio": 0.31512071156289706,
+        "overlap": 0.06262833675564682
+      },
+      {
+        "country": "Manchukuo",
+        "areaRatio": 0.6465730800990916,
+        "overlap": 0.25963360707517374
+      },
+      {
+        "country": "Korea",
+        "areaRatio": 0.5742296918767507,
+        "overlap": 0
+      },
+      {
+        "country": "Japan",
+        "areaRatio": 0.7713214620431116,
+        "overlap": 0
+      },
+      {
+        "country": "Sakhalin",
+        "areaRatio": 0.5497382198952879,
+        "overlap": 0
+      },
+      {
+        "country": "Taiwan",
+        "areaRatio": 1,
+        "overlap": 0
+      },
+      {
+        "country": "Hainan",
+        "areaRatio": 0.8589743589743589,
+        "overlap": 0
+      },
+      {
+        "country": "Mengjiang",
+        "areaRatio": 0.5532846715328467,
+        "overlap": 0.0023551577955723034
+      },
+      {
+        "country": "Ma-Clique",
+        "areaRatio": 0.6563294356888663,
+        "overlap": 0.31636363636363635
+      },
+      {
+        "country": "Sichuan",
+        "areaRatio": 0.7599765258215962,
+        "overlap": 0.040055488122073865
+      },
+      {
+        "country": "Xinjiang",
+        "areaRatio": 0.9265486725663716,
+        "overlap": 0.42613822469701934
+      },
+      {
+        "country": "Philippines",
+        "areaRatio": 0.7610169491525424,
+        "overlap": 0
+      },
+      {
+        "country": "Papua New Guinea",
+        "areaRatio": 0.8040816326530612,
+        "overlap": 0
+      },
+      {
+        "country": "Borneo",
+        "areaRatio": 0.9643895348837209,
+        "overlap": 0
+      },
+      {
+        "country": "Sumatra",
+        "areaRatio": 1.0749486652977414,
+        "overlap": 0
+      },
+      {
+        "country": "Nusa Tenggara",
+        "areaRatio": 0.9657534246575342,
+        "overlap": 0
+      },
+      {
+        "country": "Central Russia",
+        "areaRatio": 0.8851373717312149,
+        "overlap": 0.5182617968541722
+      },
+      {
+        "country": "Arkhangelsk",
+        "areaRatio": 0.35221528397264346,
+        "overlap": 0.2610926234054354
+      },
+      {
+        "country": "Komi Republic",
+        "areaRatio": 0.961864406779661,
+        "overlap": 0.45555873106601885
+      },
+      {
+        "country": "Volga Nzhny",
+        "areaRatio": 0.7922230950510605,
+        "overlap": 0.30857470605104675
+      },
+      {
+        "country": "Volga Perm",
+        "areaRatio": 1.4209532798489855,
+        "overlap": 0.2777085927770859
+      },
+      {
+        "country": "North Ural",
+        "areaRatio": 0.6866816558656262,
+        "overlap": 0.4215806487571062
+      },
+      {
+        "country": "South Ural",
+        "areaRatio": 0.6101826661484648,
+        "overlap": 0.20506108202443282
+      },
+      {
+        "country": "Siberia",
+        "areaRatio": 0.8101372164659759,
+        "overlap": 0.5178162606398591
+      },
+      {
+        "country": "East Siberia",
+        "areaRatio": 0.7278544964634557,
+        "overlap": 0.4351657574485942
+      },
+      {
+        "country": "Tannu Tuva",
+        "areaRatio": 1.3905683192261185,
+        "overlap": 0.4753731343283582
+      },
+      {
+        "country": "East Yakutia",
+        "areaRatio": 0.9912587412587412,
+        "overlap": 0.45683223193348965
+      },
+      {
+        "country": "West Yakutia",
+        "areaRatio": 1.2317306278488458,
+        "overlap": 0.3616219610657576
+      },
+      {
+        "country": "Kamchatka",
+        "areaRatio": 1.037320690493557,
+        "overlap": 0.157949284875285
+      },
+      {
+        "country": "Khabarovsk",
+        "areaRatio": 0.612035325528856,
+        "overlap": 0.13195846553216037
+      },
+      {
+        "country": "Caucasus",
+        "areaRatio": 0.9,
+        "overlap": 0.2097902097902098
+      },
+      {
+        "country": "Georgia",
+        "areaRatio": 1.8015075376884422,
+        "overlap": 0.02859778597785978
+      },
+      {
+        "country": "Turkestan",
+        "areaRatio": 0.980058651026393,
+        "overlap": 0.36129032258064514
+      },
+      {
+        "country": "Kazakhstan",
+        "areaRatio": 0.72453776245691,
+        "overlap": 0.49294628323385786
+      },
+      {
+        "country": "New Zealand",
+        "areaRatio": 0.4556213017751479,
+        "overlap": 0
+      },
+      {
+        "country": "Western Australia",
+        "areaRatio": 1.5024903154399558,
+        "overlap": 0
+      },
+      {
+        "country": "Central Australia",
+        "areaRatio": 1.0345903033739723,
+        "overlap": 0
+      },
+      {
+        "country": "Queensland",
+        "areaRatio": 1.7072407045009785,
+        "overlap": 0
+      },
+      {
+        "country": "New South Wales",
+        "areaRatio": 1.4434643143544508,
+        "overlap": 0
+      },
+      {
+        "country": "Tasmania",
+        "areaRatio": 0.839572192513369,
+        "overlap": 0
+      },
+      {
+        "country": "Sweden",
+        "areaRatio": 0.8351992834751455,
+        "overlap": 0.6083202511773941
+      },
+      {
+        "country": "Denmark",
+        "areaRatio": 0.7909604519774012,
+        "overlap": 0.3319327731092437
+      },
+      {
+        "country": "Yukon",
+        "areaRatio": 0.9419240431505838,
+        "overlap": 0.23633455640229561
+      },
+      {
+        "country": "Greenland",
+        "areaRatio": 5.722157092614302,
+        "overlap": 0.17475927064126204
+      },
+      {
+        "country": "Bolivia",
+        "areaRatio": 1.2302190433616451,
+        "overlap": 0.43197474167623423
+      },
+      {
+        "country": "Tahiti",
+        "areaRatio": 0.17391304347826086,
+        "overlap": 0
+      },
+      {
+        "country": "Malta",
+        "areaRatio": 1,
+        "overlap": 0
+      },
+      {
+        "country": "Malaysia",
+        "areaRatio": 1.0689655172413792,
+        "overlap": 0
+      },
+      {
+        "country": "Brunei",
+        "areaRatio": 0.7695749440715883,
+        "overlap": 0
+      },
+      {
+        "country": "Palau",
+        "areaRatio": 0.6,
+        "overlap": 0
+      },
+      {
+        "country": "Mariana",
+        "areaRatio": 0.7714285714285715,
+        "overlap": 0
+      },
+      {
+        "country": "Micronesia",
+        "areaRatio": 0.7619047619047619,
+        "overlap": 0
+      },
+      {
+        "country": "New Caledonia",
+        "areaRatio": 3,
+        "overlap": 0
+      },
+      {
+        "country": "Vanuatu",
+        "areaRatio": 1.6666666666666667,
+        "overlap": 0
+      },
+      {
+        "country": "Fiji",
+        "areaRatio": 5.166666666666667,
+        "overlap": 0
+      },
+      {
+        "country": "Samoa",
+        "areaRatio": 1.5555555555555556,
+        "overlap": 0
+      },
+      {
+        "country": "Solomon",
+        "areaRatio": 1.5945945945945945,
+        "overlap": 0
+      },
+      {
+        "country": "Okinawa",
+        "areaRatio": 1.173913043478261,
+        "overlap": 0
+      },
+      {
+        "country": "Kuril",
+        "areaRatio": 0.5833333333333334,
+        "overlap": 0
+      },
+      {
+        "country": "Ceylon",
+        "areaRatio": 1.0083333333333333,
+        "overlap": 0
+      },
+      {
+        "country": "Luxembourg",
+        "areaRatio": 6.111111111111111,
+        "overlap": 0
+      }
+    ]
+  },
+  "seam": {
+    "land": 0,
+    "sea": 8,
+    "landRows": 24,
+    "wrappedAnchors": 3303
+  },
+  "referenceSeam": {
+    "land": 0,
+    "sea": 91,
+    "landRows": 0,
+    "wrappedAnchors": 3303
+  },
+  "pacificOrder": {
+    "from": "Japan",
+    "target": "Honolulu",
+    "accepted": true,
+    "routeNodes": 26,
+    "seamLegs": 1,
+    "estimatedHours": 69.3235471617837,
+    "states": [
+      "moving",
+      "embarking",
+      "atSea"
+    ],
+    "crossing": {
+      "elapsedHours": 44.25,
+      "before": {
+        "x": 13546.030813126461,
+        "z": 2971.173292699178,
+        "status": "atSea"
+      },
+      "after": {
+        "x": 6.299547710281331,
+        "z": 2982.535663052029,
+        "status": "atSea"
+      },
+      "distance": 24.999999999999677,
+      "bothInWater": true,
+      "continuedInSameDirection": true
+    }
+  },
+  "navalLanding": {
+    "status": "arrived",
+    "target": "Japan District 3",
+    "estimatedHours": 23.876360813926755,
+    "elapsedHours": 19,
+    "states": [
+      "moving",
+      "embarking",
+      "atSea",
+      "disembarking",
+      "idle"
+    ]
+  },
+  "initialWaterwayTransit": [
+    {
+      "id": "dover-strait",
+      "naturalDistance": 45.17127673198314,
+      "routeLength": 42.98046863985677,
+      "corridorGap": 5.8756868982737815,
+      "verified": true
+    },
+    {
+      "id": "messina-strait",
+      "naturalDistance": 9.707011208661923,
+      "routeLength": 9.265645747086356,
+      "corridorGap": 58.77765546760574,
+      "verified": false
+    },
+    {
+      "id": "gibraltar-strait",
+      "naturalDistance": 9.155030141953048,
+      "routeLength": 8.991991192399121,
+      "corridorGap": 2.384734811800398,
+      "verified": true
+    },
+    {
+      "id": "bosphorus",
+      "naturalDistance": 16.58637336517981,
+      "routeLength": 14.728454151123533,
+      "corridorGap": 2.851510803773424,
+      "verified": true
+    },
+    {
+      "id": "dardanelles",
+      "naturalDistance": 33.88149640403907,
+      "routeLength": 9.103256698573734,
+      "corridorGap": 41.425843266574354,
+      "verified": false
+    },
+    {
+      "id": "bering",
+      "naturalDistance": 61.41702360974563,
+      "routeLength": 45.258847349976094,
+      "corridorGap": 29.24930202463012,
+      "verified": false
+    },
+    {
+      "id": "malacca",
+      "naturalDistance": 267.73724845679857,
+      "routeLength": 289.35237320010333,
+      "corridorGap": 54.091829845232894,
+      "verified": true
+    },
+    {
+      "id": "lombok-strait",
+      "naturalDistance": 35.51164923796753,
+      "routeLength": 53.577948121445644,
+      "corridorGap": 6.191384453911241,
+      "verified": true
+    },
+    {
+      "id": "taiwan-strait",
+      "naturalDistance": 148.0254852893237,
+      "routeLength": 192.92594744224573,
+      "corridorGap": 43.69908646334127,
+      "verified": false
+    },
+    {
+      "id": "korea-strait",
+      "naturalDistance": 78.19521025338645,
+      "routeLength": 126.86311262114027,
+      "corridorGap": 29.55659446147453,
+      "verified": false
+    },
+    {
+      "id": "torres",
+      "naturalDistance": 54.066102972372335,
+      "routeLength": 49.05189001684735,
+      "corridorGap": 20.853284981341396,
+      "verified": false
+    },
+    {
+      "id": "cook",
+      "naturalDistance": 30.379950588392894,
+      "routeLength": 28.15708775014054,
+      "corridorGap": 3.981411868579926,
+      "verified": true
+    },
+    {
+      "id": "bass",
+      "naturalDistance": 158.9608187627286,
+      "routeLength": 187.67816000467636,
+      "corridorGap": 29.153359359101337,
+      "verified": true
+    },
+    {
+      "id": "drake",
+      "naturalDistance": 512.3422222222221,
+      "routeLength": 579.1630067029737,
+      "corridorGap": 247.32911296973882,
+      "verified": false
+    },
+    {
+      "id": "bab-el-mandeb",
+      "naturalDistance": 42.013172622655844,
+      "routeLength": 38.57537629942056,
+      "corridorGap": 8.000382318603508,
+      "verified": true
+    },
+    {
+      "id": "hormuz",
+      "naturalDistance": 92.2068027440585,
+      "routeLength": 81.90177150686777,
+      "corridorGap": 19.32815176625565,
+      "verified": true
+    },
+    {
+      "id": "mozambique-channel",
+      "naturalDistance": 233.6429682470493,
+      "routeLength": 504.2056824061228,
+      "corridorGap": 164.56274956196827,
+      "verified": false
+    },
+    {
+      "id": "yucatan-channel",
+      "naturalDistance": 58.17511765639222,
+      "routeLength": 200.33327531307393,
+      "corridorGap": 34.31925642844671,
+      "verified": false
+    },
+    {
+      "id": "florida-strait",
+      "naturalDistance": 186.52651560755135,
+      "routeLength": 338.9418964559667,
+      "corridorGap": 66.29876195035801,
+      "verified": false
+    }
+  ],
+  "waterwayTransit": [
+    {
+      "id": "dover-strait",
+      "naturalDistance": 45.17127673198314,
+      "routeLength": 42.98046863985677,
+      "corridorGap": 5.8756868982737815,
+      "verified": true
+    },
+    {
+      "id": "messina-strait",
+      "naturalDistance": 9.707011208661923,
+      "routeLength": 12.765357342507683,
+      "corridorGap": 2.0542943645670757,
+      "verified": true
+    },
+    {
+      "id": "gibraltar-strait",
+      "naturalDistance": 9.155030141953048,
+      "routeLength": 8.991991192399121,
+      "corridorGap": 2.384734811800398,
+      "verified": true
+    },
+    {
+      "id": "bosphorus",
+      "naturalDistance": 16.58637336517981,
+      "routeLength": 19.50236593843307,
+      "corridorGap": 1.608721614584283,
+      "verified": true
+    },
+    {
+      "id": "dardanelles",
+      "naturalDistance": 46.631190530570315,
+      "routeLength": 46.856012710270235,
+      "corridorGap": 3.3075314356423178,
+      "verified": true
+    },
+    {
+      "id": "bering",
+      "naturalDistance": 61.41702360974563,
+      "routeLength": 60.462407091559456,
+      "corridorGap": 4.898018618265294,
+      "verified": true
+    },
+    {
+      "id": "malacca",
+      "naturalDistance": 267.73724845679857,
+      "routeLength": 313.8477997076812,
+      "corridorGap": 4.76141471903912,
+      "verified": true
+    },
+    {
+      "id": "lombok-strait",
+      "naturalDistance": 35.51164923796753,
+      "routeLength": 53.577948121445644,
+      "corridorGap": 6.191384453911241,
+      "verified": true
+    },
+    {
+      "id": "taiwan-strait",
+      "naturalDistance": 148.0254852893237,
+      "routeLength": 192.92594744224573,
+      "corridorGap": 43.69908646334127,
+      "verified": false
+    },
+    {
+      "id": "korea-strait",
+      "naturalDistance": 78.19521025338645,
+      "routeLength": 126.86311262114027,
+      "corridorGap": 29.55659446147453,
+      "verified": false
+    },
+    {
+      "id": "torres",
+      "naturalDistance": 54.066102972372335,
+      "routeLength": 49.05189001684735,
+      "corridorGap": 20.853284981341396,
+      "verified": false
+    },
+    {
+      "id": "cook",
+      "naturalDistance": 30.379950588392894,
+      "routeLength": 28.15708775014054,
+      "corridorGap": 3.981411868579926,
+      "verified": true
+    },
+    {
+      "id": "bass",
+      "naturalDistance": 158.9608187627286,
+      "routeLength": 187.67816000467636,
+      "corridorGap": 29.153359359101337,
+      "verified": true
+    },
+    {
+      "id": "drake",
+      "naturalDistance": 512.3422222222221,
+      "routeLength": 579.1630067029737,
+      "corridorGap": 247.32911296973882,
+      "verified": false
+    },
+    {
+      "id": "bab-el-mandeb",
+      "naturalDistance": 42.013172622655844,
+      "routeLength": 38.57537629942056,
+      "corridorGap": 8.000382318603508,
+      "verified": true
+    },
+    {
+      "id": "hormuz",
+      "naturalDistance": 92.2068027440585,
+      "routeLength": 81.90177150686777,
+      "corridorGap": 19.32815176625565,
+      "verified": true
+    },
+    {
+      "id": "mozambique-channel",
+      "naturalDistance": 233.6429682470493,
+      "routeLength": 504.2056824061228,
+      "corridorGap": 164.56274956196827,
+      "verified": false
+    },
+    {
+      "id": "yucatan-channel",
+      "naturalDistance": 58.17511765639222,
+      "routeLength": 200.33327531307393,
+      "corridorGap": 34.31925642844671,
+      "verified": false
+    },
+    {
+      "id": "florida-strait",
+      "naturalDistance": 186.52651560755135,
+      "routeLength": 338.9418964559667,
+      "corridorGap": 66.29876195035801,
+      "verified": false
+    }
+  ],
+  "successfulOpeningOrders": 102,
+  "majorPowersWithFourStartingArmies": 102,
+  "expansion": [
+    {
+      "country": "Alberta",
+      "target": "Kamloops",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Algeria",
+      "target": "Ghadamis",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Angola",
+      "target": "Lusaka",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Arkhangelsk",
+      "target": "Smolensk",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Bechuanaland",
+      "target": "Nampula",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Belgian Congo",
+      "target": "Kamina",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Bolivia",
+      "target": "Rolim de Moura",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Borneo",
+      "target": "Bandar Seri Begawan",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "British Columbia",
+      "target": "Whitehorse",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "British Odisha",
+      "target": "Dhaka",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Burma",
+      "target": "Dhaka",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "California",
+      "target": "Phoenix",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Caribbean",
+      "target": "Barranquilla",
+      "routeNodes": 8,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Central Russia",
+      "target": "Kharkiv",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Colombia",
+      "target": "Taraquá",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Colorado",
+      "target": "North Platte",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Communist China",
+      "target": "Wuhan",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "East Amazonas",
+      "target": "Santarém",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "East Brazil",
+      "target": "Montes Claros",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "East Yakutia",
+      "target": "Khabarovsk Seat 5",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Egypt",
+      "target": "Dongola",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Equatorial Gabon",
+      "target": "Binga",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Ethiopia",
+      "target": "Wernyol",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Finland",
+      "target": "Luleå",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "France",
+      "target": "Bilbao",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "French Sudan",
+      "target": "Korhogo",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Germany",
+      "target": "Malmö",
+      "routeNodes": 8,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Goiás",
+      "target": "Januária",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Greece",
+      "target": "Tirana",
+      "routeNodes": 7,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Illinois",
+      "target": "Nashville",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Indochina",
+      "target": "Bangkok",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Iraq",
+      "target": "Şanlıurfa",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Italy",
+      "target": "Munich",
+      "routeNodes": 47,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Japan",
+      "target": "Alexandrovsk",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Kansas",
+      "target": "Denver",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Kazakhstan",
+      "target": "Urzhar",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Kentucky",
+      "target": "Indianapolis",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Khabarovsk",
+      "target": "Mishan",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Korea",
+      "target": "Nagasaki",
+      "routeNodes": 8,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Libya",
+      "target": "Tamanrasset",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Ma-Clique",
+      "target": "Lanzhou",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Madagascar",
+      "target": "Nampula",
+      "routeNodes": 16,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Manchukuo",
+      "target": "Vladivostok",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Maranhão",
+      "target": "Petrolina",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Mauritania",
+      "target": "Kayes",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Mongolia",
+      "target": "Irkutsk",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Nationalist China",
+      "target": "Xuzhou",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "New England",
+      "target": "Montréal",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "New South Wales",
+      "target": "Adelaide",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "New Zealand",
+      "target": "Sydney",
+      "routeNodes": 13,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Nigeria",
+      "target": "N'Djamena",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North Argentina",
+      "target": "Asunción",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North Brazil",
+      "target": "Jacareacanga",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North India",
+      "target": "Ahmedabad",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North Mexico",
+      "target": "Tijuana",
+      "routeNodes": 12,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North Sudan",
+      "target": "Luxor",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North Ural",
+      "target": "Tatarsk",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "North USA",
+      "target": "Davenport",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Northwest USA",
+      "target": "Vancouver",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Ontario",
+      "target": "Val-d'Or",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Pakistan",
+      "target": "Jodhpur",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Papua New Guinea",
+      "target": "Buala",
+      "routeNodes": 9,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Persia",
+      "target": "Basra",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Peru",
+      "target": "La Paz",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Philippines",
+      "target": "Guangzhou",
+      "routeNodes": 8,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Poland",
+      "target": "Berlin",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Quebec",
+      "target": "Timmins",
+      "routeNodes": 5,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Queensland",
+      "target": "Derby",
+      "routeNodes": 19,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Romania",
+      "target": "Sofia",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "São Paulo",
+      "target": "Januária",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Saskatchewan",
+      "target": "Winnipeg",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "target": "Basra",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Siberia",
+      "target": "Oskemen",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Sichuan",
+      "target": "Taiyuan",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South Africa",
+      "target": "Gaborone",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South Argentina",
+      "target": "Santa Rosa",
+      "routeNodes": 2,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South Brazil",
+      "target": "San Lorenzo",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South China",
+      "target": "Changsha",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South India",
+      "target": "Nagpur",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South Mexico",
+      "target": "San Luis Potosi",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South Sudan",
+      "target": "Bondo",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South USA",
+      "target": "Marietta",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "South West Africa",
+      "target": "Maun",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Spain",
+      "target": "Lisbon",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Sumatra",
+      "target": "Kuala Lumpur",
+      "routeNodes": 10,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Sweden",
+      "target": "Oslo",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Syria",
+      "target": "Mersin",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Tanganyika",
+      "target": "Nairobi",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Texas",
+      "target": "Oklahoma City",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Tibet",
+      "target": "Punakha",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Turkestan",
+      "target": "Turkistan",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Turkey",
+      "target": "Aleppo",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Ukraine",
+      "target": "Iași",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "United Kingdom",
+      "target": "Amsterdam",
+      "routeNodes": 13,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Upper Volta",
+      "target": "Mopti",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Venezuela",
+      "target": "Boa Vista",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Volga Nzhny",
+      "target": "Volgograd",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Volga Perm",
+      "target": "Chapaev",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "West Yakutia",
+      "target": "Aldan",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Western Australia",
+      "target": "Adelaide",
+      "routeNodes": 6,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Xinjiang",
+      "target": "Altai",
+      "routeNodes": 3,
+      "confirmedWars": 1
+    },
+    {
+      "country": "Yugoslavia",
+      "target": "Vienna",
+      "routeNodes": 4,
+      "confirmedWars": 1
+    }
+  ],
+  "client": {
+    "hash": "3caccbc84ad1d97673d9e4194f23426215af20e77ecd13a5a6d44680e9955650",
+    "country": "Japan",
+    "selectableCountries": 102,
+    "lobbyRasterVerified": true,
+    "provinceHit": true,
+    "movement": {
+      "target": "Japan District 20",
+      "routeNodes": 1
+    },
+    "pixels": {
+      "colorBuckets": 29,
+      "visibleSamples": 2940,
+      "samples": 2940
+    },
+    "initialRenderer": "canvas2d",
+    "renderer": "canvas2d",
+    "provinces": 3303,
+    "revisions": 2,
+    "assets": {
+      "barriers.f32": 200,
+      "borders.f32": 200,
+      "campaign-country-ids.u16": 200,
+      "coast.rg8": 200,
+      "connections.f32": 200,
+      "height.f32": 200,
+      "lamps.f32": 200,
+      "navigation.rgba8": 200,
+      "province-adjacency.u32": 200,
+      "province-details.json": 200,
+      "province-ids.u16": 200,
+      "province-label-data.f32": 200,
+      "province-owners.u32": 200,
+      "road-centerlines.f32": 200,
+      "road-network.json": 200,
+      "signs.f32": 200,
+      "surface.rgba8": 200,
+      "terrain-albedo.rgba8": 200,
+      "terrain-normal.rg8": 200,
+      "trees.f32": 200,
+      "world-chunks.json": 200,
+      "world.json": 200
+    },
+    "errors": [],
+    "warnings": [],
+    "rendererNotes": [],
+    "excludedExternalAudio": [
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Honor_Bound.ogg",
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Land_between_the_two_Seas.ogg"
+    ]
+  },
+  "webgpuClient": {
+    "hash": "3caccbc84ad1d97673d9e4194f23426215af20e77ecd13a5a6d44680e9955650",
+    "country": "Japan",
+    "selectableCountries": 102,
+    "lobbyRasterVerified": true,
+    "provinceHit": true,
+    "movement": {
+      "target": "Japan District 20",
+      "routeNodes": 2
+    },
+    "pixels": {
+      "colorBuckets": 38,
+      "visibleSamples": 2940,
+      "samples": 2940
+    },
+    "initialRenderer": "webgpu",
+    "renderer": "webgpu",
+    "provinces": 3303,
+    "revisions": 2,
+    "assets": {
+      "barriers.f32": 200,
+      "borders.f32": 200,
+      "buildings.f32": 200,
+      "campaign-country-ids.u16": 200,
+      "coast.rg8": 200,
+      "connections.f32": 200,
+      "height.f32": 200,
+      "hidden-connection-indices.u32": 200,
+      "hidden-connection-vertices.f32": 200,
+      "lamps.f32": 200,
+      "navigation.rgba8": 200,
+      "province-adjacency.u32": 200,
+      "province-details.json": 200,
+      "province-ids.u16": 200,
+      "province-label-data.f32": 200,
+      "province-owners.u32": 200,
+      "road-centerlines.f32": 200,
+      "road-indices.u32": 200,
+      "road-network.json": 200,
+      "road-vertices.f32": 200,
+      "signs.f32": 200,
+      "surface.rgba8": 200,
+      "terrain-albedo.rgba8": 200,
+      "terrain-normal.rg8": 200,
+      "trees.f32": 200,
+      "waterway-indices.u32": 200,
+      "waterway-vertices.f32": 200,
+      "world-chunks.json": 200,
+      "world.json": 200
+    },
+    "errors": [],
+    "warnings": [],
+    "rendererNotes": [],
+    "excludedExternalAudio": [
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Honor_Bound.ogg",
+      "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Land_between_the_two_Seas.ogg"
+    ]
+  },
+  "runtime": {
+    "candidate": {
+      "hash": "3caccbc84ad1d97673d9e4194f23426215af20e77ecd13a5a6d44680e9955650",
+      "provinces": 3303,
+      "countries": 200,
+      "urban": 595,
+      "majorPowers": 102,
+      "badSpawns": 0,
+      "anchorFailures": 0,
+      "industryFailures": 0,
+      "deficient": [],
+      "income": {
+        "funds": {
+          "count": 102,
+          "p10": 385.93639458478316,
+          "p50": 430.59107601896085,
+          "p90": 463.0448857284729
+        },
+        "manpower": {
+          "count": 102,
+          "p10": 86.83896988136664,
+          "p50": 98.45459314827453,
+          "p90": 106.86996735099223
+        },
+        "food": {
+          "count": 102,
+          "p10": 19.732456595009978,
+          "p50": 85.56609178807584,
+          "p90": 398.52284099346576
+        },
+        "stone": {
+          "count": 102,
+          "p10": 14,
+          "p50": 58.969816504238565,
+          "p90": 220.04631526179764
+        },
+        "metal": {
+          "count": 102,
+          "p10": 10.7247624930532,
+          "p50": 63.03761467501601,
+          "p90": 362.4662322100071
+        },
+        "oil": {
+          "count": 102,
+          "p10": 10.793768752588083,
+          "p50": 43.94225621043033,
+          "p90": 406.9975334715723
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 8126,
+        "p10": 52.9765625,
+        "p50": 95.85177693926934,
+        "p90": 159.49694879151366
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 102,
+        "p10": 1.8827894459869254,
+        "p50": 3.170606108020216,
+        "p90": 5.589413350356535
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 102,
+        "p10": 3.9858464900661796,
+        "p50": 5.81189256372679,
+        "p90": 9.053477394688848
+      },
+      "movementConnectivity": {
+        "landComponents": 152,
+        "provincesReachableByLandOrSea": 3303,
+        "seaEdges": 1268,
+        "majorLandReachabilityShare": {
+          "count": 102,
+          "p10": 0.8138795986622075,
+          "p50": 1,
+          "p90": 1
+        }
+      }
+    },
+    "reference": {
+      "hash": "bd1f9fc70d50b91649303f3c644930f0439d57a60ea595a610e108b6a2f0f1be",
+      "provinces": 3303,
+      "countries": 200,
+      "urban": 596,
+      "majorPowers": 102,
+      "badSpawns": 6,
+      "anchorFailures": 0,
+      "industryFailures": 0,
+      "deficient": [],
+      "income": {
+        "funds": {
+          "count": 102,
+          "p10": 383.0787630693051,
+          "p50": 429.4277002274647,
+          "p90": 456.6608550453923
+        },
+        "manpower": {
+          "count": 102,
+          "p10": 86.02250373408717,
+          "p50": 98.05726171755275,
+          "p90": 105.04595858439777
+        },
+        "food": {
+          "count": 102,
+          "p10": 26.482852284435168,
+          "p50": 78.02791291996577,
+          "p90": 398.426465759761
+        },
+        "stone": {
+          "count": 102,
+          "p10": 18.72941672869021,
+          "p50": 55.528136884326116,
+          "p90": 225.76608284626235
+        },
+        "metal": {
+          "count": 102,
+          "p10": 19.460172876757944,
+          "p50": 56.02137599753557,
+          "p90": 195.75847916084996
+        },
+        "oil": {
+          "count": 102,
+          "p10": 10.247140417896095,
+          "p50": 43.478485152441195,
+          "p90": 179.12572124804544
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 7805,
+        "p10": 56.4836227622845,
+        "p50": 101.2373464354869,
+        "p90": 176.3298049945281
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 102,
+        "p10": 2.790222334279865,
+        "p50": 3.9932369881214145,
+        "p90": 6.471024192345175
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 102,
+        "p10": 4.883369182865555,
+        "p50": 6.652956130141613,
+        "p90": 9.72446674082841
+      },
+      "movementConnectivity": {
+        "landComponents": 121,
+        "provincesReachableByLandOrSea": 3303,
+        "seaEdges": 11015,
+        "majorLandReachabilityShare": {
+          "count": 102,
+          "p10": 0.926007326007326,
+          "p50": 1,
+          "p90": 1
+        }
+      }
+    }
+  },
+  "europeRegression": {
+    "packageId": "mapmaker-europe-at-war-refinement-r6715830c-280c33bb74a1",
+    "runtime": {
+      "hash": "545b4090e158aad0507a8afb598e72bd42d60f6650fff5b3e8e4171641d59608",
+      "provinces": 634,
+      "countries": 53,
+      "urban": 140,
+      "majorPowers": 22,
+      "badSpawns": 0,
+      "anchorFailures": 0,
+      "industryFailures": 0,
+      "deficient": [],
+      "income": {
+        "funds": {
+          "count": 22,
+          "p10": 356.8366722121144,
+          "p50": 359.9083761073785,
+          "p90": 368.6926649257065
+        },
+        "manpower": {
+          "count": 22,
+          "p10": 78.52476348917558,
+          "p50": 79.40239317353672,
+          "p90": 81.88361855020186
+        },
+        "food": {
+          "count": 22,
+          "p10": 42.20425987486265,
+          "p50": 72.60155385880506,
+          "p90": 116.2574812873647
+        },
+        "stone": {
+          "count": 22,
+          "p10": 30.648191106871447,
+          "p50": 58.27106299141585,
+          "p90": 94.88752548917489
+        },
+        "metal": {
+          "count": 22,
+          "p10": 22.398040024840245,
+          "p50": 50.094575978718325,
+          "p90": 89.35757771949706
+        },
+        "oil": {
+          "count": 22,
+          "p10": 30.39739877207628,
+          "p50": 51.90977925878438,
+          "p90": 118.73026849605239
+        }
+      },
+      "canonicalRoadDistance": {
+        "count": 1400,
+        "p10": 78.35615160217034,
+        "p50": 142.86272848584667,
+        "p90": 272.3249901563518
+      },
+      "nearestForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 2.4321675603687067,
+        "p50": 4.030828335787115,
+        "p90": 6.813789008976017
+      },
+      "fifthForeignCityPlannerHours": {
+        "count": 22,
+        "p10": 4.42360145296828,
+        "p50": 7.85208531719586,
+        "p90": 11.685326244916745
+      },
+      "movementConnectivity": {
+        "landComponents": 46,
+        "provincesReachableByLandOrSea": 634,
+        "seaEdges": 557,
+        "majorLandReachabilityShare": {
+          "count": 22,
+          "p10": 0.6956521739130435,
+          "p50": 1,
+          "p90": 1
+        }
+      }
+    },
+    "offshoreLanding": {
+      "status": "arrived",
+      "target": "United Kingdom District 20",
+      "estimatedHours": 17.612115868261277,
+      "elapsedHours": 10.25,
+      "states": [
+        "moving",
+        "embarking",
+        "atSea",
+        "disembarking",
+        "idle"
+      ]
+    },
+    "openingOrders": 22,
+    "webgpuClient": {
+      "hash": "545b4090e158aad0507a8afb598e72bd42d60f6650fff5b3e8e4171641d59608",
+      "country": "United Kingdom",
+      "selectableCountries": 22,
+      "lobbyRasterVerified": true,
+      "provinceHit": true,
+      "movement": {
+        "target": "Birmingham",
+        "routeNodes": 2
+      },
+      "pixels": {
+        "colorBuckets": 55,
+        "visibleSamples": 2938,
+        "samples": 2940
+      },
+      "initialRenderer": "webgpu",
+      "renderer": "webgpu",
+      "provinces": 634,
+      "revisions": 2,
+      "assets": {
+        "barriers.f32": 200,
+        "borders.f32": 200,
+        "buildings.f32": 200,
+        "campaign-country-ids.u16": 200,
+        "coast.rg8": 200,
+        "connections.f32": 200,
+        "height.f32": 200,
+        "hidden-connection-indices.u32": 200,
+        "hidden-connection-vertices.f32": 200,
+        "lamps.f32": 200,
+        "navigation.rgba8": 200,
+        "province-adjacency.u32": 200,
+        "province-details.json": 200,
+        "province-ids.u16": 200,
+        "province-label-data.f32": 200,
+        "province-owners.u32": 200,
+        "road-centerlines.f32": 200,
+        "road-indices.u32": 200,
+        "road-network.json": 200,
+        "road-vertices.f32": 200,
+        "signs.f32": 200,
+        "surface.rgba8": 200,
+        "terrain-albedo.rgba8": 200,
+        "terrain-normal.rg8": 200,
+        "trees.f32": 200,
+        "waterway-indices.u32": 200,
+        "waterway-vertices.f32": 200,
+        "world-chunks.json": 200,
+        "world.json": 200
+      },
+      "errors": [],
+      "warnings": [],
+      "rendererNotes": [],
+      "excludedExternalAudio": [
+        "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Honor_Bound.ogg",
+        "https://raw.githubusercontent.com/0ad/0ad/61a3b9507d974084e6badb88a0826bd89a6d5b8b/binaries/data/mods/public/audio/music/Land_between_the_two_Seas.ogg"
+      ]
+    },
+    "alternateSeed40217": {
+      "packageId": "mapmaker-europe-at-war-refinement-r6715830c-09e8d4dd60b7",
+      "runtime": {
+        "hash": "0a287dbdb72de8e2686e4eaaeca34dd7524b4057c3d40904f4b33fd3051ae8ad",
+        "provinces": 634,
+        "countries": 53,
+        "urban": 140,
+        "majorPowers": 22,
+        "badSpawns": 0,
+        "anchorFailures": 0,
+        "industryFailures": 0,
+        "deficient": [],
+        "income": {
+          "funds": {
+            "count": 22,
+            "p10": 357.26014606016037,
+            "p50": 360.1495830851602,
+            "p90": 368.43412365467475
+          },
+          "manpower": {
+            "count": 22,
+            "p10": 78.64575601718867,
+            "p50": 79.47130945290291,
+            "p90": 81.59375028381922
+          },
+          "food": {
+            "count": 22,
+            "p10": 42.76873563260213,
+            "p50": 75.90563757625407,
+            "p90": 126.5792237515869
+          },
+          "stone": {
+            "count": 22,
+            "p10": 29.928140770473902,
+            "p50": 63.68397697194639,
+            "p90": 105.21770289863987
+          },
+          "metal": {
+            "count": 22,
+            "p10": 21.390345921602922,
+            "p50": 52.55538662661904,
+            "p90": 103.16203379395685
+          },
+          "oil": {
+            "count": 22,
+            "p10": 28.796840921230334,
+            "p50": 42.75999156252253,
+            "p90": 104.67714435944015
+          }
+        },
+        "canonicalRoadDistance": {
+          "count": 1397,
+          "p10": 73.52652745509549,
+          "p50": 145.3976440957303,
+          "p90": 268.95205631620354
+        },
+        "nearestForeignCityPlannerHours": {
+          "count": 22,
+          "p10": 2.3914548828302564,
+          "p50": 3.9719407996165703,
+          "p90": 6.340099144601071
+        },
+        "fifthForeignCityPlannerHours": {
+          "count": 22,
+          "p10": 4.335499312217846,
+          "p50": 7.39065800936724,
+          "p90": 11.273811342371824
+        },
+        "movementConnectivity": {
+          "landComponents": 43,
+          "provincesReachableByLandOrSea": 634,
+          "seaEdges": 595,
+          "majorLandReachabilityShare": {
+            "count": 22,
+            "p10": 0.6875494071146244,
+            "p50": 1,
+            "p90": 1
+          }
+        }
+      },
+      "offshoreLanding": {
+        "status": "arrived",
+        "target": "United Kingdom District 20",
+        "estimatedHours": 17.48715772962692,
+        "elapsedHours": 10,
+        "states": [
+          "moving",
+          "embarking",
+          "atSea",
+          "disembarking",
+          "idle"
+        ]
+      },
+      "openingOrders": 22
+    }
+  },
+  "performance": {
+    "worldNormalizationSecondsApprox": 35,
+    "worldGenerationSeconds": 49.97,
+    "repeatWorldSha256": "2489d13687466d62020ecde8adfc093f43b7bc09a3209ff023bb124dd23da1c2"
+  },
+  "tests": {
+    "mapmakerPassed": 34,
+    "ironfrontsPassed": 907,
+    "ironfrontsSuitesPassed": 144,
+    "ironfrontsSuitesBlocked": 6,
+    "ironfrontsBlockedDependency": "@elitedevs-org/auth",
+    "ironfrontsFrontendBuild": "passed"
+  }
+}
